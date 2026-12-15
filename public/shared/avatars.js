@@ -1,0 +1,47 @@
+// IDs are saved in player profiles. Append new avatars without reordering existing ones.
+export const avatars = [
+  ['dice', '骰仔'],
+  ['ace', '黑桃小将'],
+  ['heart', '红心甜甜'],
+  ['knight', '跳跳骑士'],
+  ['crown', '小国王'],
+  ['star', '欧气星'],
+  ['tiger', '橘宝'],
+  ['panda', '团子'],
+  ['fox', '小狐狸'],
+  ['koala', '考拉糖'],
+  ['shiba', '豆柴'],
+  ['penguin', '小企鹅'],
+  ['orbit', '星际旅人'],
+  ['alien', '青柠星人'],
+  ['saturn', '土星仔'],
+  ['sun', '墨镜太阳'],
+  ['moon', '晚安月牙'],
+  ['ufo', '飞碟队长'],
+  ['toast', '黄油吐司'],
+  ['onigiri', '小饭团'],
+  ['berry', '莓莓'],
+  ['popcorn', '爆米花'],
+  ['cone', '甜筒精灵'],
+  ['custard', '焦糖布丁'],
+  ['whale', '蓝鲸泡泡'],
+  ['octopus', '章鱼丸'],
+  ['crab', '横行小蟹'],
+  ['puffer', '河豚嘟嘟'],
+  ['jelly', '水母布丁'],
+  ['shark', '小鲨鱼'],
+  ['mage', '星星法师'],
+  ['dragon', '薄荷龙'],
+  ['ghost', '幽灵团'],
+  ['ember', '小火苗'],
+  ['mushroom', '幸运菇'],
+  ['chest', '宝箱怪'],
+].map(([key, name], index) => ({
+  id: index + 1,
+  name,
+  src: '/shared/assets/avatars/' + key + '.svg',
+}))
+
+export function avatarFor(id) {
+  return avatars.find((avatar) => avatar.id === id) ?? avatars[0]
+}

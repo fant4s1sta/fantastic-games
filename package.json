@@ -1,0 +1,13 @@
+{
+  "name": "fantastic-games",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "go run -buildvcs=false ./cmd/server",
+    "test": "go test -count=1 ./... && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

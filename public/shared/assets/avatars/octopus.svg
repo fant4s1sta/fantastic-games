@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>章鱼丸</title>
+  <path fill="#74e7ca" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-9 50 50)">
+      <path fill="#ff7588" d="M20 56C3 1 97 1 80 56C99 57 89 90 72 75Q67 92 50 79Q33 92 28 75C11 90 1 57 20 56Z"/>
+      <path fill="none" d="M28 75L30 69M72 75L70 69M50 79V73" stroke-width="3.5"/>
+      <ellipse cx="34" cy="44" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="33.3" cy="42" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="29" cy="53" rx="5" ry="3" fill="#ff91ac" stroke-width="0"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <ellipse cx="34" cy="44" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+        <ellipse cx="33.3" cy="42" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+        <ellipse cx="29" cy="53" rx="5" ry="3" fill="#ff91ac" stroke-width="0"/>
+      </g>
+      <ellipse cx="50" cy="53" rx="9" ry="9" fill="#ffae90" stroke-width="3.5"/>
+      <ellipse cx="50" cy="53" rx="4" ry="4" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="37" cy="28" rx="6" ry="3" fill="#fff9e9" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>星星法师</title>
+  <path fill="#ffdd55" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-8 50 50)">
+      <path fill="#44405a" d="M27 47Q13 87 50 87T73 47Z"/>
+      <path fill="#a48aff" d="M24 40Q30 6 68 11L59 20L77 40Q108 53 51 52Q-7 53 24 40Z"/>
+      <path fill="#634aba" d="M27 36L26 43H75L72 36Z" stroke-width="0"/>
+      <path fill="#ffcf32" stroke-width="2.5" transform="translate(49 31)" d="M0 -10 L3.2 -3.5 10 -2.2 5 2.5 6.3 9 0 6 -6.3 9 -5 2.5 -10 -2.2 -3.2 -3.5Z"/>
+      <ellipse cx="38" cy="65" rx="3.8" ry="5.8" fill="#ffcf32" stroke-width="0"/>
+      <ellipse cx="37.3" cy="63" rx="1.2" ry="1.2" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="62" cy="65" rx="3.8" ry="5.8" fill="#ffcf32" stroke-width="0"/>
+      <ellipse cx="61.3" cy="63" rx="1.2" ry="1.2" fill="#201d29" stroke-width="0"/>
+      <path fill="none" stroke="#ffcf32" d="M45 70q5 7 10 0" stroke-width="3.3"/>
+      <ellipse cx="34" cy="72" rx="4.3" ry="2.6" fill="#ff91ac" stroke-width="0"/>
+      <ellipse cx="66" cy="72" rx="4.3" ry="2.6" fill="#ff91ac" stroke-width="0"/>
+      <path transform="translate(70 19) scale(0.89)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    </g>
+  </g>
+</svg>

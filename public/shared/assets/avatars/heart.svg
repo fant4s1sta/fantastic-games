@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>红心甜甜</title>
+  <path fill="#bba4ff" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(7 50 50)">
+      <path fill="#ff534b" d="M50 86C42 82 12 61 12 39C12 18 36 10 50 30C64 10 88 18 88 39C88 61 58 82 50 86Z"/>
+      <path fill="#ffa69a" d="M20 37Q23 24 35 26Q38 30 32 31Q26 32 25 38Q21 42 20 37" stroke-width="0"/>
+      <path fill="none" d="M29 48q4 -8 8 0M63 48q4 -8 8 0" stroke-width="3.7"/>
+      <path fill="#fa6963" d="M44 51h12q-1 10 -6 10t-6 -10Z" stroke-width="3"/>
+      <ellipse cx="29" cy="54" rx="4.3" ry="2.6" fill="#ffd0a8" stroke-width="0"/>
+      <ellipse cx="71" cy="54" rx="4.3" ry="2.6" fill="#ffd0a8" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">Fantastic Games</title>
+  <g transform="rotate(-10 50 50)">
+    <g stroke="#1a1921" stroke-width="5" stroke-linejoin="round">
+      <path fill="#1a1921" d="M8 27Q8 23 13 21L45 7Q50 5 55 7L87 21Q92 23 92 27V74Q92 79 87 81L55 95Q50 97 45 95L13 81Q8 79 8 74Z"/>
+      <path fill="#ff5945" d="M8 24L50 40V93Q48 93 45 92L13 78Q8 76 8 71Z"/>
+      <path fill="#e62c35" d="M92 24L50 40V93Q52 93 55 92L87 78Q92 76 92 71Z"/>
+      <path fill="#ffda35" d="M8 24Q8 20 13 18L45 4Q50 2 55 4L87 18Q92 20 92 24L55 40Q50 42 45 40Z"/>
+    </g>
+    <g fill="#1a1921">
+      <ellipse cx="30" cy="22" rx="6.5" ry="4"/>
+      <ellipse cx="50" cy="22" rx="6.5" ry="4"/>
+      <ellipse cx="70" cy="22" rx="6.5" ry="4"/>
+    </g>
+    <g fill="#fffbed">
+      <path transform="matrix(1 .433 0 1 16 35)" d="M0 0H27V9H10V15H24V24H10V37H0Z"/>
+      <path transform="matrix(1 -.433 0 1 57 46.5)" d="M28 11.5H18.5Q18 8.5 14 8.5Q9.5 8.5 9.5 14V23Q9.5 29 14 29Q17 29 19 28V24H14V17H28V33Q22 38 14 38Q0 38 0 23V14Q0 -0.5 14 -0.5Q27 -0.5 28 11.5Z"/>
+    </g>
+  </g>
+</svg>

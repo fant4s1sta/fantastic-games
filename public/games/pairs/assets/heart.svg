@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>飞翼爱心</title>
+  <path fill="#fff0f7" d="M0 0h100v100H0z"/>
+  <g fill="#f19540">
+    <path transform="translate(28 14)" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8"/>
+    <path transform="translate(76 20)" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8"/>
+  </g>
+  <g transform="rotate(-8 50 50)" stroke="#251d2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#fffdf6">
+      <path d="M30 45Q20 44 7 31Q0 46 14 52Q8 61 21 62Q22 72 36 67Z"/>
+      <path d="M70 45Q80 44 93 31Q100 46 86 52Q92 61 79 62Q78 72 64 67Z"/>
+    </g>
+    <path fill="#ff6896" d="M50 35C37 14 11 33 24 54Q30 66 50 81Q70 66 76 54C89 33 63 14 50 35Z"/>
+    <path d="M29 43Q31 34 39 35" stroke="#ffddd9"/>
+    <g transform="translate(50 51) scale(1)" fill="none">
+      <path d="M-9 -2v4M9 -2v4" stroke-width="4.2"/>
+      <path d="M-4 4q4 6 8 0" stroke-width="2.7"/>
+      <path d="M-14 5h3M11 5h3" stroke="#ff8568" stroke-width="3.8"/>
+    </g>
+  </g>
+</svg>

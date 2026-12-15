@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>星星魔杖</title>
+  <path fill="#fff8e6" d="M0 0h100v100H0z"/>
+  <g fill="#fc7691">
+    <path transform="translate(73 17)" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8"/>
+    <path transform="translate(10 61)" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8"/>
+  </g>
+  <g transform="rotate(-4 50 50)" stroke="#251d2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#fc6799" d="M49 54l8-7 27 31q4 5-1 9-5 3-9-2z"/>
+    <path d="m60 64 8-3m0 12 8-3" stroke="#fff8df" stroke-width="3"/>
+    <path fill="#ffda33" d="m42 10 11 21 24 4-17 17 4 24-22-12-22 12 4-24L7 35l24-4z"/>
+    <path d="m38 30 4-8" stroke="#fff7aa"/>
+    <path fill="none" d="m73 38 10 2m-9 8 7 6M15 27l-6-6" stroke-width="3"/>
+    <g transform="translate(42 45) scale(1.06)" fill="none">
+      <path d="M-9 -2v4M9 -2v4" stroke-width="4.2"/>
+      <path d="M-4 4q4 6 8 0" stroke-width="2.7"/>
+      <path d="M-14 5h3M11 5h3" stroke="#ff8568" stroke-width="3.8"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>黄油吐司</title>
+  <path fill="#74e7ca" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-8 50 50)">
+      <path fill="#c58252" d="M21 45C0 31 24 12 50 15C76 12 100 31 79 45V78Q79 86 70 86H30Q21 86 21 78Z"/>
+      <path fill="#ffe7af" d="M28 43C11 30 31 20 50 22C69 20 89 30 72 43V79H28Z" stroke-width="0"/>
+      <g transform="rotate(-12 50 34)">
+        <rect x="39" y="26" width="23" height="16" rx="4" fill="#ffcf32" stroke-width="3"/>
+      </g>
+      <path fill="none" d="M33 56q4 -8 8 0M59 56q4 -8 8 0" stroke-width="3.7"/>
+      <path fill="#fa6963" d="M44 59h12q-1 10 -6 10t-6 -10Z" stroke-width="3"/>
+      <ellipse cx="33" cy="62" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <ellipse cx="67" cy="62" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

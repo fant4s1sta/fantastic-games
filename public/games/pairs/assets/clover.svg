@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>四叶草</title>
+  <path fill="#e8ffe9" d="M0 0h100v100H0z"/>
+  <g fill="#41b893">
+    <path transform="translate(13 15)" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8"/>
+    <path transform="translate(87 16)" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8"/>
+  </g>
+  <g transform="rotate(-13 50 50)" stroke="#251d2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M46 53Q56 77 40 88" fill="none" stroke-width="10"/>
+    <path d="M46 53Q56 77 40 88" fill="none" stroke="#38bd83" stroke-width="4"/>
+    <path fill="#60de8d" d="M50 23C57 5 84 9 78 29C98 28 94 49 77 49C97 59 86 80 72 74C67 88 51 81 50 66C45 86 25 87 25 72C7 75 4 53 23 49C4 45 7 24 24 28C20 10 43 6 50 23Z"/>
+    <path d="M50 23v9m27 17h-6M50 66v-5M23 49h6" stroke-width="3"/>
+    <path d="M33 25q1-5 7-4" stroke="#e2ff91" fill="none"/>
+    <g transform="translate(50 46) scale(1.14)" fill="none">
+      <path d="M-9 -2v4M9 -2v4" stroke-width="4.2"/>
+      <path d="M-4 4H4Q4 11 0 11T-4 4Z" stroke-width="2.7" fill="#ff7565"/>
+      <path d="M-14 5h3M11 5h3" stroke="#ff8568" stroke-width="3.8"/>
+    </g>
+  </g>
+</svg>

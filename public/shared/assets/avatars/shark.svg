@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>小鲨鱼</title>
+  <path fill="#ffad65" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-6 50 50)">
+      <path fill="#81abed" d="M15 104L6 69L18 60Q17 36 40 30L42 10Q59 14 63 31Q84 39 82 60L94 69L85 104Z"/>
+      <path fill="#fff9e9" d="M20 104C17 33 83 33 80 104Z" stroke-width="0"/>
+      <ellipse cx="32" cy="49" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="31.3" cy="47" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="24" cy="56" rx="4" ry="2.5" fill="#ff91ac" stroke-width="0"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <ellipse cx="32" cy="49" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+        <ellipse cx="31.3" cy="47" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+        <ellipse cx="24" cy="56" rx="4" ry="2.5" fill="#ff91ac" stroke-width="0"/>
+      </g>
+      <path fill="#201d29" d="M33 63H67Q64 79 50 79T33 63Z" stroke-width="3"/>
+      <path fill="#fff9e9" d="M36 65L41 72L46 65L51 72L56 65L60 72L64 65Z" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 180">
+  <title>黑白棋</title>
+  <defs>
+    <path id="g0" d="M282 669C303 627 321 571 325 536L419 571C413 607 393 660 370 700ZM317 83C325 27 328 -45 327 -89L471 -72C471 -29 463 42 453 96ZM516 78C534 24 552 -47 557 -90L704 -57C697 -13 675 54 654 106ZM278 708H426V533H278ZM621 704C612 663 593 605 577 568L666 535C680 564 698 604 717 646V533H572V708H717V671ZM710 85C751 28 801 -51 820 -100L967 -50C944 -1 894 69 852 122H951V248H572V276H875V388H572V417H864V824H140V417H426V388H127V276H426V248H50V122H137C115 60 76 -4 36 -39L177 -99C222 -51 262 23 283 92L160 122H825Z"/>
+    <path id="g1" d="M400 859C394 816 381 764 366 717H111V-93H258V-32H737V-93H892V717H538C556 753 575 794 593 836ZM258 115V275H737V115ZM258 419V570H737V419Z"/>
+    <path id="g2" d="M695 78C756 26 835 -48 870 -96L983 -14C948 29 879 88 823 133H977V262H884V601H965V730H884V854H745V730H614V854H478V730H406V601H478V262H387V133H518C478 82 423 32 368 0C398 -25 440 -70 460 -101C530 -58 603 10 655 87L580 133H774ZM614 601H745V562H614ZM614 453H745V412H614ZM614 303H745V262H614ZM153 855V672H34V538H148C122 426 72 295 13 221C36 181 67 114 80 72C107 113 131 167 153 227V-95H290V315C303 285 315 256 323 233L412 337C395 365 321 474 290 513V538H390V672H290V855Z"/>
+  </defs>
+  <g transform="translate(12 -3) skewX(-9)" stroke-linejoin="round">
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(91 99) rotate(-6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g1" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(206 87) rotate(2) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(321 97) rotate(5) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(91 95) rotate(-6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g1" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(206 83) rotate(2) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(321 93) rotate(5) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(91 86) rotate(-6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g1" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(206 74) rotate(2) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(321 84) rotate(5) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#ffda22" stroke="#ffda22" stroke-width="12" transform="translate(91 86) rotate(-6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g1" fill="#ffda22" stroke="#ffda22" stroke-width="12" transform="translate(206 74) rotate(2) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#fffbea" stroke="#fffbea" stroke-width="12" transform="translate(321 84) rotate(5) translate(-58,49) scale(.117,-.131)"/>
+  </g>
+</svg>

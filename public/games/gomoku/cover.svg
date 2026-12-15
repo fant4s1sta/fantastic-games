@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none" stroke="#231e2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <view id="wide" viewBox="-540 0 1680 380"/>
+ <defs>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#7149c3" stroke="none"/></pattern>
+  <g id="black"><ellipse rx="41" ry="34" cy="7" fill="#191726"/><ellipse rx="41" ry="33" fill="#3a3347"/><path d="M-29 -10q4-9 17-12" stroke="#888093" stroke-width="7"/></g>
+  <g id="white"><ellipse rx="41" ry="34" cy="7" fill="#d5c9cd"/><ellipse rx="41" ry="33" fill="#fffbed"/><path d="M-29 -10q4-9 17-12" stroke="white" stroke-width="7"/></g>
+  <g id="star"><path d="m0-30 7 22 20 5-19 10-4 22-11-20-20-3 18-12Z" fill="#ffe345" stroke-width="4"/></g>
+ </defs>
+ <path fill="#bda6ff" stroke="none" d="M-540 0h1680v380H-540z"/>
+ <path fill="url(#dots)" opacity=".6" stroke="none" d="M-540 0H600L-540 570Z"/>
+ <path fill="#e49246" d="M-62 252 414 55 854 348V430L290 538 -62 305Z"/>
+ <g transform="matrix(1 -.41 .9 .6 -62 246)">
+  <rect width="478" height="494" rx="19" fill="#ffd27b" stroke-width="7"/>
+  <path d="M33 32h414v414H33ZM102 32v414m69-414v414m69-414v414m69-414v414m69-414v414M33 101h414M33 170h414M33 239h414M33 308h414M33 377h414" stroke-width="3.2"/>
+ </g>
+ <use href="#white" x="101" y="246"/><use href="#black" x="169" y="218"/>
+ <use href="#white" x="228" y="257"/><use href="#white" x="439" y="170"/>
+ <use href="#black" x="159" y="288"/><use href="#black" x="286" y="300"/><use href="#white" x="222" y="333"/><use href="#black" x="412" y="313"/><use href="#white" x="539" y="325"/>
+ <g transform="translate(342 164) rotate(-14) scale(2.45)" stroke-width="2.6">
+  <use href="#black"/>
+  <path d="M-12-5v8m19-8v8" stroke="#fff8e5" stroke-width="5"/>
+  <path d="M-10 10q7 11 15 0" stroke="#fff9f1"/>
+  <path d="M-20 6h-4M17 6h4" stroke="#ff967c" stroke-width="4"/>
+ </g>
+ <use href="#star" x="109" y="108"/><use href="#star" x="497" y="225" transform="rotate(15 497 225)"/>
+ <path d="m200 99-31-10m49-13-16-29m48 19-3-29m192 43 18-26m-2 43 30-10"/>
+ <path fill="#ff7767" d="m58 141 18 12-14 21-16-11zM343 37l19-26 12 10-18 24Z" stroke-width="3"/>
+ <path d="M30 48q10-25 36-12" stroke="#fff7ea" stroke-width="8"/>
+ <use href="#white" transform="translate(-182 142) rotate(25) scale(1.4)"/>
+ <use href="#black" transform="translate(-296 350) rotate(-28) scale(2.1)"/>
+ <use href="#black" transform="translate(769 95) rotate(30) scale(1.4)"/>
+ <use href="#white" transform="translate(920 293) rotate(-22) scale(1.8)"/>
+ <use href="#star" x="-313" y="80"/><use href="#star" x="-140" y="331"/><use href="#star" x="997" y="134"/>
+ <path d="m-98 127 33 16m-58 17 16 21m807-97-33-11m38 36-31 6M-266 203l-23 30" stroke-width="8"/>
+</svg>

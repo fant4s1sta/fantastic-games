@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 180">
+  <title>五子棋</title>
+  <defs>
+    <path id="g0" d="M163 478V335H324C310 249 294 167 279 93H52V-51H953V93H765C779 220 791 355 796 475L680 483L654 478H507L529 623H891V767H107V623H366L347 478ZM440 93C454 166 469 249 484 335H630C625 260 618 175 610 93Z"/>
+    <path id="g1" d="M430 563V427H42V281H430V76C430 59 423 54 401 54C379 53 299 53 235 57C259 17 288 -50 297 -93C386 -94 458 -90 512 -67C566 -45 583 -5 583 72V281H961V427H583V487C698 552 814 641 899 725L788 811L755 803H141V660H592C542 623 484 588 430 563Z"/>
+    <path id="g2" d="M695 78C756 26 835 -48 870 -96L983 -14C948 29 879 88 823 133H977V262H884V601H965V730H884V854H745V730H614V854H478V730H406V601H478V262H387V133H518C478 82 423 32 368 0C398 -25 440 -70 460 -101C530 -58 603 10 655 87L580 133H774ZM614 601H745V562H614ZM614 453H745V412H614ZM614 303H745V262H614ZM153 855V672H34V538H148C122 426 72 295 13 221C36 181 67 114 80 72C107 113 131 167 153 227V-95H290V315C303 285 315 256 323 233L412 337C395 365 321 474 290 513V538H390V672H290V855Z"/>
+  </defs>
+  <g transform="translate(12 -3) skewX(-9)" stroke-linejoin="round">
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(91 99) rotate(-6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g1" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(206 87) rotate(2) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(321 97) rotate(5) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(91 95) rotate(-6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g1" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(206 83) rotate(2) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(321 93) rotate(5) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(91 86) rotate(-6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g1" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(206 74) rotate(2) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(321 84) rotate(5) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#ffda22" stroke="#ffda22" stroke-width="12" transform="translate(91 86) rotate(-6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g1" fill="#ffda22" stroke="#ffda22" stroke-width="12" transform="translate(206 74) rotate(2) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#fffbea" stroke="#fffbea" stroke-width="12" transform="translate(321 84) rotate(5) translate(-58,49) scale(.117,-.131)"/>
+  </g>
+</svg>

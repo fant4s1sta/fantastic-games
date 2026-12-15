@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>双生樱桃</title>
+  <path fill="#fff0eb" d="M0 0h100v100H0z"/>
+  <g fill="#ff8461">
+    <path transform="translate(12 40)" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8"/>
+    <path transform="translate(81 21)" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8"/>
+  </g>
+  <g transform="rotate(-6 50 50)" stroke="#251d2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M28 55Q53 40 55 16Q57 41 72 49" fill="none" stroke-width="5"/>
+    <path fill="#67da87" d="M54 21Q34 4 17 29Q38 39 54 21Z"/>
+    <path d="M33 26l21-5" stroke-width="3"/>
+    <circle cx="30" cy="65" r="21" fill="#ff5659"/>
+    <circle cx="70" cy="60" r="21" fill="#ff6864"/>
+    <path fill="none" d="M17 59q1-5 7-7m33 2q2-5 7-7" stroke="#ffdccb"/>
+    <path fill="none" d="M24 64v3m14-3v3m24-7v3m14-3v3" stroke-width="3.6"/>
+    <path fill="none" d="M28 70q3 5 6 0m32-4q3 5 6 0" stroke-width="2.6"/>
+  </g>
+</svg>

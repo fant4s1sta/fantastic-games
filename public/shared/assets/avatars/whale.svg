@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>蓝鲸泡泡</title>
+  <path fill="#ffdd55" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-7 50 50)">
+      <path fill="#5fc7ff" d="M16 57C16 22 68 22 72 59Q79 56 77 43Q84 40 89 47L98 43Q99 77 56 82Q16 86 16 57Z"/>
+      <path fill="#fff9e9" d="M19 62Q41 74 76 69C60 84 26 87 19 62Z" stroke-width="0"/>
+      <ellipse cx="29" cy="50" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="28.3" cy="48" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="55" cy="50" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="54.3" cy="48" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <path fill="none" stroke="#201d29" d="M37 55q5 7 10 0" stroke-width="3.3"/>
+      <ellipse cx="25" cy="57" rx="4.3" ry="2.6" fill="#ff91ac" stroke-width="0"/>
+      <ellipse cx="59" cy="57" rx="4.3" ry="2.6" fill="#ff91ac" stroke-width="0"/>
+      <path fill="#57dddd" d="M42 29Q38 20 29 24Q22 16 32 14Q42 12 44 21Q53 4 62 14Q67 24 56 23Q48 22 46 29Z" stroke-width="3"/>
+      <path transform="translate(24 39) scale(0.6)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    </g>
+  </g>
+</svg>

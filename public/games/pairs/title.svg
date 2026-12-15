@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525 180">
+  <title>翻翻配对</title>
+  <defs>
+    <path id="g0" d="M208 621H147L188 633C182 656 168 694 156 724L208 727ZM61 312 60 -94H165V-52H366V-82H476V312H110C145 345 178 386 208 429V325H328V422C361 389 394 355 414 330L485 442C469 454 415 490 370 517H478V621H439L477 709L374 738C367 704 352 656 339 621H328V737C384 743 438 751 486 760L416 854C320 834 169 819 38 812C50 788 63 747 67 721L140 723L64 703C73 678 82 646 88 621H36V517H146C110 476 62 435 19 409C32 383 49 345 61 312ZM219 87V53H165V87ZM314 87H366V53H314ZM219 178H165V207H219ZM314 178V207H366V178ZM477 241 532 142 610 223V43C610 30 606 26 594 26C583 25 547 25 514 27C530 -4 547 -58 550 -91C610 -91 652 -87 685 -67C717 -47 725 -13 725 41V241L767 165L843 240V46C843 32 838 27 825 27C811 27 768 26 729 29C746 -3 764 -60 768 -93C835 -93 882 -90 917 -69C952 -49 961 -14 961 44V813H744V693H843V506C835 547 824 593 814 631L725 615V816H505V696H610V509C598 548 584 591 570 627L481 605C502 542 525 458 534 408L610 430V377C559 323 511 273 477 241ZM725 606C739 543 753 463 758 414L843 432V388C799 345 757 305 725 277Z"/>
+    <path id="g2" d="M527 809V669H799V511H531V103C531 -39 570 -80 692 -80C717 -80 790 -80 816 -80C928 -80 965 -26 979 148C941 157 880 182 849 206C843 78 837 55 803 55C786 55 730 55 715 55C680 55 675 60 675 104V373H799V314H940V809ZM158 132H366V83H158ZM158 230V301C172 292 196 272 205 261C243 309 251 380 251 434V513H273V365C273 300 286 284 332 284C341 284 349 284 358 284H366V230ZM34 820V693H163V632H49V-88H158V-28H366V-74H480V632H379V693H498V820ZM255 632V693H285V632ZM158 307V513H188V435C188 395 186 347 158 307ZM336 513H366V351L360 355C358 352 356 351 347 351C345 351 343 351 341 351C336 351 336 352 336 366Z"/>
+    <path id="g3" d="M466 381C510 314 553 224 567 166L692 230C676 290 628 374 582 438ZM49 436C106 387 166 330 222 271C171 166 106 81 25 26C59 -1 104 -56 127 -93C209 -29 275 52 328 149C363 106 391 65 411 28L524 138C495 188 449 245 395 302C437 423 465 562 480 722L385 749L360 744H62V606H322C311 540 296 477 278 417C234 457 190 496 148 530ZM727 855V642H489V503H727V82C727 65 721 60 704 60C686 60 633 60 581 63C601 19 622 -51 626 -94C709 -94 773 -88 816 -63C858 -38 871 3 871 81V503H971V642H871V855Z"/>
+  </defs>
+  <g transform="translate(12 -3) skewX(-9)" stroke-linejoin="round">
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(91 100) rotate(-7) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(206 89) rotate(-1) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(321 90) rotate(-4) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g3" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(436 99) rotate(6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(91 96) rotate(-7) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(206 85) rotate(-1) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(321 86) rotate(-4) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g3" fill="#ff5336" stroke="#ff5336" stroke-width="104" transform="translate(436 95) rotate(6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(91 87) rotate(-7) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(206 76) rotate(-1) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(321 77) rotate(-4) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g3" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(436 86) rotate(6) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#ffda22" stroke="#ffda22" stroke-width="12" transform="translate(91 87) rotate(-7) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g0" fill="#ffda22" stroke="#ffda22" stroke-width="12" transform="translate(206 76) rotate(-1) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g2" fill="#fffbea" stroke="#fffbea" stroke-width="12" transform="translate(321 77) rotate(-4) translate(-58,49) scale(.117,-.131)"/>
+    <use href="#g3" fill="#fffbea" stroke="#fffbea" stroke-width="12" transform="translate(436 86) rotate(6) translate(-58,49) scale(.117,-.131)"/>
+  </g>
+</svg>

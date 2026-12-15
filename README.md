@@ -1,0 +1,94 @@
+# Fantastic Games
+
+by Fantasista
+
+手机竖屏优先的 H5 桌游合集。大厅提供游戏搜索、收藏、最近玩过、玩家资料和房号入口。H5 使用原生 ES Modules。Go 服务提供静态资源、联机规则判定和 WebSocket 推送。前端无需打包，线上运行无需 Node.js。
+
+| 游戏 | 页面 | 支持模式 |
+| --- | --- | --- |
+| 胡闹运动会 | [/games/athletics/](public/games/athletics/) | 单人对战 AI、2～6 人在线房间、AI 补位 |
+| 五子棋 | [/games/gomoku/](public/games/gomoku/) | 单人对战 AI、双人同屏、双人在线、本地悔棋 |
+| 黑白棋 | [/games/reversi/](public/games/reversi/) | 单人对战 AI、双人同屏、双人在线、合法落点提示、本地悔棋 |
+| 翻翻配对 | [/games/pairs/](public/games/pairs/) | 单人挑战、双人同屏、双人在线、个人最佳步数 |
+
+## 运行和测试
+
+使用 Go 1.25 或更高版本，从仓库根目录启动。首次构建会按 go.mod 下载 WebSocket 依赖。
+
+```sh
+go run -buildvcs=false ./cmd/server
+```
+
+也可保留原来的 `npm start` 入口。测试环境需另装 Node.js 22 或 24，运行以下命令检查 Go 后端、HTTP 与 WebSocket 协议、浏览器规则和跨语言对照结果。
+
+```sh
+npm test
+go test -race -count=1 ./...
+REPLAY_SEEDS=150 go test -count=1 -v ./server/games/athletics
+```
+
+浏览器打开 [桌游大厅](http://localhost:3000/)。同一 Wi-Fi 下的手机打开启动日志中电脑的局域网地址。自定义端口可运行 `PORT=8080 go run -buildvcs=false ./cmd/server`。
+
+大厅的「游戏大厅」「我的收藏」「最近玩过」在页内切换，网址和浏览历史保持不变。当前选择保存在该标签页的 `sessionStorage` 中，刷新、浏览器后退或从游戏返回大厅时会恢复。旧版 `#all`、`#favorites` 和 `#recent` 链接仍可打开对应栏目。
+
+在微信内打开时，进入游戏和返回大厅共用一条浏览历史，避免因站内跳转唤起微信的前进、后退工具栏。请通过游戏内的「大厅」入口返回，微信的返回键可能直接退出网页。其他浏览器保留正常的前进和后退行为。
+
+房主选择一款游戏，点击「多人在线对战」和「创建房间」。其他玩家在大厅点击「加入房间」并输入六位房间号，即可自动进入对应游戏，也可以打开邀请链接。人数到齐后由房主开始。邀请链接沿用当前访问地址，房主请避免分享 localhost。旧版 `/?room=123456` 链接仍可使用。
+
+五子棋和黑白棋由房主执黑，在线对局关闭悔棋。翻翻配对由房主先翻，配对成功继续，错配后双方短暂看到牌面，再由服务器盖回并换手。这三款游戏在对局中主动离开或失联超过 90 秒视为弃权。刷新后在原浏览器点击「返回在线房间」即可重连。运动会延续原有的 AI 代打规则。
+
+收藏、最近游戏、昵称和本地存档保存在当前浏览器的 localStorage。更换浏览器、域名或端口会使用独立的数据。沿用旧版的 `hn-` 存储键以兼容已有运动会进度。联机房间保存在服务器内存里，重启服务会清空房间。
+
+## 代码结构
+
+```text
+public/
+  index.html            大厅入口
+  catalog.js            游戏清单与入口路径
+  lobby/                大厅交互、布局、品牌图标
+  shared/               棋盘界面、通用组件、存储、玩家头像与角色图
+    game-home.js         全屏游戏首页、单人和联机入口
+    game-home.css        首页布局、标题和主按钮样式
+    rooms/              联机客户端、建房、邀请和等候室界面
+  games/
+    athletics/          胡闹运动会客户端、规则、角色说明与专属素材
+    gomoku/             五子棋
+    reversi/            黑白棋
+    pairs/              翻翻配对、独立牌面与规则
+cmd/server/main.go      Go 入口、端口与定时调度
+server/
+  transport/            静态文件、HTTP 指令、WebSocket 订阅
+  rooms/                房间生命周期、会话校验、超时与私有快照
+  games/                联机规则与游戏注册表
+    athletics/          运动会联机引擎、角色效果与 AI
+tests/
+  integration/          H5 资源和联机协议测试，由 Go 启动临时测试服务
+  games/                按游戏分组的浏览器规则测试和回放脚本
+```
+
+玩家资料由[公共编辑器](public/shared/profile-editor.js)统一维护。头像使用[独立的 SVG 素材](public/shared/assets/avatars/)，在[头像清单](public/shared/avatars.js)末尾追加新项即可。头像编号按清单顺序保存，请保留已有顺序。读取资料时兼容旧版 `hn-profile`，保存时写入 `fg:lobby:profile`。
+
+## 接入新游戏
+
+1. 在 `public/games/<id>/` 放置 `index.html`、`app.js`、封面及规则模块。目录名使用小写英文、数字和短横线。独立页面使用相对资源路径，返回大厅使用 `<a href="/">`。公共棋盘已接入微信导航。自定义页面在游戏根节点上调用一次 `const navigate = bindGameNavigation(root)`（来自 `public/catalog.js`），代码触发的跳转也使用 `navigate(url)`。
+2. 在 [游戏清单](public/catalog.js) 注册唯一 id、中文名、分类、人数、预计时长、封面路径、主题色和介绍。全屏主页复用 [gameHome](public/shared/game-home.js)，支持标题图 `logo`、英文副标题 `subtitle` 和专用插画 `scenery`，未指定插画时使用 `cover`。数组顺序决定大厅和轮播的顺序。已发布的 id 不宜更名，否则会影响收藏、存档和分享链接。
+3. 用 [存储模块](public/shared/storage.js) 的 `rememberGame(id)` 记录访问，使用 `gameStorage(id)` 隔离存档。支持续玩时写入 `save`，完赛时清除，并处理 `?resume=1`。复用 [通用对局界面](public/shared/table.js) 时已包含最近访问和续玩入口。
+4. 规则模块可在 Node 中直接测试，避免绑定 DOM。棋类可以参考 [五子棋](public/games/gomoku/engine.js) 和 [棋盘界面](public/shared/board.js)。联机游戏在 [服务端注册表](server/games/games.go) 注册规则适配器，设置清单的 `online: true`，复用[公共联机客户端](public/shared/rooms/client.js)。
+5. 在 `tests/games/<id>/` 增加测试，在对应的 Go 包中补充服务端测试，并执行 `npm test`。修改 public 中的静态文件无需重启本地 Go 服务。提交前检查手机尺寸、浏览器返回、刷新和恢复对局。
+
+Go 代码使用 gofmt，前端使用两空格缩进。统一使用 UTF-8 和 LF，格式化配置见 .editorconfig 和 .prettierrc.json。图片与规则源文件跟随项目管理，导出压缩包和测试截图放在仓库外。
+
+## 提交规范
+
+直接在 `main` 上提交并推送，提交消息使用 Conventional Commits 格式和中文描述。首次克隆后执行 `git config --local core.hooksPath .githooks` 启用标题检查。详见[提交规范](AGENTS.md)。
+
+## 部署
+
+```sh
+docker build -t fantastic-games .
+docker run --rm -p 3000:3000 fantastic-games
+```
+
+镜像由 Go 多阶段构建，运行层只包含静态编译的服务程序与 public 资源。也可用 `go build -buildvcs=false -o bin/fg ./cmd/server` 构建程序，在含有 public 目录的工作目录下执行。
+
+如需异地联机，可部署一个 Go 实例并用 HTTPS 反向代理整个站点，页面与 API 保持同源。代理需转发原始 Host 并允许 `/api/rooms/ws` 的 WebSocket Upgrade，空闲超时建议至少 60 秒。仅托管 public 目录无法提供在线房间。当前版本适合熟人房间试玩，未实现账号、跨实例房间同步或持久化联机对局。

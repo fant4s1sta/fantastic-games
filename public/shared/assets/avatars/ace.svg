@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>黑桃小将</title>
+  <path fill="#ffabc7" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(4 50 50)">
+      <g transform="rotate(-15 50 50)">
+        <rect x="20" y="19" width="51" height="65" rx="8" fill="#a48aff" stroke-width="4"/>
+      </g>
+      <g transform="rotate(10 50 50)">
+        <rect x="24" y="15" width="53" height="70" rx="7" fill="#fff9e9" stroke-width="4"/>
+        <path fill="#44405a" d="M51 25C45 33 35 36 35 44Q36 54 48 49L45 55H57L54 49Q66 54 67 44C67 36 57 33 51 25Z" stroke-width="3"/>
+        <ellipse cx="37" cy="61" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+        <ellipse cx="36.3" cy="59" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+        <path fill="none" d="M59 62q4 -7 9 -1" stroke-width="3.7"/>
+        <path fill="none" stroke="#201d29" d="M45 66q5 7 10 0" stroke-width="3.3"/>
+        <ellipse cx="33" cy="68" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+        <ellipse cx="67" cy="68" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+        <ellipse cx="31" cy="23" rx="2.5" ry="2.5" fill="#ff534b" stroke-width="0"/>
+        <ellipse cx="70" cy="76" rx="2.5" ry="2.5" fill="#ff534b" stroke-width="0"/>
+      </g>
+    </g>
+  </g>
+</svg>

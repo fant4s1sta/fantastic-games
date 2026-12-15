@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>小狐狸</title>
+  <path fill="#7edcff" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-5 50 50)">
+      <path fill="#ff9f40" d="M18 47L14 14Q28 15 39 29Q50 26 61 29Q72 15 86 14L82 47L90 63Q75 83 50 85Q25 83 10 63Z"/>
+      <path fill="#fa7063" d="M22 24L34 34L23 41Z" stroke-width="0"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#fa7063" d="M22 24L34 34L23 41Z" stroke-width="0"/>
+      </g>
+      <path fill="#fff9e9" d="M13 63Q28 54 50 65Q70 54 87 63Q75 82 50 83Q25 81 13 63" stroke-width="0"/>
+      <ellipse cx="34" cy="54" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="33.3" cy="52" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <path fill="none" d="M62 55q4 -7 9 -1" stroke-width="3.7"/>
+      <path fill="none" stroke="#201d29" d="M45 59q5 7 10 0" stroke-width="3.3"/>
+      <ellipse cx="30" cy="61" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <ellipse cx="70" cy="61" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <path fill="#201d29" d="M45 59Q45 55 55 57Q59 58 51 64Q49 65 45 59" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>跳跳骑士</title>
+  <path fill="#74e7ca" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-7 50 50)">
+      <path fill="#44405a" d="M29 81L35 62Q21 68 18 54L34 30L35 12L48 21Q77 16 79 57L72 81Z"/>
+      <path fill="#fff9e9" d="M27 81Q36 69 48 56Q44 54 28 63Q15 63 15 50L31 30L32 13L45 23Q65 25 65 54L68 81Z"/>
+      <path fill="#ffcf32" d="M64 35L79 29L76 42L85 47L78 57L84 65L68 70Z" stroke-width="3"/>
+      <ellipse cx="40" cy="39" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="39.3" cy="37" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="46" cy="48" rx="6" ry="3" fill="#ff91ac" stroke-width="0"/>
+      <ellipse cx="23" cy="51" rx="2.5" ry="2.5" fill="#201d29" stroke-width="0"/>
+      <path fill="none" d="M27 59L33 55" stroke-width="2.8"/>
+      <rect x="20" y="75" width="58" height="12" rx="5" fill="#ff534b" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

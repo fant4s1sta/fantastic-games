@@ -1,0 +1,136 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { Game } from '../../../public/games/athletics/game.js'
+import { cards } from '../../../public/games/athletics/cards.js'
+import { existsSync } from 'node:fs'
+
+function setup(ids, pos) {
+  const g = new Game(
+    ids.map((n) => '玩家' + n),
+    {},
+    44,
+  )
+  g.racers = ids.map((id, i) => ({
+    id,
+    p: i,
+    skill: id,
+    pos: pos[i],
+    down: false,
+    done: false,
+    played: 0,
+  }))
+  g.active = g.racers[0]
+  g.out = []
+  g.order = []
+  g.chain = new Set()
+  g.reactions = new Set()
+  g.effects = 0
+  g.round = 1
+  return g
+}
+function run(gen, answer = (q) => q.ai) {
+  let it = gen.next(),
+    n = 0
+  while (!it.done) {
+    assert.ok(n++ < 60)
+    it = gen.next(answer(it.value))
+  }
+}
+test('36 张图鉴都有对应原图', () => {
+  assert.equal(cards.length, 37)
+  for (const c of cards.slice(1))
+    assert.ok(existsSync('public/shared/assets/characters/' + c.name + '.png'))
+})
+test('香蕉、浪漫家和蹭蹭怪的连锁', () => {
+  const g = setup([29, 30, 3], [3, 4, 5])
+  run(g.move(g.active, 5))
+  assert.deepEqual(
+    g.racers.map((r) => r.pos),
+    [10, 6, 5],
+  )
+  assert.equal(g.active.down, true)
+})
+test('尺蠖截走 1 点，起哄者前进，船长获得下回合', () => {
+  const g = setup([7, 19, 16, 32], [1, 4, 8, 11])
+  g.die = () => 1
+  run(g.turn(g.active))
+  assert.deepEqual(
+    g.racers.map((r) => r.pos),
+    [1, 5, 10, 11],
+  )
+  assert.equal(g.next.id, 32)
+})
+test('较真怪限制额外移动，冲线后技能失效', () => {
+  const g = setup([14, 33, 7], [29, 29, 20])
+  run(g.move(g.active, 2))
+  assert.equal(g.active.pos, 29)
+  run(g.move(g.find(33), 3))
+  run(g.move(g.active, 2))
+  assert.deepEqual(g.order, [33, 14])
+  assert.deepEqual(
+    g.players.map((p) => p.score),
+    [1, 3, 0],
+  )
+})
+test('互相触发的跟随只结算一轮', () => {
+  const g = setup([30, 34, 31], [0, 0, 0])
+  run(g.trigger(g.find(31)))
+  assert.deepEqual(
+    g.racers.map((r) => r.pos),
+    [2, 2, 0],
+  )
+})
+test('预测自己夺冠可包揽前两名', () => {
+  const g = setup([25, 19, 30], [29, 0, 1])
+  g.active.prediction = 25
+  run(g.move(g.active, 2))
+  assert.deepEqual(g.order, [25, 25])
+  assert.equal(g.players[0].score, 4)
+})
+test('狂野箭头、跌倒与星星独立结算', () => {
+  const g = setup([13, 14, 33], [1, 0, 0])
+  g.round = 2
+  run(g.move(g.active, 1))
+  assert.equal(g.active.pos, 5)
+  run(g.move(g.active, 1))
+  assert.ok(g.active.down)
+  run(g.move(g.active, 5))
+  assert.equal(g.players[0].score, 1)
+})
+test('双人蛇形选秀和暗选校验', () => {
+  const g = new Game(['a', 'b'], { draft: true }, 80)
+  const s = g.q.who[0]
+  for (const next of [0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1]) {
+    assert.deepEqual(g.q.who, [s ^ next])
+    assert.ok(g.act(s ^ next, g.q.pool[0]))
+  }
+  const [a, b] = g.players[0].hand
+  assert.equal(g.act(0, [a, a]), false)
+  assert.equal(g.act(0, [a, g.players[1].hand[0]]), false)
+  assert.ok(g.act(0, [b, a]))
+  assert.equal(g.view(1).players[0].hand.length, 0)
+  assert.deepEqual(g.view(1).racers, [])
+  assert.ok(g.act(1, g.bot(1)))
+  assert.deepEqual(
+    g.racers.slice(0, 2).map((a) => a.id),
+    [b, a],
+  )
+})
+test('多种人数、发牌方式、四场完赛与存档重放', () => {
+  for (const k of [1089, 3338, 4269, ...Array.from({ length: 250 }, (_, i) => i)]) {
+    const names = Array.from({ length: 2 + (k % 5) }, (_, i) => 'AI ' + i)
+    const g = new Game(names, { draft: k % 2, dual: k % 3 }, k)
+    while (g.q) {
+      const i = g.q.who.find((i) => g.waiting(i))
+      assert.ok(g.act(i, g.bot(i)))
+      assert.ok(g.actions.length < 1200)
+    }
+    assert.equal(g.phase, 'final')
+    assert.equal(g.history.length, 4)
+    const ids = g.history.flatMap((h) => h.lineup.map((a) => a.id))
+    assert.equal(new Set(ids).size, names.length * 4 * g.width)
+    const copy = new Game(names, g.settings, k)
+    for (const [i, choice] of g.actions) assert.ok(copy.act(i, choice))
+    assert.deepEqual(copy.view(0), g.view(0))
+  }
+})

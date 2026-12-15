@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>墨镜太阳</title>
+  <path fill="#7edcff" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-9 50 50)">
+      <path fill="#ff9f40" d="M50 6L60 20L76 14L76 31L92 36L82 50L92 64L76 69L76 86L60 80L50 94L40 80L24 86L24 69L8 64L18 50L8 36L24 31L24 14L40 20Z"/>
+      <ellipse cx="50" cy="50" rx="30" ry="30" fill="#ffcf32" stroke-width="3.5"/>
+      <path fill="none" d="M20 43H80" stroke-width="3.5"/>
+      <path fill="#201d29" d="M22 41H46Q46 58 34 58T22 41Z" stroke-width="3"/>
+      <path fill="#fff9e9" d="M25 44H32L27 51Z" stroke-width="0"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#201d29" d="M22 41H46Q46 58 34 58T22 41Z" stroke-width="3"/>
+        <path fill="#fff9e9" d="M25 44H32L27 51Z" stroke-width="0"/>
+      </g>
+      <path fill="none" d="M43 62Q50 70 57 62" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>

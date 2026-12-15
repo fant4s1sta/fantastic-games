@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>翻翻配对 · 神秘问号</title>
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.5" fill="#7051cf"/>
+    </pattern>
+    <path id="hook" d="M29 31C31 11 71 9 73 31C75 49 55 48 55 57Q55 60 51 60H42Q39 60 39 56C39 40 56 41 56 33C56 26 46 26 45 34Q44 37 41 37L32 35Q28 34 29 31Z"/>
+  </defs>
+  <path fill="#b09aff" d="M0 0h100v100H0z"/>
+  <rect x="5.5" y="5.5" width="89" height="89" rx="11" fill="#9174ef"/>
+  <path fill="url(#dots)" d="M6 68 94 29V83Q94 94 83 94H17Q6 94 6 83Z"/>
+  <rect x="6" y="6" width="88" height="88" rx="11" stroke="#fff3ff" stroke-width="2.6" fill="none"/>
+  <g fill="#fff9db">
+    <path d="M20 37Q21 47 29 48Q21 49 20 59Q19 49 11 48Q19 47 20 37Z"/>
+    <path d="M76 54Q77 66 87 67Q77 68 76 80Q75 68 65 67Q75 66 76 54Z"/>
+    <circle cx="26" cy="68" r="2.6"/>
+    <circle cx="81" cy="42" r="2.6"/>
+  </g>
+  <g transform="rotate(10 50 50)" stroke="#251d2b" stroke-width="4" stroke-linejoin="round">
+    <g fill="#ff826c" transform="translate(2 4)">
+      <use href="#hook"/>
+      <circle cx="47" cy="74" r="8.5"/>
+    </g>
+    <g fill="#ffdc3e">
+      <use href="#hook"/>
+      <circle cx="47" cy="74" r="8.5"/>
+    </g>
+    <path d="M37 28Q40 22 48 22" stroke="#fff7bd" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <circle cx="45" cy="72" r="2.6" fill="#fff7bd" stroke="none"/>
+  </g>
+</svg>
