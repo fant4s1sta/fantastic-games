@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+import { readFileSync } from 'node:fs'
+
+const message = readFileSync(process.argv[2], 'utf8')
+const subject = message.split(/\r?\n/).find((line) => line.trim() && !line.startsWith('#')) ?? ''
+const format = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(?:\([a-z0-9][a-z0-9._/-]*\))?!?: (\S.*)$/u
+const description = format.exec(subject)?.[2]
+
+if (!description || !/\p{Script=Han}/u.test(description)) {
+  console.error('请按「类型(范围): 中文描述」填写提交标题，范围可省略。')
+  console.error('示例  fix(rooms): 修复重连后头像未更新的问题')
+  console.error('完整规范见 AGENTS.md。')
+  process.exitCode = 1
+}
