@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" stroke="#21202b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern stroke="none" id="turf" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <rect width="44" height="44" fill="#85db82"/>
+      <path d="M0 0h22v44H0z" fill="#95e68d"/>
+    </pattern>
+    <path id="spark" d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9Z" fill="#fff6a5" stroke-width="1.6"/>
+    <path id="grass" d="M-5-2l3 3M0-5l1 4m5-2-2 4" stroke="#399d69" stroke-width="2"/>
+    <path id="arrow" d="M-5-4l5 4-5 4m7-8 5 4-5 4" fill="none" stroke="#fffbe4" stroke-width="3.5"/>
+    <g id="corner">
+      <use href="#spark" transform="translate(16 18) rotate(-12) scale(1.2)" fill="#ffd526"/>
+      <path d="M36 9l-4 7M12 37l6-4" stroke="#ff7056" stroke-width="4"/>
+    </g>
+  </defs>
+  <use href="#corner"/>
+  <use href="#corner" transform="translate(360 360) rotate(180)"/>
+  <use href="#corner" transform="translate(360 0) rotate(90)"/>
+  <use href="#corner" transform="translate(0 360) rotate(-90)"/>
+  <rect x="50" y="50" width="260" height="260" rx="75" fill="url(#turf)"/>
+  <rect x="63" y="63" width="234" height="234" rx="58" fill="none" stroke="#208655" stroke-opacity=".38" stroke-width="12"/>
+  <rect x="75" y="75" width="210" height="210" rx="47" fill="none" stroke="#faffda" stroke-opacity=".68" stroke-dasharray="5 5" stroke-width="2"/>
+  <use href="#grass" x="97" y="139"/>
+  <use href="#grass" x="208" y="88"/>
+  <use href="#grass" x="262" y="210"/>
+  <use href="#grass" x="110" y="225"/>
+  <use href="#grass" x="132" y="264"/>
+  <use href="#grass" x="234" y="267"/>
+  <use href="#arrow" transform="translate(85 181) rotate(90)"/>
+  <use href="#arrow" transform="translate(275 181) rotate(-90)"/>
+  <use href="#arrow" transform="translate(125 87) rotate(180)"/>
+  <use href="#arrow" transform="translate(235 87) rotate(180)"/>
+  <use href="#arrow" x="126" y="281"/>
+  <use href="#arrow" x="234" y="281"/>
+</svg>

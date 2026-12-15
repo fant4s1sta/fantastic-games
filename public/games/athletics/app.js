@@ -9,7 +9,9 @@ import {
   escapeText as esc,
 } from '../../shared/rooms/ui.js'
 import { cards } from './cards.js'
-import { Game, prizes, wild, FINISH } from './game.js'
+import { Game, prizes } from './game.js'
+import { animatePieces, board, piecePositions, trackName } from './track.js'
+import { throwDie } from './die.js'
 import { icon } from '../../shared/icons.js'
 import { characters } from '../../shared/characters.js'
 import { mountProfileEditor, saveProfileEditor } from '../../shared/profile-editor.js'
@@ -106,11 +108,11 @@ function rules() {
     <h3>四场比赛，累计得分最高获胜</h3>
     <p>2～6 人参赛，同分共享胜利。每场暗选 1 名运动员，亮牌后轮流掷骰前进，每位运动员整局只能上场一次。双人每场派 2 名，三人也可选双角色，按点选顺序依次行动。</p>
     <h3>组建队伍</h3><p>快速玩法直接随机发牌。选秀玩法每轮先顺时针再逆时针选人，下一轮首选顺延。首场随机掷骰定先手，以后由上场最先被淘汰或最落后者先手，双角色则由上场得分最低者先手。</p>
-    <h3>从起点走 30 步冲线</h3><p>点选「掷骰子」进行主要移动，主动技能出现时由你选择。被动技能自动结算，跌倒跳过下次主要移动。点击运动员头像查技能，点击赛况查看连锁记录。</p>
-    <p>普通与狂野赛道交替。狂野赛道的 ★ 得 1 分，带正负数的箭头会额外移动，× 代表跌倒。</p>
+    <h3>从底部起点逆时针走 30 步冲线</h3><p>点选「掷骰子」进行主要移动，主动技能出现时由你选择。被动技能自动结算，跌倒跳过下次主要移动。点击运动员头像查技能，点击赛况查看连锁记录。</p>
+    <p>普通与狂野赛道交替。狂野赛道的 ★ 得 1 分，正数前进、负数后退，× 代表跌倒。</p>
     <h3>第二名冲线，本场结束</h3>
     <p>仅剩一人时自动取得剩余最高名次。额外积分始终保留。四场冠亚军分别得分如下。</p>
-    ${prizes.map(([a, b], i) => `<div class="line">第 ${i + 1} 场 · ${track(i + 1)} <b>冠军 +${a}　亚军 +${b}</b></div>`).join('')}
+    ${prizes.map(([a, b], i) => `<div class="line">第 ${i + 1} 场 · ${trackName(i + 1)} <b>冠军 +${a}　亚军 +${b}</b></div>`).join('')}
     ${btn('gallery', '查看 36 名运动员', 'big yellow')}</article>`,
   )
 }
@@ -194,8 +196,11 @@ function lobby() {
     (room.settings.draft ? '轮流选秀' : '随机发牌') + ' · ' + (dual ? '双' : '单') + '角色 · 共 4 场'
   return '<div class="panel lobby">' + waitingPanel(room, { start: '开始比赛', hint }) + '</div>'
 }
-const track = (r) => (r % 2 ? '普通赛道' : '狂野赛道')
-const position = (r) => r.done || (r.pos ? '第 ' + r.pos + ' 格' : '起点') + (r.down ? ' · 跌倒' : '')
+function position(r) {
+  if (r.done) return r.done
+  if (r.down) return (r.pos ? r.pos + '格' : '起点') + '·跌倒'
+  return r.pos ? '第 ' + r.pos + ' 格' : '起点'
+}
 function player(i) {
   return i === me() ? '你' : esc(v.players[i].name)
 }
@@ -228,7 +233,7 @@ function team() {
   const need = draft ? 1 : v.settings.dual ? 2 : 1
   const current = selection.at(-1)
   return `<div class="panel team">
-    <div class="team-top"><h2>${draft ? '挑选运动员' : '选择出场选手'}</h2><b>${draft ? q.stage.join(' / ') + ' 轮' : track(v.round)}</b></div>
+    <div class="team-top"><h2>${draft ? '挑选运动员' : '选择出场选手'}</h2><b>${draft ? q.stage.join(' / ') + ' 轮' : trackName(v.round)}</b></div>
     ${room ? standings() : ''}
     <p>${!mine ? waiting() : draft ? '轮到你选 1 名运动员' : need === 2 ? '暗选 2 名运动员，按选择顺序行动' : '暗选 1 名运动员，每人只能出赛一次'}</p>
     ${!draft ? `<div class="line"><span>先手 · ${player(v.first)}</span><span>冠 +${prizes[v.round - 1][0]}　亚 +${prizes[v.round - 1][1]}</span></div>` : ''}
@@ -238,22 +243,6 @@ function team() {
     ${btn('confirm', mine ? (draft ? '确认选人' : '确认出场') + '　' + selection.length + ' / ' + need : '等待其他玩家…', 'big yellow', !mine || selection.length !== need)}
   </div>`
 }
-function board() {
-  const racers = v.racers
-  const cell = (i) => {
-    const group = racers.filter((a) => !a.done && a.pos === i)
-    const tile = v.round % 2 === 0 && wild[i]
-    const mark =
-      tile === 'trip' ? '×' : tile === 'star' ? '★' : tile ? (tile > 0 ? '↗+' : '↙') + tile : ''
-    const row = Math.floor(i / 6),
-      col = row % 2 ? 6 - (i % 6) : (i % 6) + 1
-    return `<div style="grid-column:${col};grid-row:${row + 1}" class="cell ${tile === 'star' ? 'star' : tile === 'trip' ? 'trip' : tile ? 'boost' : ''} ${i === 0 ? 'origin' : ''} ${i % 6 === 5 ? 'bend' : ''}">
-      <span>${i || '起点'}</span><b>${mark}</b>
-      ${group.length ? `<div class="tokens count${group.length}">${group.map((a) => btn('info:' + a.id, image(a.id, cards[a.id].name), 'piece p' + a.p + (a.down ? ' down' : '') + (a.id === v.turn ? ' active' : ''))).join('')}</div>` : ''}
-    </div>`
-  }
-  return `<div class="board">${Array.from({ length: FINISH }, (_, i) => cell(i)).join('')}<div class="finish">终点</div><div class="boardfoot">${v.round % 2 ? '普通赛道' : '狂野赛道'} · ${FINISH} 步冲线</div></div>`
-}
 function race() {
   const q = v.q,
     mine = q.waiting.includes(me())
@@ -262,11 +251,11 @@ function race() {
   const d = v.dice
   return `<div class="panel race">
     ${standings()}
-    ${board()}
+    ${board(v)}
     <div class="runners ${v.racers.length > 4 ? 'many' : ''}">${v.racers.map((x) => btn('info:' + x.id, image(x.id) + '<span>' + cards[x.id].name + '</span><small>' + position(x) + '</small>', 'runner p' + x.p + (x.id === id ? ' current' : ''))).join('')}</div>
     ${btn('log', icon('book', 18) + '<span>' + (v.log[0] || '运动员已就位') + '</span>' + icon('arrow', 15), 'log')}
     <div class="turn"><div>${image(id)}<div><strong>${player(a.p)} · ${cards[id].name}</strong><small>${mine ? q.text : waiting()}</small></div>
-    ${d ? '<div class="die" title="' + cards[d.id].name + '">' + ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][d.value] + '<small>' + cards[d.id].name + '</small></div>' : ''}</div>
+    ${d ? '<div class="die" aria-label="' + cards[d.id].name + '掷出 ' + d.value + ' 点">' + ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][d.value] + '<small>' + cards[d.id].name + '</small></div>' : ''}</div>
     <div class="options ${q.options.length > 3 ? 'multi' : ''}">${mine ? q.options.map(([val, label, target], i) => btn('act:' + val, (i === 0 && q.kind === 'roll' ? icon('dice', 30) : '') + label, 'big ' + (!i ? 'yellow' : '')) + (target ? btn('info:' + target, icon('help', 15), 'mini') : '')).join('') : btn('wait', waiting(), 'big', true)}</div></div>
   </div>`
 }
@@ -315,8 +304,46 @@ function result() {
   </div>`
 }
 let prev = '',
-  lastRoll
+  lastRoll,
+  rolling = false
 function draw() {
+  const field = app.querySelector('.board')
+  const dice = v?.dice
+  // Present each roll once, before revealing movement or the next decision.
+  // A restored game has no previous board, so its last roll is already settled.
+  if (field && dice && dice.n !== lastRoll) {
+    lastRoll = dice.n
+    rolling = true
+    app.querySelector('.turn').setAttribute('inert', '')
+    const quick = local && fast && v.racers.find((r) => r.id === dice.id)?.p !== me()
+    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : quick ? 180 : 640
+    throwDie(field, dice, duration, (canvas) => {
+      beep(285)
+      // On a deciding roll the results screen replaces the whole field.
+      if (canvas && v.phase !== 'race') {
+        setTimeout(() => {
+          if (!canvas.isConnected) return
+          rolling = false
+          render()
+        }, 380)
+        return
+      }
+      rolling = false
+      render()
+      if (canvas) {
+        canvas.classList.add('landed')
+        app.querySelector('.board').append(canvas)
+        setTimeout(() => canvas.remove(), 1050)
+      }
+    })
+    return
+  }
+  if (rolling && dice && dice.n === lastRoll) return
+  rolling = false
+  lastRoll = dice?.n
+  render()
+}
+function render() {
   if (!room && !local) {
     app.innerHTML = home()
     return
@@ -346,37 +373,11 @@ function draw() {
   }
   const heading =
     { lobby: '联机房间', draft: '组建队伍', final: '最终排名' }[phase] || '第 ' + v.round + ' / 4 场'
-  const before = new Map(
-    [...app.querySelectorAll('.piece')].map((el) => [el.dataset.do, el.getBoundingClientRect()]),
-  )
-  app.innerHTML = `<div class="play"><div class="wrap"><header>${circle('back', 'back', '返回')}<b>${heading}</b>${circle('rules', 'help', '规则')}</header>
+  const course = phase === 'race' ? '<small>' + trackName(v.round) + '</small>' : ''
+  const before = piecePositions(app)
+  app.innerHTML = `<div class="play"><div class="wrap"><header>${circle('back', 'back', '返回')}<b>${heading}${course}</b>${circle('rules', 'help', '规则')}</header>
     ${{ lobby, draft: team, select: team, race, result, final: result }[phase]()}</div></div>`
-  if (phase === 'race') {
-    for (const el of app.querySelectorAll('.piece')) {
-      const r = before.get(el.dataset.do),
-        now = el.getBoundingClientRect()
-      if (r && (r.x !== now.x || r.y !== now.y))
-        el.animate(
-          [
-            { translate: r.x - now.x + 'px ' + (r.y - now.y) + 'px', scale: 1.3 },
-            { translate: '0px 0px', scale: 1 },
-          ],
-          { duration: fast ? 180 : 390, easing: 'ease-out' },
-        )
-    }
-    if (lastRoll !== v.dice?.n) {
-      lastRoll = v.dice?.n
-      app.querySelector('.die')?.animate(
-        [
-          { rotate: '-140deg', scale: 0.4 },
-          { rotate: '10deg', scale: 1.25 },
-          { rotate: '0deg', scale: 1 },
-        ],
-        { duration: 350 },
-      )
-      beep(285)
-    }
-  }
+  if (phase === 'race') animatePieces(app, before, fast)
 }
 function localUpdate() {
   clearTimeout(aiTimer)
@@ -398,8 +399,8 @@ function localUpdate() {
   if (i !== undefined)
     aiTimer = setTimeout(
       function run() {
-        if (modal.open) {
-          aiTimer = setTimeout(run, 350)
+        if (rolling || modal.open) {
+          aiTimer = setTimeout(run, rolling ? 100 : 350)
           return
         }
         local.act(i, local.bot(i))
@@ -445,6 +446,7 @@ const client = createRoomClient('athletics', {
   notify: toast,
 })
 function act(action) {
+  if (rolling) return
   if (room) return client.act(action)
   if (local.act(0, action)) localUpdate()
 }
