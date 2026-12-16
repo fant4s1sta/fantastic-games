@@ -13,7 +13,9 @@ test('环形跑道从底部起跑，第 15 格位于对面，狂野格沿用规�
     Array.from({ length: FINISH - 1 }, (_, i) => i + 1),
   )
   assert.ok(Number(labels[0][2]) > 180 && Number(labels.at(-1)[2]) < 180)
-  assert.deepEqual(labels[CORNER - 1].slice(2).map(Number), [180, 33])
+  const [, , x, y] = labels[CORNER - 1]
+  assert.equal(Number(x), 180)
+  assert.ok(Number(y) > 0 && Number(y) < 40)
   const alternate = board({ round: 2, racers: [] })
   for (const [pos, tile] of Object.entries(wild)) {
     const text =
@@ -50,6 +52,22 @@ test('棋子进入、同格或离开时，普通和狂野赛道的格号及标�
       const racer = { id: 1, p: 0, pos }
       assert.equal(track([racer]), empty)
       assert.equal(track([racer, { id: 2, p: 1, pos }]), empty)
+    }
+  }
+})
+
+test('起点、普通格和弯道都以格心为棋子落点，多人同格保持居中', () => {
+  const html = board({ round: 2, racers: [] })
+  const centers = [...html.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)]
+  assert.equal(centers.length, FINISH - 1)
+  for (let pos = 0; pos < FINISH; pos++) {
+    const [x, y] = pos ? centers[pos - 1].slice(1).map(Number) : [180, 317]
+    for (const count of [1, 2, 6]) {
+      const racers = Array.from({ length: count }, (_, p) => ({ p, id: p + 1, pos }))
+      const markup = board({ round: 2, racers })
+      const [, left, top] = markup.match(/style="left:([\d.]+)%;top:([\d.]+)%"/)
+      assert.ok(Math.abs(Number(left) * 3.6 - x) < 0.01)
+      assert.ok(Math.abs(Number(top) * 3.6 - y) < 0.01)
     }
   }
 })

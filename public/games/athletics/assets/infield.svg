@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" stroke="#21202b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" stroke="#272333" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <pattern stroke="none" id="turf" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-      <rect width="44" height="44" fill="#85db82"/>
-      <path d="M0 0h22v44H0z" fill="#95e68d"/>
+    <pattern stroke="none" id="turf" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <rect width="42" height="42" fill="#82dc93"/>
+      <path d="M0 0h21v42H0z" fill="#96e39b"/>
     </pattern>
-    <path id="spark" d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9Z" fill="#fff6a5" stroke-width="1.6"/>
-    <path id="grass" d="M-5-2l3 3M0-5l1 4m5-2-2 4" stroke="#399d69" stroke-width="2"/>
-    <path id="arrow" d="M-5-4l5 4-5 4m7-8 5 4-5 4" fill="none" stroke="#fffbe4" stroke-width="3.5"/>
+    <path id="grass" d="M-5-2l3 3M0-5l1 4m5-2-2 4" stroke="#39a66e" stroke-width="2"/>
+    <path id="arrow" d="M-6-5l5 5-5 5m7-10 5 5-5 5" fill="none" stroke="#fffde2" stroke-width="3.4"/>
     <g id="corner">
-      <use href="#spark" transform="translate(16 18) rotate(-12) scale(1.2)" fill="#ffd526"/>
+      <path d="M15 5q1 10 9 12-8 2-9 12-1-10-9-12 8-2 9-12Z" fill="#ffdc49" stroke-width="2.3"/>
       <path d="M36 9l-4 7M12 37l6-4" stroke="#ff7056" stroke-width="4"/>
     </g>
   </defs>
@@ -16,19 +15,18 @@
   <use href="#corner" transform="translate(360 360) rotate(180)"/>
   <use href="#corner" transform="translate(360 0) rotate(90)"/>
   <use href="#corner" transform="translate(0 360) rotate(-90)"/>
-  <rect x="50" y="50" width="260" height="260" rx="75" fill="url(#turf)"/>
-  <rect x="63" y="63" width="234" height="234" rx="58" fill="none" stroke="#208655" stroke-opacity=".38" stroke-width="12"/>
-  <rect x="75" y="75" width="210" height="210" rx="47" fill="none" stroke="#faffda" stroke-opacity=".68" stroke-dasharray="5 5" stroke-width="2"/>
-  <use href="#grass" x="97" y="139"/>
-  <use href="#grass" x="208" y="88"/>
-  <use href="#grass" x="262" y="210"/>
-  <use href="#grass" x="110" y="225"/>
-  <use href="#grass" x="132" y="264"/>
-  <use href="#grass" x="234" y="267"/>
-  <use href="#arrow" transform="translate(85 181) rotate(90)"/>
-  <use href="#arrow" transform="translate(275 181) rotate(-90)"/>
-  <use href="#arrow" transform="translate(125 87) rotate(180)"/>
-  <use href="#arrow" transform="translate(235 87) rotate(180)"/>
-  <use href="#arrow" x="126" y="281"/>
-  <use href="#arrow" x="234" y="281"/>
+  <rect x="65" y="65" width="230" height="230" rx="56" fill="url(#turf)"/>
+  <rect x="84" y="84" width="192" height="192" rx="38" fill="none" stroke="#138155" stroke-opacity=".36" stroke-width="13"/>
+  <rect x="96" y="96" width="168" height="168" rx="26" fill="none" stroke="#faffda" stroke-opacity=".72" stroke-dasharray="5 5" stroke-width="2"/>
+  <use href="#grass" x="109" y="143"/>
+  <use href="#grass" x="208" y="106"/>
+  <use href="#grass" x="249" y="211"/>
+  <use href="#grass" x="117" y="221"/>
+  <use href="#grass" x="142" y="249"/>
+  <use href="#grass" x="223" y="245"/>
+  <use href="#arrow" transform="translate(107 181) rotate(90)"/>
+  <use href="#arrow" transform="translate(253 181) rotate(-90)"/>
+  <use href="#arrow" transform="translate(180 107) rotate(180)"/>
+  <use href="#arrow" x="133" y="260"/>
+  <use href="#arrow" x="227" y="260"/>
 </svg>
