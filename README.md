@@ -92,3 +92,19 @@ docker run --rm -p 3000:3000 fantastic-games
 镜像由 Go 多阶段构建，运行层只包含静态编译的服务程序与 public 资源。也可用 `go build -buildvcs=false -o bin/fg ./cmd/server` 构建程序，在含有 public 目录的工作目录下执行。
 
 如需异地联机，可部署一个 Go 实例并用 HTTPS 反向代理整个站点，页面与 API 保持同源。代理需转发原始 Host 并允许 `/api/rooms/ws` 的 WebSocket Upgrade，空闲超时建议至少 60 秒。仅托管 public 目录无法提供在线房间。当前版本适合熟人房间试玩，未实现账号、跨实例房间同步或持久化联机对局。
+
+### Sealos 自动部署
+
+推送到 `main` 时，若改动涉及 `public/`、`cmd/`、`server/`、`go.mod`、`go.sum`、`Dockerfile` 或 `.dockerignore`，[Sealos 工作流](.github/workflows/sealos.yml) 会运行 `npm test`、构建镜像并启动容器检查首页。通过后推送带提交哈希和运行编号的镜像，更新现有单副本应用，等待新副本就绪并检查公网首页。**发布会清空进行中的联机房间。**
+
+在 GitHub Actions 的 Sealos 页面选择 Run workflow，使用 `main` 可手动验证测试、构建、镜像仓库登录、Kubernetes 服务端试运行和公网访问。手动验证不会推送镜像或重启应用。重跑历史 push 任务会重新发布对应版本，恢复旧代码建议在 `main` 上回退相关提交。
+
+部署凭据保存在仅允许 `main` 的 GitHub 环境 `sealos-production`。更换凭据后先运行手动验证。请勿把凭据写入仓库。
+
+| 环境密钥 | 用途 |
+| --- | --- |
+| `SEALOS_IMAGE` | 现有完整镜像仓库路径，不含标签 |
+| `SEALOS_REGISTRY_USER`、`SEALOS_REGISTRY_PASSWORD` | Harbor 机器人账号与密码 |
+| `SEALOS_KUBECONFIG` | Base64 编码的专用 kubeconfig，当前上下文指定命名空间，仅需对目标 Deployment 的 get 和 patch 权限 |
+| `SEALOS_DEPLOYMENT` | 现有 Deployment 名称，与目标容器同名 |
+| `SEALOS_URL` | 公网 HTTPS 根地址，末尾不带斜杠 |
