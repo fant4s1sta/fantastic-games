@@ -4,31 +4,34 @@ import { characters } from '../../shared/characters.js'
 
 export const trackName = (round) => (round % 2 ? '普通赛道' : '狂野赛道')
 
-const margin = 12
-const cellWidth = 48
-const width = 15 * cellWidth + 2 * margin
-// The rulebook shows the printed proportions. Live tiles reserve a second row for racers.
-const cellHeight = 96
-const height = 4 * cellHeight + 2 * margin
+// Portrait play rotates the printed route counterclockwise. Keep text, portraits
+// and numbers upright. Both pieces and animation waypoints use these coordinates.
+const width = 360
+const height = 556
+const margin = 8
+const step = 36
+const lane = 64
+const middle = (width - 2 * (margin + lane)) / 2
 const spaces = Array.from({ length: FINISH }, (_, i) => i)
-const colors = ['#ff482b', '#f18ac4', '#ffca39', '#53bf67', '#78b9f8']
+const colors = ['#ff573d', '#ff93ca', '#ffd044', '#60cc7b', '#79bfff']
 const [red, pink, yellow, green, blue] = colors
 const distances = { 5: blue, 10: pink, 15: yellow, 20: green, 25: blue }
 const arrows = { 7: green, 11: blue, 16: pink, 23: blue, 24: red }
 
-// START spans three columns. The outside corners belong to 12, 15 and 29.
-function cell(i, h) {
-  const column = i === 0 ? 0 : i <= 12 ? i + 2 : Math.min(14, 29 - i)
-  const row = Math.max(0, Math.min(3, i - 12))
-  return [margin + column * cellWidth, margin + row * h]
+function cell(i) {
+  if (i <= 12) return [margin, margin + (12 - i) * step, lane]
+  if (i < CORNER) return [margin + lane + (i - 13) * middle, margin, middle]
+  return [width - margin - lane, margin + (i - CORNER) * step, lane]
 }
 
 function center(i) {
-  const [x, y] = cell(i, cellHeight)
-  return [x + (i ? 24 : 72), y + 69]
+  const [x, y, w] = cell(i)
+  if (!i) return [x + w / 2, y + 65]
+  const offset = i >= CORNER ? w - 17 : w === middle ? w / 2 - 17 : 17
+  return [x + offset, y + step / 2]
 }
 
-function mark(i, tile) {
+function mark(i, tile, portrait = false) {
   if (tile === 'star') {
     const star = 'M0-22 6-8 22-7 10 4 14 20 0 12-14 20-10 4-22-7-6-8Z'
     return [
@@ -54,15 +57,16 @@ function mark(i, tile) {
   return [
     (tile > 0 ? '前进 ' : '后退 ') + Math.abs(tile) + ' 格',
     `<rect x="-24" y="-24" width="48" height="48" stroke="#783487" stroke-width="3" fill="${background}"/>
-    <g transform="scale(${right ? 1 : -1} 1)">
+    <g transform="rotate(${portrait ? -90 : 0}) scale(${right ? 1 : -1} 1)">
       <path d="M-21-16H-6M-21 16H-6M-16-19H-6M-16 19H-6" stroke-width="1.4"/>
       <path fill="${arrows[i]}" d="M-22-12H-3V-22L22 0-3 22V12H-22Z" stroke-width="1.8"/>
     </g><text fill="${background}">${Math.abs(tile)}</text>`,
   ]
 }
 
-function space(i, isWild, h) {
-  const [x, y] = cell(i, h)
+function previewSpace(i, isWild, h) {
+  const x = 12 + 48 * (i <= 12 ? i + 2 : Math.min(14, 29 - i))
+  const y = 12 + h * Math.max(0, Math.min(3, i - 12))
   const tile = isWild && wild[i]
   const [description, symbol] = tile ? mark(i, tile) : []
   const distance =
@@ -106,11 +110,12 @@ function podium(h) {
   </g>`
 }
 
-function surface(round, h) {
+export function trackPreview(round) {
+  const h = 46
   const isWild = round % 2 === 0
   const bottom = 12 + 4 * h
-  const artHeight = Math.min(2 * h - 10, 136)
-  return `<svg class="course" viewBox="0 0 ${width} ${bottom + 12}" role="img" aria-label="${trackName(round)}，左上角起跑，顺时针走 ${FINISH} 步到左侧终点">
+  const artHeight = 2 * h - 10
+  return `<svg class="course" viewBox="0 0 744 ${bottom + 12}" role="img" aria-label="${trackName(round)}，左上角起跑，顺时针走 ${FINISH} 步到左侧终点">
     <rect width="100%" height="100%" rx="44" fill="#19161e"/>
     <image class="track-art" href="./assets/${isWild ? 'wild-wilds' : 'mild-mile'}.svg" x="66" y="${12 + 2 * h - artHeight / 2}" width="612" height="${artHeight}" preserveAspectRatio="none"/>
     <g stroke="#181421" stroke-width="2.4" stroke-linejoin="round" font-size="26">
@@ -118,17 +123,62 @@ function surface(round, h) {
       ${podium(h)}${start(h)}
       ${spaces
         .slice(1)
-        .map((i) => space(i, isWild, h))
+        .map((i) => previewSpace(i, isWild, h))
         .join('')}
     </g>
   </svg>`
 }
 
-const surfaces = [surface(1, cellHeight), surface(2, cellHeight)]
-
-export function trackPreview(round) {
-  return surface(round, 46)
+function portraitSpace(i, isWild) {
+  const [x, y, w] = cell(i)
+  const tile = isWild && wild[i]
+  const [description, symbol] = tile ? mark(i, tile, true) : []
+  const inner = i >= CORNER ? 16 : w === middle ? w / 2 + 17 : w - 16
+  const corner = {
+    12: 'M0 24Q0 0 24 0H64V36H0Z',
+    15: 'M0 0H40Q64 0 64 24V36H0Z',
+    29: 'M0 0H64V12Q64 36 40 36H0Z',
+  }[i]
+  const label =
+    !isWild && distances[i] ? `<text fill="${distances[i]}" font-size="20">${i}</text>` : symbol
+  const direction = i < 12 ? -90 : i > CORNER ? 90 : 0
+  const chevron = `<path transform="rotate(${direction})" d="M-3-5 2 0-3 5" fill="none" stroke="#191421" opacity=".21" stroke-width="3.2" stroke-linecap="round"/>`
+  return `<g class="space" aria-label="第 ${i} 格${tile ? '，' + description : ''}" transform="translate(${x} ${y})">
+    <path fill="${colors[i % 5]}" d="${corner || 'M0 0H' + w + 'V36H0Z'}"/>
+    <g transform="translate(${inner} 18) scale(${tile ? 0.58 : 1})">${label || (corner ? '' : chevron)}</g>
+  </g>`
 }
+
+function portrait(round) {
+  const isWild = round % 2 === 0
+  return `<svg class="course" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${trackName(round)}，从左下角向上出发，顺时针走 ${FINISH} 步到右下角终点">
+    <rect width="360" height="556" rx="32" fill="#19161e"/>
+    <g stroke="#19161e" stroke-width="2" stroke-linejoin="round" font-size="28">
+      <path d="M8 440V32Q8 8 32 8H328Q352 8 352 32V524Q352 548 328 548H288V44H72V440Z" fill="none" stroke="white" stroke-width="5.5"/>
+      <g aria-label="起点">
+        <path fill="${blue}" stroke="white" stroke-width="5" d="M8 440H72V516a32 32 0 0 1-64 0Z"/>
+        <path fill="none" d="M8 440H72V516a32 32 0 0 1-64 0Z"/>
+        <text transform="translate(40 456) skewX(-12)" font-size="16" fill="#ff452a" stroke="#fff" textLength="52" lengthAdjust="spacingAndGlyphs">START</text>
+      </g>
+      <g aria-label="终点">
+        <path fill="#fff8e6" stroke="#fff" stroke-width="5" d="M288 512H140a18 18 0 0 0 0 36H288Z"/>
+        <path fill="${yellow}" d="M202 512H140a18 18 0 0 0 0 36H202Z"/>
+        <path fill="#acd9ff" d="M202 512H268V548H202Z"/>
+        <path stroke-dasharray="9 9" stroke-width="9" d="M273 512V548M282 548V512"/>
+        <g font-size="18" stroke="none" fill="#19161e">
+          <text x="181" y="530">1</text><text x="239" y="530">2</text>
+        </g>
+        <path fill="#ff9b29" d="M139 522H160Q159 534 152 534V537H156V540H143V537H147V534Q140 534 139 522Z"/>
+      </g>
+      ${spaces
+        .slice(1)
+        .map((i) => portraitSpace(i, isWild))
+        .join('')}
+    </g>
+  </svg>`
+}
+
+const surfaces = [portrait(1), portrait(2)]
 
 function tokens(i, group, turn) {
   if (!group.length) return ''
@@ -143,12 +193,16 @@ function tokens(i, group, turn) {
   return `<div class="tokens count${group.length}" data-pos="${i}" style="left:${(100 * x) / width}%;top:${(100 * y) / height}%">${pieces.join('')}</div>`
 }
 
-export function board({ round, racers, turn }) {
+export function board({ round, racers, turn, q }, infield = '') {
   const isWild = round % 2 === 0
   const groups = spaces.map((i) => racers.filter((a) => !a.done && a.pos === i))
   return `<div class="board">
     ${surfaces[Number(isWild)]}
-    ${groups.map((group, i) => tokens(i, group, turn)).join('')}
+    <div class="infield">
+      <img class="track-art" src="./assets/${isWild ? 'wild-wilds' : 'mild-mile'}.svg" alt="">
+      ${infield}
+    </div>
+    ${groups.map((group, i) => tokens(i, group, q?.actor || turn)).join('')}
   </div>`
 }
 

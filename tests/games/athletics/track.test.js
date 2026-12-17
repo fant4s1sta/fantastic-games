@@ -10,9 +10,15 @@ function spaces(html) {
   return [...matches].map(([, pos, x, y, color, shape]) => ({ pos: +pos, x: +x, y: +y, color, shape }))
 }
 
-test('规则图和实战图均从左上出发，顺时针走到左下，只有三个外角格带圆弧', () => {
+test('竖屏实战与横版示意的格序、配色及三个圆弧外角一致', () => {
   for (const round of [1, 2]) {
-    for (const html of [trackPreview(round), board({ round, racers: [] })]) {
+    const preview = trackPreview(round)
+    const live = board({ round, racers: [] })
+    assert.deepEqual(
+      spaces(live).map((t) => t.color),
+      spaces(preview).map((t) => t.color),
+    )
+    for (const html of [preview, live]) {
       const tiles = spaces(html)
       assert.deepEqual(
         tiles.map((t) => t.pos),
@@ -25,15 +31,18 @@ test('规则图和实战图均从左上出发，顺时针走到左下，只有�
       assert.match(html, /START/)
       assert.match(html, /aria-label="终点"/)
       assert.equal(new Set(tiles.map((t) => t.color)).size, 5)
-      const step = tiles[1].x - tiles[0].x
-      const row = tiles[12].y - tiles[11].y
-      assert.ok(step > 0 && row > 0)
-      assert.equal(tiles[0].x - tiles.at(-1).x, 3 * step)
-      for (const [i, tile] of tiles.entries()) {
+      const portrait = html === live
+      const [first, last] = [tiles[0], tiles.at(-1)]
+      const step = portrait ? first.y - tiles[1].y : tiles[1].x - first.x
+      assert.ok(step > 0)
+      assert.equal(portrait ? last.y - first.y : first.x - last.x, step * 3)
+      for (let i = 1; i < tiles.length; i++) {
+        const tile = tiles[i]
         if (i >= 5) assert.equal(tile.color, tiles[i - 5].color)
-        if (!i) continue
-        const delta = [tile.x - tiles[i - 1].x, tile.y - tiles[i - 1].y]
-        assert.deepEqual(delta, i < 12 ? [step, 0] : i < 15 ? [0, row] : [-step, 0])
+        const dx = tile.x - tiles[i - 1].x
+        const dy = tile.y - tiles[i - 1].y
+        const delta = portrait ? [Math.sign(dx), Math.sign(dy)] : [Math.sign(dy), Math.sign(-dx) || 0]
+        assert.deepEqual(delta, i < 12 ? [0, -1] : i < 15 ? [1, 0] : [0, 1])
       }
     }
   }
@@ -43,7 +52,7 @@ test('普通赛道每五格标记距离，狂野赛道按行进方向显示特�
   const normal = board({ round: 1, racers: [] })
   assert.match(normal, /mild-mile.svg/)
   assert.deepEqual(
-    [...normal.matchAll(/font-size="29">(\d+)<\/text>/g)].map((m) => +m[1]),
+    [...normal.matchAll(/font-size="20">(\d+)<\/text>/g)].map((m) => +m[1]),
     [5, 10, 15, 20, 25],
   )
   const alternate = board({ round: 2, racers: [] })
@@ -59,7 +68,7 @@ test('普通赛道每五格标记距离，狂野赛道按行进方向显示特�
     assert.ok(tiles[pos].includes('第 ' + pos + ' 格，' + text))
     if (typeof tile === 'number') {
       const direction = Number(pos) === 23 ? -1 : 1
-      assert.ok(tiles[pos].includes('scale(' + direction + ' 1)'))
+      assert.ok(tiles[pos].includes('rotate(-90) scale(' + direction + ' 1)'))
     }
   }
 })
@@ -92,22 +101,44 @@ test('棋子进入、同格或离开时，普通和狂野赛道的格号及标�
   }
 })
 
-test('棋子在起点、直道和弯角格内，始终给上方标记留出空间', () => {
+test('竖版棋子落在格内，标记与棋子分开，直道和拐角共用移动坐标', () => {
   const html = board({ round: 2, racers: [] })
   const [, width, height] = html.match(/viewBox="0 0 (\d+) (\d+)"/)
+  assert.ok(+height > +width)
   const tiles = spaces(html)
-  const w = tiles[1].x - tiles[0].x
-  const h = tiles[12].y - tiles[11].y
-  const start = { x: tiles.at(-1).x, y: tiles[0].y }
+  const step = tiles[0].y - tiles[1].y
+  const lane = tiles[12].x - tiles[11].x
   for (let pos = 0; pos < FINISH; pos++) {
-    const { x, y } = pos ? tiles[pos - 1] : start
+    const { x, y } = pos ? tiles[pos - 1] : { x: tiles[0].x, y: tiles[0].y + step }
+    const w = pos === 13 || pos === 14 ? tiles[13].x - tiles[12].x : lane
     for (const count of [1, 2, 6]) {
       const racers = Array.from({ length: count }, (_, p) => ({ p, id: p + 1, pos }))
       const markup = board({ round: 2, racers })
       const [, left, top] = markup.match(/style="left:([\d.]+)%;top:([\d.]+)%"/)
-      assert.ok(Math.abs((left * width) / 100 - x - (pos ? w : w * 3) / 2) < 0.01)
-      const offset = (top * height) / 100 - y
-      assert.ok(offset > h / 2 && offset < h)
+      const dx = (left * width) / 100 - x
+      const dy = (top * height) / 100 - y
+      assert.ok(dx >= 16 && dx <= w - 16)
+      if (!pos) {
+        assert.ok(dy > step && dy < 3 * step)
+      } else {
+        assert.ok(Math.abs(dy - step / 2) < 0.01)
+        assert.ok(pos < CORNER ? dx < w / 2 : dx > w / 2)
+      }
     }
   }
+})
+
+test('技能响应期间高亮当前决策角色，主回合恢复后切回原角色', () => {
+  const state = {
+    round: 2,
+    racers: [
+      { id: 1, p: 0, pos: 2 },
+      { id: 2, p: 1, pos: 3 },
+    ],
+    turn: 1,
+  }
+  const reaction = board({ ...state, q: { actor: 2 } })
+  assert.match(reaction, /piece p1 active/)
+  assert.doesNotMatch(reaction, /piece p0 active/)
+  assert.match(board(state), /piece p0 active/)
 })

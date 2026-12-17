@@ -108,13 +108,13 @@ function rules() {
     <h3>四场比赛，累计得分最高获胜</h3>
     <p>2～6 人参赛，同分共享胜利。每场暗选 1 名运动员，亮牌后轮流掷骰前进，每位运动员整局只能上场一次。双人每场派 2 名，三人也可选双角色，按点选顺序依次行动。</p>
     <h3>组建队伍</h3><p>快速玩法直接随机发牌。选秀玩法每轮先顺时针再逆时针选人，下一轮首选顺延。首场随机掷骰定先手，以后由上场最先被淘汰或最落后者先手，双角色则由上场得分最低者先手。</p>
-    <h3>从左上角 START 顺时针走 30 步冲线</h3><p>点选「掷骰子」进行主要移动，主动技能出现时由你选择。被动技能自动结算，跌倒跳过下次主要移动。点击运动员头像查技能，点击赛况查看连锁记录。</p>
+    <h3>从左下角 START 顺时针走 30 步冲线</h3><p>点选「掷骰子」进行主要移动，主动技能出现时由你选择。被动技能自动结算，跌倒跳过下次主要移动。点击运动员头像查技能，点击赛况查看连锁记录。</p>
     <h3>普通赛道 · 第 1、3 场</h3>
     ${trackPreview(1)}
-    <p>上排向右，沿右侧向下转弯，下排向左。每 5 格标出距离，经过第 29 格后到达左侧终点。</p>
+    <p>上图为横版示意。实战时从左下角沿左侧向上，经顶部向右转，再沿右侧向下。每 5 格标出距离，经过第 29 格后到达终点。</p>
     <h3>狂野赛道 · 第 2、4 场</h3>
     ${trackPreview(2)}
-    <p>落在星星格得 1 分，落在 TRIP! 格跌倒。箭头格按箭头指向移动对应格数。下排向左前进，向右后退。</p>
+    <p>落在星星格得 1 分，落在 TRIP! 格跌倒。箭头格按箭头指向移动对应格数。实战时左侧向上前进，右侧向下前进。</p>
     <h3>第二名冲线，本场结束</h3>
     <p>仅剩一人时自动取得剩余最高名次。额外积分始终保留。四场冠亚军分别得分如下。</p>
     ${prizes.map(([a, b], i) => `<div class="line">第 ${i + 1} 场 · ${trackName(i + 1)} <b>冠军 +${a}　亚军 +${b}</b></div>`).join('')}
@@ -215,7 +215,7 @@ function waiting() {
 function standings() {
   if (!room) {
     const scores = v.players.map(({ i, score }) =>
-      btn('scores', dot(i) + player(i) + ' <b>' + score + '</b>'),
+      btn('scores', dot(i) + '<span>' + player(i) + '</span><b>' + score + '</b>'),
     )
     return `<div class="standing">${scores.join('')}</div>`
   }
@@ -248,20 +248,48 @@ function team() {
     ${btn('confirm', mine ? (draft ? '确认选人' : '确认出场') + '　' + selection.length + ' / ' + need : '等待其他玩家…', 'big yellow', !mine || selection.length !== need)}
   </div>`
 }
+function fieldCards(active) {
+  const racers = v.racers.map((r) => {
+    const name = cards[r.id].name
+    return btn(
+      'info:' + r.id,
+      `<span class="owner"><i></i><bdi>${player(r.p)}</bdi></span>
+       ${image(r.id)}<strong>${name}</strong><small>${position(r)}</small>`,
+      'runner p' + r.p + (r.id === active ? ' current' : '') + (r.done ? ' finished' : ''),
+    )
+  })
+  const [first, second] = prizes[v.round - 1]
+  return `<div class="runners count${racers.length}">${racers.join('')}</div>
+    <div class="awards">${icon('trophy', 18)} 冠军 +${first} <i></i> 亚军 +${second}</div>`
+}
+
 function race() {
-  const q = v.q,
-    mine = q.waiting.includes(me())
+  const q = v.q
+  const mine = q.waiting.includes(me())
   const id = q.actor || v.turn
   const a = v.racers.find((x) => x.id === id)
   const d = v.dice
-  return `<div class="panel race">
+  const lastRoll = d
+    ? `<span class="die" aria-label="${cards[d.id].name}掷出 ${d.value} 点">${['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][d.value]}</span>`
+    : ''
+  const actions = q.options.map(([val, label, target], i) => {
+    const dice = i === 0 && q.kind === 'roll' ? icon('dice', 26) : ''
+    const action = btn('act:' + val, dice + label, 'big ' + (!i ? 'yellow' : ''))
+    return target
+      ? `<div class="target">${action}<button class="mini" data-do="info:${target}" aria-label="查看${cards[target].name}的技能">${icon('help', 15)}</button></div>`
+      : action
+  })
+  const prompt = mine ? (q.text === '主要移动' ? '轮到你了' : q.text) : '正在行动'
+  return `<div class="race">
     ${standings()}
-    ${board(v)}
-    <div class="runners ${v.racers.length > 4 ? 'many' : ''}">${v.racers.map((x) => btn('info:' + x.id, image(x.id) + '<span>' + cards[x.id].name + '</span><small>' + position(x) + '</small>', 'runner p' + x.p + (x.id === id ? ' current' : ''))).join('')}</div>
-    ${btn('log', icon('book', 18) + '<span>' + (v.log[0] || '运动员已就位') + '</span>' + icon('arrow', 15), 'log')}
-    <div class="turn"><div>${image(id)}<div><strong>${player(a.p)} · ${cards[id].name}</strong><small>${mine ? q.text : waiting()}</small></div>
-    ${d ? '<div class="die" aria-label="' + cards[d.id].name + '掷出 ' + d.value + ' 点">' + ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][d.value] + '<small>' + cards[d.id].name + '</small></div>' : ''}</div>
-    <div class="options ${q.options.length > 3 ? 'multi' : ''}">${mine ? q.options.map(([val, label, target], i) => btn('act:' + val, (i === 0 && q.kind === 'roll' ? icon('dice', 30) : '') + label, 'big ' + (!i ? 'yellow' : '')) + (target ? btn('info:' + target, icon('help', 15), 'mini') : '')).join('') : btn('wait', waiting(), 'big', true)}</div></div>
+    ${board(v, fieldCards(id))}
+    <div class="controls">
+      ${btn('log', icon('book', 17) + '<span>' + esc(v.log[0] || '运动员已就位') + '</span>' + lastRoll + icon('arrow', 14), 'log')}
+      <div class="turn${actions.length > 1 ? ' choosing' : ''}">
+        <div class="actor p${a.p}">${image(id)}<div><strong>${player(a.p)} · ${cards[id].name}</strong><small>${esc(prompt)}</small></div></div>
+        <div class="options${actions.length > 3 ? ' multi' : ''}">${mine ? actions.join('') : btn('wait', waiting(), 'big', true)}</div>
+      </div>
+    </div>
   </div>`
 }
 function scores() {
@@ -380,7 +408,7 @@ function render() {
     { lobby: '联机房间', draft: '组建队伍', final: '最终排名' }[phase] || '第 ' + v.round + ' / 4 场'
   const course = phase === 'race' ? '<small>' + trackName(v.round) + '</small>' : ''
   const before = piecePositions(app)
-  app.innerHTML = `<div class="play"><div class="wrap"><header>${circle('back', 'back', '返回')}<b>${heading}${course}</b>${circle('rules', 'help', '规则')}</header>
+  app.innerHTML = `<div class="play${phase === 'race' ? ' playing' : ''}"><div class="wrap"><header>${circle('back', 'back', '返回')}<b>${heading}${course}</b>${circle('rules', 'help', '规则')}</header>
     ${{ lobby, draft: team, select: team, race, result, final: result }[phase]()}</div></div>`
   if (phase === 'race') animatePieces(app, before, fast)
 }

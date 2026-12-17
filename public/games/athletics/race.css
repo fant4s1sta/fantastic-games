@@ -1,0 +1,565 @@
+/* The track takes the space left between the score strip and the controls. */
+.play.playing {
+  --gap: clamp(7px, 1.25dvh, 14px);
+  padding: max(9px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  height: 100dvh;
+  min-height: fit-content;
+}
+.playing .wrap {
+  width: min(100%, 465px, max(342px, 53dvh));
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.playing .wrap > header {
+  margin: 0;
+  flex: none;
+}
+.playing header .circle {
+  width: 40px;
+  height: 40px;
+  border-width: 2px;
+  box-shadow: 0 3px;
+}
+.playing .wrap > header b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+}
+.playing .wrap > header b small {
+  border-radius: 7px;
+  background: var(--ink);
+  color: #fff9e8;
+  font-size: 14px;
+  padding: 6px 9px;
+}
+.race {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--gap);
+}
+.standing,
+.race .standings {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  flex: none;
+  border: 2px solid;
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: 0 2px;
+  padding: 4px;
+  margin: 0;
+}
+.standing button,
+.race .standings button {
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+  font-size: 12px;
+  padding: 2px;
+  white-space: nowrap;
+}
+.standing .dot {
+  margin: 0;
+  flex: none;
+}
+.standing b {
+  font-size: 16px;
+  font-weight: 1000;
+}
+.standing button + button {
+  border-left: 1px dashed #19191d44;
+}
+.standing span,
+.race .standings .player-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.standing:has(:nth-child(5)),
+.race .standings:has(:nth-child(5)) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.standing button:nth-child(4):has(+ button) {
+  border-left: 0;
+}
+.race .standings {
+  --face-size: clamp(20px, 3.5dvh, 30px);
+  gap: 2px;
+}
+.race .standings .player-badge {
+  gap: 4px;
+}
+.race .player-detail {
+  font-size: 11px;
+  gap: 3px;
+  margin: 0;
+}
+.race .player-detail .dot {
+  width: 10px;
+  height: 10px;
+}
+.board {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  width: 100%;
+  flex: 1;
+  min-height: 226px;
+}
+.board > .course {
+  height: 100%;
+}
+.infield {
+  position: absolute;
+  inset: 8.6% 21% 8.8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 2cqh, 14px);
+  background: radial-gradient(ellipse at center, #45405e, #19161e 74%);
+}
+.infield .track-art {
+  width: 97%;
+  height: min(10cqh, 12cqw);
+  object-fit: contain;
+  flex: none;
+}
+.runners {
+  width: 92%;
+  flex: 1;
+  min-height: 0;
+  max-height: min(63cqh, 112cqw);
+  transition: opacity 0.18s;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(5px, 1.45cqh, 10px);
+}
+.runner {
+  position: relative;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: 13px;
+  color: var(--ink);
+  background: #fff9e9;
+  padding: 4px;
+  box-shadow: 0 3px #080812;
+}
+.runners:is(.count3, .count5) .runner:last-child {
+  grid-column: 1 / -1;
+  width: calc(50% - 4px);
+  justify-self: center;
+}
+.runner img {
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 0;
+  border-radius: 9px;
+  border: 1.5px solid var(--ink);
+}
+.runner strong {
+  margin-top: 3px;
+  font-size: clamp(11px, 3.4cqw, 16px);
+  font-weight: 1000;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.runner small {
+  font-size: clamp(10px, 2.85cqw, 13px);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.runner.finished {
+  opacity: 0.65;
+}
+.runner.current {
+  background: var(--yellow);
+  outline: 2px solid var(--yellow);
+  box-shadow:
+    0 0 0 4px #080812,
+    0 5px #080812;
+}
+.owner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.owner i {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--team);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.owner bdi {
+  display: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@container (min-height: 535px) {
+  .runners:is(.count3, .count4) .owner {
+    position: static;
+    width: 100%;
+    padding: 2px 0 4px;
+  }
+  .owner i {
+    width: 12px;
+    height: 12px;
+  }
+  .runners:is(.count3, .count4) bdi {
+    display: block;
+  }
+}
+.awards {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(11px, 3.4cqw, 15px);
+  color: #fff8e6;
+}
+.awards i {
+  height: 11px;
+  border-left: 1px solid #fff7;
+}
+.board:has(.toss) .runners {
+  opacity: 0.12;
+}
+.board:has(.toss:not(.landed)) .runners {
+  pointer-events: none;
+}
+.tokens {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  width: min(7.45cqw, 5.15cqh);
+}
+.tokens:has(.active) {
+  z-index: 2;
+}
+.tokens:not(.count1) .piece {
+  width: 49%;
+  border-width: 1px;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.tokens:is(.count5, .count6) .piece {
+  width: 32%;
+}
+.tokens[data-pos='0'] {
+  width: min(14cqw, 8cqh);
+}
+.tokens[data-pos='0'] .piece {
+  width: 48%;
+}
+.tokens[data-pos='0'].count1 .piece {
+  width: 68%;
+}
+.tokens[data-pos='0']:is(.count5, .count6) .piece {
+  width: 42%;
+}
+.course {
+  font-family: 'Arial Black', 'Noto Sans CJK SC', sans-serif;
+  display: block;
+  width: 100%;
+  font-weight: 1000;
+  text-anchor: middle;
+  dominant-baseline: central;
+  user-select: none;
+}
+.course text {
+  paint-order: stroke;
+  stroke-width: 3px;
+}
+.toss {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+}
+.toss.landed {
+  animation: clear-die 240ms 780ms ease-in forwards;
+}
+@keyframes clear-die {
+  to {
+    opacity: 0;
+  }
+}
+.turn[inert] {
+  pointer-events: none;
+}
+.p0 {
+  --team: #ff705c;
+}
+.p1 {
+  --team: #4abffa;
+}
+.p2 {
+  --team: #ffd434;
+}
+.p3 {
+  --team: #77d897;
+}
+.p4 {
+  --team: #cf93f8;
+}
+.p5 {
+  --team: #ff9ccc;
+}
+.piece {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.7px solid var(--team);
+  box-shadow:
+    0 0 0 1.2px var(--ink),
+    0 1px 0 1.2px var(--ink);
+  background: var(--team);
+}
+.piece img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: absolute;
+  inset: 0;
+}
+.piece.down {
+  transform: rotate(90deg);
+  filter: grayscale(0.7);
+}
+.piece.active {
+  outline: 1.5px solid white;
+  outline-offset: 1px;
+  z-index: 3;
+}
+.controls {
+  flex: none;
+  border: 2.5px solid;
+  border-radius: 19px;
+  background: var(--paper);
+  box-shadow: 0 4px;
+  overflow: hidden;
+}
+.log {
+  display: flex;
+  width: 100%;
+  background: #f3e7ce;
+  padding: 0 12px;
+  font-size: 13px;
+  height: 35px;
+  border-bottom: 1px dashed #19191d66;
+  text-align: left;
+}
+.log span:first-of-type {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.die {
+  font: 25px/1 sans-serif;
+}
+.turn {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 14px;
+}
+.actor {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.actor img {
+  width: clamp(34px, 10vw, 45px);
+  aspect-ratio: 1;
+  border: 2px solid var(--team);
+  box-shadow: 0 0 0 1.5px;
+  border-radius: 50%;
+}
+.actor div {
+  min-width: 0;
+}
+.actor strong {
+  display: block;
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.actor small {
+  font-size: 12px;
+  display: block;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.turn.choosing {
+  grid-template-columns: minmax(0, 1fr);
+}
+.options .big,
+.target {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+.target {
+  display: flex;
+  gap: 3px;
+}
+.target .mini {
+  width: 28px;
+}
+.options .big {
+  padding: 5px 8px;
+  min-height: 52px;
+  font-size: 18px;
+  border-radius: 13px;
+}
+.options .big:disabled {
+  font-size: 14px;
+  background: #d7e2ec;
+  opacity: 1;
+  filter: none;
+}
+.choosing .big {
+  font-size: 15px;
+  min-height: 42px;
+}
+.options.multi .big {
+  font-size: 13px;
+  min-height: 36px;
+}
+@media (max-height: 740px) {
+  .play.playing {
+    --gap: 7px;
+  }
+  .playing header .circle {
+    width: 34px;
+    height: 34px;
+  }
+  .standing,
+  .race .standings {
+    padding: 2px;
+  }
+  .turn {
+    padding: 6px 8px 10px;
+  }
+  .log {
+    height: 29px;
+  }
+  .options .big {
+    min-height: 42px;
+    font-size: 15px;
+  }
+  .options.multi .big {
+    min-height: 32px;
+    font-size: 12px;
+  }
+  .options.multi .target {
+    flex: 1 1 44%;
+  }
+  .options.multi .target .big {
+    padding: 2px;
+  }
+  .actor strong {
+    font-size: 13px;
+  }
+  .actor small {
+    font-size: 11px;
+  }
+  .race .standings button {
+    padding: 0 1px;
+    font-size: 11px;
+  }
+}
+
+/* Keep the last row of action targets reachable on short phones. */
+@media (max-height: 620px) {
+  .race:has(.choosing) .standings .player-info {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .race:has(.choosing) .standings .player-detail {
+    white-space: nowrap;
+    flex: none;
+  }
+  .choosing .actor img {
+    width: 26px;
+  }
+  .turn.choosing {
+    gap: 5px;
+  }
+}
+
+@container (height < 480px) {
+  .runners:is(.count5, .count6) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    max-height: 66cqh;
+  }
+  .infield .runners:is(.count5, .count6) .runner {
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto 1fr auto;
+    padding: 2px 5px 2px 2px;
+    border-radius: 8px;
+    text-align: left;
+    gap: 4px;
+  }
+  .runners:is(.count5, .count6) img {
+    width: min(8cqh, 9cqw);
+    border: 2px solid var(--team);
+    border-radius: 7px;
+  }
+  .runners:is(.count5, .count6) strong {
+    margin: 0;
+    font-size: 11px;
+  }
+  .runners:is(.count5, .count6) small {
+    font-size: 10px;
+  }
+  .runners:is(.count5, .count6) .owner {
+    display: none;
+  }
+}
+@container (height < 335px) {
+  .infield .awards {
+    display: none;
+  }
+  .infield .track-art {
+    height: 9cqh;
+  }
+  .infield .runners {
+    max-height: none;
+  }
+  .runner strong {
+    font-size: 11px;
+  }
+}
