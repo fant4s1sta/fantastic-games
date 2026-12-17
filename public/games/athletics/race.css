@@ -379,31 +379,18 @@
 .actor small {
   font-size: 12px;
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.turn.choosing {
-  grid-template-columns: minmax(0, 1fr);
-}
-.options .big,
-.target {
-  flex: 1 1 auto;
-  width: auto;
   min-width: 0;
 }
-.target {
-  display: flex;
-  gap: 3px;
-}
-.target .mini {
-  width: 28px;
-}
 .options .big {
+  white-space: nowrap;
   padding: 5px 8px;
-  min-height: 52px;
+  height: 52px;
+  min-height: 0;
   font-size: 18px;
   border-radius: 13px;
 }
@@ -413,13 +400,95 @@
   opacity: 1;
   filter: none;
 }
-.choosing .big {
-  font-size: 15px;
-  min-height: 42px;
+.options span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.options.multi .big {
+
+/* Float the decision above the controls without changing the board layout. */
+#skill-choice {
+  margin: auto auto max(16px, env(safe-area-inset-bottom));
+  width: min(465px, 100vw - 20px);
+  max-width: none;
+}
+#skill-choice::backdrop {
+  background: #10172547;
+  backdrop-filter: none;
+}
+#skill-choice header {
+  padding: 10px 14px;
+}
+#skill-choice h2 {
+  outline: none;
+  flex: 1;
+  font-size: clamp(15px, 4.5vw, 18px);
+}
+#skill-choice header .mini {
+  width: auto;
+  padding: 0 9px;
   font-size: 13px;
-  min-height: 36px;
+  flex-shrink: 0;
+}
+#skill-choice header img,
+.skill-target img {
+  width: 36px;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+#skill-choice section {
+  padding: 14px 14px 20px;
+}
+#skill-choice h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+.skill-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+.skill-options.guessing {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.skill-options.guessing > :first-child,
+.skill-options:not(.guessing) > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.skill-options .big,
+.skill-target {
+  margin: 0;
+  min-height: 46px;
+  padding: 5px;
+  font-size: 15px;
+  border-radius: 13px;
+}
+.skill-target {
+  display: flex;
+  padding: 0;
+  background: #fffdf3;
+  border: 2px solid;
+  box-shadow: 0 3px var(--ink);
+}
+.skill-target button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 4px 3px 4px 6px;
+  text-align: left;
+  line-height: 1.2;
+  font-size: clamp(12px, 3.35vw, 14px);
+  text-wrap: balance;
+}
+.skill-target img {
+  width: clamp(23px, 7.6vw, 32px);
+  border-width: 1.5px;
+}
+.skill-target button:last-child {
+  width: 34px;
+  border-left: 1.5px dashed #19191d4d;
+  color: #14597d;
 }
 @media (max-height: 740px) {
   .play.playing {
@@ -437,18 +506,8 @@
     height: 29px;
   }
   .options .big {
-    min-height: 42px;
+    height: 42px;
     font-size: 15px;
-  }
-  .options.multi .big {
-    min-height: 32px;
-    font-size: 12px;
-  }
-  .options.multi .target {
-    flex: 1 1 44%;
-  }
-  .options.multi .target .big {
-    padding: 2px;
   }
   .actor strong {
     font-size: 13px;
@@ -499,40 +558,6 @@
   }
   .runner small {
     font-size: 10px;
-  }
-}
-@media (max-height: 620px) {
-  .play.playing:has(.choosing) {
-    --gap: 5px;
-  }
-  .options.multi:has(.target) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-  }
-  .options.multi .target .big {
-    font-size: 11px;
-    line-height: 1.1;
-    padding: 1px;
-  }
-  .target .mini {
-    width: 24px;
-    padding: 0;
-  }
-  .choosing .actor img {
-    width: 26px;
-  }
-  .turn.choosing {
-    gap: 5px;
-  }
-  .race:has(.choosing) .log {
-    height: 23px;
-  }
-  .race:has(.choosing) .runner {
-    min-height: 24px;
-  }
-  .race:has(.choosing) .runner img {
-    width: 19px;
   }
 }
 @container (max-height: 295px) {

@@ -11,6 +11,7 @@ import {
 import { cards } from './cards.js'
 import { Game, prizes } from './game.js'
 import { animatePieces, board, piecePositions, trackName, trackPreview } from './track.js'
+import { needsSkillChoice, skillChoice } from './skill-choice.js'
 import { throwDie } from './die.js'
 import { icon } from '../../shared/icons.js'
 import { characters } from '../../shared/characters.js'
@@ -19,6 +20,7 @@ import { getProfile } from '../../shared/profile.js'
 import { athletics, rememberGame } from '../../shared/storage.js'
 
 const app = document.querySelector('#app'),
+  choice = document.querySelector('#skill-choice'),
   modal = document.querySelector('#modal')
 bindGameNavigation(app)
 const { get, put } = athletics
@@ -45,7 +47,8 @@ const me = () => v?.me ?? 0
 const params = new URL(location.href).searchParams
 const joinCode = params.get('room') || params.get('join')
 function toast(msg) {
-  const el = modal.open ? modal.querySelector('.message') : document.querySelector('#toast')
+  const panel = modal.open ? modal : choice.open ? choice : null
+  const el = panel ? panel.querySelector('.message') : document.querySelector('#toast')
   el.textContent = msg
   el.classList.add('show')
   clearTimeout(toastTimer)
@@ -277,22 +280,27 @@ function race() {
   const lastRoll = d
     ? `<span class="die" aria-label="${cards[d.id].name}掷出 ${d.value} 点">${['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][d.value]}</span>`
     : ''
-  const actions = q.options.map(([val, label, target], i) => {
-    const dice = i === 0 && q.kind === 'roll' ? icon('dice', 26) : ''
-    const action = btn('act:' + val, dice + label, 'big ' + (!i ? 'yellow' : ''))
-    return target
-      ? `<div class="target">${action}<button class="mini" data-do="info:${target}" aria-label="查看${cards[target].name}的技能">${icon('help', 15)}</button></div>`
-      : action
-  })
-  const prompt = mine ? (q.text === '主要移动' ? '轮到你了' : q.text) : '正在行动'
+  let action, prompt
+  if (!mine) {
+    action = btn('wait', '<span>' + waiting() + '</span>', 'big', true)
+    prompt = '正在行动'
+  } else if (needsSkillChoice(q, me())) {
+    action = btn('showChoice', icon('cards', 22) + '技能选择', 'big yellow')
+    prompt = '等待你选择'
+  } else {
+    const [value, label] = q.options[0]
+    const dice = q.kind === 'roll' ? icon('dice', 26) : ''
+    action = btn('act:' + value, dice + esc(label), 'big yellow')
+    prompt = q.kind === 'skip' ? q.text : '轮到你了'
+  }
   return `<div class="race">
     ${raceScores(id)}
     ${board(v, awards(), tabletop)}
     <div class="controls">
       ${btn('log', icon('book', 17) + '<span>' + esc(v.log[0] || '运动员已就位') + '</span>' + lastRoll + icon('arrow', 14), 'log')}
-      <div class="turn${actions.length > 1 ? ' choosing' : ''}">
+      <div class="turn">
         <div class="actor p${a.p}">${image(id)}<div><strong>${player(a.p)} · ${cards[id].name}</strong><small>${esc(prompt)}</small></div></div>
-        <div class="options${actions.length > 3 ? ' multi' : ''}">${mine ? actions.join('') : btn('wait', waiting(), 'big', true)}</div>
+        <div class="options">${action}</div>
       </div>
     </div>
   </div>`
@@ -344,7 +352,32 @@ function result() {
 let prev = '',
   lastRoll,
   rolling = false
+// The same decision may be rendered again after a room update or a view switch.
+// Only prompt once per action, so dismissing it leaves the board accessible.
+let choiceStep, choiceTimer
+function showChoice() {
+  clearTimeout(choiceTimer)
+  if (rolling || choice.open || choiceStep === undefined) return
+  if (modal.open) {
+    modal.addEventListener('close', showChoice, { once: true })
+    return
+  }
+  choice.innerHTML = skillChoice(v.q)
+  choice.showModal()
+  choice.scrollTop = 0
+}
 function draw() {
+  const step =
+    v?.phase === 'race' && needsSkillChoice(v.q, me())
+      ? (room?.count ?? local.actions.length)
+      : undefined
+  const changed = choiceStep !== step
+  if (changed) {
+    clearTimeout(choiceTimer)
+    modal.removeEventListener('close', showChoice)
+    choice.close()
+    choiceStep = step
+  }
   const field = app.querySelector('.board')
   const dice = v?.dice
   // Present each roll once, before revealing movement or the next decision.
@@ -369,6 +402,8 @@ function draw() {
       }
       rolling = false
       render()
+      // Leave the die visible briefly before offering a reroll or reaction.
+      if (choiceStep !== undefined) choiceTimer = setTimeout(showChoice, duration ? 550 : 0)
       if (canvas) {
         canvas.classList.add('landed')
         app.querySelector('.board').append(canvas)
@@ -381,6 +416,7 @@ function draw() {
   rolling = false
   lastRoll = dice?.n
   render()
+  if (changed && step !== undefined) showChoice()
 }
 function viewSwitch() {
   return `<button class="view-switch" data-do="tabletop" aria-label="立体桌面" aria-pressed="${tabletop}">
@@ -518,6 +554,12 @@ document.addEventListener('click', (e) => {
     id = Number(key)
   if (op !== 'sound') beep()
   switch (op) {
+    case 'showChoice':
+      showChoice()
+      break
+    case 'hideChoice':
+      choice.close()
+      break
     case 'tabletop':
       tabletop = !tabletop
       put('tabletop', tabletop)
