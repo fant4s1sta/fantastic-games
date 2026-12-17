@@ -36,6 +36,7 @@ let local,
   mode = 'solo'
 let config = get('config', { n: 4, draft: false, dual: false }),
   profile = getProfile()
+let tabletop = get('tabletop', true)
 let sound = get('sound', true),
   fast = get('fast', false),
   audio,
@@ -286,7 +287,7 @@ function race() {
   const prompt = mine ? (q.text === '主要移动' ? '轮到你了' : q.text) : '正在行动'
   return `<div class="race">
     ${raceScores(id)}
-    ${board(v, awards())}
+    ${board(v, awards(), tabletop)}
     <div class="controls">
       ${btn('log', icon('book', 17) + '<span>' + esc(v.log[0] || '运动员已就位') + '</span>' + lastRoll + icon('arrow', 14), 'log')}
       <div class="turn${actions.length > 1 ? ' choosing' : ''}">
@@ -352,6 +353,7 @@ function draw() {
     lastRoll = dice.n
     rolling = true
     app.querySelector('.turn').setAttribute('inert', '')
+    app.querySelector('[data-do=tabletop]').disabled = true
     const quick = local && fast && v.racers.find((r) => r.id === dice.id)?.p !== me()
     const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : quick ? 180 : 640
     throwDie(field, dice, duration, (canvas) => {
@@ -380,7 +382,14 @@ function draw() {
   lastRoll = dice?.n
   render()
 }
-function render() {
+function viewSwitch() {
+  return `<button class="view-switch" data-do="tabletop" aria-label="立体桌面" aria-pressed="${tabletop}">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2 22 7V17L12 22 2 17V7ZM2 7 12 12 22 7M12 12V22"/>
+    </svg>${tabletop ? '3D' : '2D'}
+  </button>`
+}
+function render(animate = true) {
   if (!room && !local) {
     app.innerHTML = home()
     return
@@ -411,10 +420,11 @@ function render() {
   const heading =
     { lobby: '联机房间', draft: '组建队伍', final: '最终排名' }[phase] || '第 ' + v.round + ' / 4 场'
   const course = phase === 'race' ? '<small>' + trackName(v.round) + '</small>' : ''
-  const before = piecePositions(app)
-  app.innerHTML = `<div class="play${phase === 'race' ? ' playing' : ''}"><div class="wrap"><header>${circle('back', 'back', '返回')}<b>${heading}${course}</b>${circle('rules', 'help', '规则')}</header>
+  const before = phase === 'race' && animate ? piecePositions(app) : null
+  const playClass = phase === 'race' ? (tabletop ? 'playing tabletop' : 'playing') : ''
+  app.innerHTML = `<div class="play ${playClass}"><div class="wrap"><header>${circle('back', 'back', '返回')}<b>${heading}${course}</b>${phase === 'race' ? viewSwitch() : ''}${circle('rules', 'help', '规则')}</header>
     ${{ lobby, draft: team, select: team, race, result, final: result }[phase]()}</div></div>`
-  if (phase === 'race') animatePieces(app, before, fast)
+  if (before) animatePieces(app, before, fast)
 }
 function localUpdate() {
   clearTimeout(aiTimer)
@@ -508,6 +518,11 @@ document.addEventListener('click', (e) => {
     id = Number(key)
   if (op !== 'sound') beep()
   switch (op) {
+    case 'tabletop':
+      tabletop = !tabletop
+      put('tabletop', tabletop)
+      render(false)
+      break
     case 'sound':
       sound = !sound
       put('sound', sound)

@@ -1,5 +1,6 @@
 import { CORNER, FINISH, wild } from './game.js'
 import { cards } from './cards.js'
+import { standee } from './standees.js'
 import { characters } from '../../shared/characters.js'
 
 export const trackName = (round) => (round % 2 ? '普通赛道' : '狂野赛道')
@@ -178,65 +179,88 @@ function portrait(round) {
 
 const surfaces = [portrait(1), portrait(2)]
 
-function tokens(i, group, turn) {
+function tokens(i, groups, turn, tabletop) {
+  const group = groups[i]
   if (!group.length) return ''
   const [x, y] = center(i)
+  // A tall standee can hide the base in the next row of the same lane.
+  const compact =
+    tabletop && i > 0 && [i - 1, i + 1].some((j) => j > 0 && groups[j]?.length && center(j)[0] === x)
   const pieces = group.map(({ id, p, down }) => {
     const name = cards[id].name
+    const src = characters[id - 1].src
     const state = (down ? ' down' : '') + (id === turn ? ' active' : '')
     return `<button data-do="info:${id}" class="piece p${p}${state}" aria-label="${name}，${i ? '第 ' + i + ' 格' : '起点'}${down ? '，跌倒' : ''}">
-      <img alt="" src="${characters[id - 1].src}">
+      ${tabletop ? standee(id, src) : `<img alt="" src="${src}">`}
     </button>`
   })
-  return `<div class="tokens count${group.length}" data-pos="${i}" style="left:${(100 * x) / width}%;top:${(100 * y) / height}%">${pieces.join('')}</div>`
+  return `<div class="tokens${compact ? ' compact' : ''} count${group.length}" data-pos="${i}" style="left:${(100 * x) / width}%;top:${(100 * y) / height}%">${pieces.join('')}</div>`
 }
 
-export function board({ round, racers, turn, q }, infield = '') {
+export function board({ round, racers, turn, q }, infield = '', tabletop = false) {
   const isWild = round % 2 === 0
   const groups = spaces.map((i) => racers.filter((a) => !a.done && a.pos === i))
-  return `<div class="board">
+  return `<div class="board"><div class="surface">
     ${surfaces[Number(isWild)]}
     <div class="infield">
       <img class="track-art" src="./assets/${isWild ? 'wild-wilds' : 'mild-mile'}.svg" alt="">
       <div class="turf" aria-hidden="true"></div>
       ${infield}
     </div>
-    ${groups.map((group, i) => tokens(i, group, q?.actor || turn)).join('')}
-  </div>`
+    ${spaces.map((i) => tokens(i, groups, q?.actor || turn, tabletop)).join('')}
+  </div></div>`
+}
+
+// Measure in board coordinates before the perspective transform. This keeps
+// animation waypoints on the printed route even as the controls resize.
+function locationOnBoard(piece) {
+  const group = piece.parentElement
+  const pos = Number(group.dataset.pos)
+  const [x, y] = center(pos)
+  return {
+    pos,
+    x,
+    y,
+    dx: piece.offsetLeft + (piece.offsetWidth - group.offsetWidth) / 2,
+    dy:
+      piece.offsetTop +
+      (piece.offsetHeight - group.offsetHeight) / 2 +
+      parseFloat(getComputedStyle(group).marginTop),
+  }
 }
 
 export function piecePositions(root) {
   return new Map(
-    [...root.querySelectorAll('.piece')].map((piece) => [
-      piece.dataset.do,
-      { pos: Number(piece.parentElement.dataset.pos), rect: piece.getBoundingClientRect() },
-    ]),
+    [...root.querySelectorAll('.piece')].map((piece) => [piece.dataset.do, locationOnBoard(piece)]),
   )
 }
 
 export function animatePieces(root, before, fast) {
   if (!before.size || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const field = root.querySelector('.board').getBoundingClientRect()
-  for (const piece of root.querySelectorAll('.piece')) {
+  const surface = root.querySelector('.surface')
+  const sx = surface.offsetWidth / width
+  const sy = surface.offsetHeight / height
+  for (const piece of surface.querySelectorAll('.piece')) {
     const from = before.get(piece.dataset.do)
     if (!from) continue
-    const to = Number(piece.parentElement.dataset.pos)
-    const now = piece.getBoundingClientRect()
-    const dx = from.rect.x - now.x + (from.rect.width - now.width) / 2,
-      dy = from.rect.y - now.y + (from.rect.height - now.height) / 2
-    if (!dx && !dy) continue
-    const frames = [{ translate: dx + 'px ' + dy + 'px' }]
-    const direction = Math.sign(to - from.pos)
-    for (let j = 1; j < Math.abs(to - from.pos); j++) {
-      const [x, y] = center(from.pos + j * direction)
-      const left = field.left + (field.width * x) / width - now.x - now.width / 2
-      const top = field.top + (field.height * y) / height - now.y - now.height / 2
-      frames.push({ translate: left + 'px ' + top + 'px' })
+    const to = locationOnBoard(piece)
+    if (to.pos === from.pos && from.dx === to.dx && from.dy === to.dy) continue
+    const frame = (x, y, dx = 0, dy = 0) => ({
+      translate: `${(x - to.x) * sx + dx - to.dx}px ${(y - to.y) * sy + dy - to.dy}px`,
+    })
+    const frames = [frame(from.x, from.y, from.dx, from.dy)]
+    const direction = Math.sign(to.pos - from.pos)
+    for (let j = 1; j < Math.abs(to.pos - from.pos); j++) {
+      frames.push(frame(...center(from.pos + j * direction)))
     }
     frames.push({ translate: '0px 0px' })
-    piece.animate(frames, {
-      duration: fast ? 180 : Math.min(660, 230 + 40 * frames.length),
-      easing: 'ease-out',
-    })
+    const duration = fast ? 180 : Math.min(660, 230 + 40 * frames.length)
+    piece.animate(frames, { duration, easing: 'ease-out' })
+    // Lift the disc and print together, leaving the shadow on the track.
+    if (direction) {
+      for (const part of piece.querySelectorAll('.disc, .acrylic')) {
+        part.animate({ translate: ['0 0 0', '0 0 16px', '0 0 0'] }, { duration, easing: 'ease-out' })
+      }
+    }
   }
 }

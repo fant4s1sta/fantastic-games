@@ -148,7 +148,11 @@
   flex: 1;
   min-height: 210px;
 }
-.board > .course {
+.surface {
+  position: absolute;
+  inset: 0;
+}
+.surface > .course {
   height: 100%;
 }
 .infield {

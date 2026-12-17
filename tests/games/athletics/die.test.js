@@ -27,3 +27,11 @@ test('翻滚中只显示相邻的三个面，面法线保持正交', () => {
     }
   }
 })
+
+test('桌面视角下骰子落地后的上表面与棋盘同为 45 度且点数正确', () => {
+  for (let value = 1; value <= 6; value++) {
+    const top = visibleFaces(value, 0, Math.PI / 4).at(-1)
+    assert.equal(top.value, value)
+    assert.ok(Math.abs(top.normal[2] - Math.SQRT1_2) < 1e-10)
+  }
+})

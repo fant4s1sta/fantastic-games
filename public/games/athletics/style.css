@@ -2,6 +2,7 @@
 @import url('../../shared/rooms/room.css');
 @import url('../../shared/profile-editor.css');
 @import url('./race.css');
+@import url('./tabletop.css');
 :root {
   --ink: #19191d;
   --paper: #fff8e6;

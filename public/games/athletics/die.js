@@ -20,7 +20,7 @@ function rotate(vector, i, j, angle) {
 
 // Orthographic projection. Rotate the three local axes in space, then tilt
 // the camera above the field so the upward face is always the most legible.
-export function visibleFaces(value, spin) {
+export function visibleFaces(value, spin, pitch = 0.46) {
   const axes = [
     [0, 0, 1],
     [1, 0, 0],
@@ -30,7 +30,7 @@ export function visibleFaces(value, spin) {
     rotate(axis, 1, 2, spin)
     rotate(axis, 2, 0, spin * 0.63)
     rotate(axis, 0, 1, 0.32 + spin * 0.21)
-    rotate(axis, 1, 2, 0.46)
+    rotate(axis, 1, 2, pitch)
   }
   return axes
     .map((axis, i) => {
@@ -95,7 +95,7 @@ function arc(t, start, end, height) {
   return 4 * height * u * (1 - u)
 }
 
-function paint(ctx, { value, n }, t) {
+function paint(ctx, { value, n }, t, pitch) {
   const lift = t < 0.56 ? arc(t, 0, 0.56, 74) : t < 0.84 ? arc(t, 0.56, 0.84, 18.5) : arc(t, 0.84, 1, 5)
   const spin = t < 0.56 ? 2.1 + 15 * (0.56 - t) : t < 0.84 ? 7.5 * (0.84 - t) : -lift * 0.023
   const direction = n % 2 ? 1 : -1
@@ -127,7 +127,7 @@ function paint(ctx, { value, n }, t) {
   ctx.translate(x, y - lift)
   ctx.scale(size, size)
   ctx.lineJoin = 'round'
-  const faces = visibleFaces(value, spin)
+  const faces = visibleFaces(value, spin, pitch)
   for (const face of faces) drawFace(ctx, face, true)
   for (const face of faces) drawFace(ctx, face, false)
 }
@@ -141,11 +141,12 @@ export function throwDie(board, dice, duration, onLand) {
   if (!ctx) return onLand()
   board.querySelector('.toss')?.remove()
   board.append(canvas)
+  const pitch = board.closest('.tabletop') ? Math.PI / 4 : 0.46
   const start = performance.now()
   function frame(now) {
     if (!canvas.isConnected) return
     const t = duration ? Math.min(1, Math.max(0, (now - start) / duration)) : 1
-    paint(ctx, dice, t)
+    paint(ctx, dice, t, pitch)
     if (t < 1) requestAnimationFrame(frame)
     else onLand(canvas)
   }

@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { FINISH, CORNER, wild } from '../../../public/games/athletics/game.js'
 import { board, trackPreview } from '../../../public/games/athletics/track.js'
+import { characters } from '../../../public/shared/characters.js'
 
 function spaces(html) {
   const matches = html.matchAll(
@@ -157,4 +158,43 @@ test('技能响应期间高亮当前决策角色，主回合恢复后切回原�
   assert.match(reaction, /piece p1 active/)
   assert.doesNotMatch(reaction, /piece p0 active/)
   assert.match(board(state), /piece p0 active/)
+})
+
+test('每位选手的立牌使用独立轮廓、原角色插画与底座', () => {
+  const contours = new Set()
+  for (const { id, src } of characters) {
+    const state = { round: 1, turn: id, racers: [{ id, pos: 4, p: 0 }] }
+    const html = board(state, '', true)
+    assert.ok(html.includes(`<image href="${src}"`))
+    assert.ok(html.includes(`clip-path="url(#cut-${id})"`))
+    assert.match(html, /class="disc"/)
+    assert.doesNotMatch(html, /undefined|NaN/)
+    const [, contour] = html.match(/<path id="shape-\d+" d="(M[^"]+Z)"/)
+    contours.add(contour)
+  }
+  assert.equal(contours.size, characters.length)
+})
+
+test('切换视角保留格子、回合和跌倒状态，仅在纵向相邻时缩小立牌', () => {
+  const state = {
+    round: 2,
+    turn: 1,
+    racers: [
+      { id: 1, pos: 11, p: 0, down: true },
+      { id: 2, pos: 12, p: 1 },
+      { id: 3, pos: 13, p: 2 },
+      { id: 4, pos: 14, p: 3, done: '淘汰' },
+    ],
+  }
+  const flat = board(state)
+  const tabletop = board(state, '', true)
+  assert.deepEqual(spaces(tabletop), spaces(flat))
+  const positions = (html) => [...html.matchAll(/data-pos="\d+" style="[^"]+"/g)].map((m) => m[0])
+  assert.deepEqual(positions(tabletop), positions(flat))
+  assert.doesNotMatch(flat, /acrylic|compact/)
+  assert.equal(tabletop.match(/class="acrylic"/g).length, 3)
+  assert.equal(tabletop.match(/tokens compact/g).length, 2)
+  assert.match(tabletop, /tokens count1" data-pos="13"/)
+  assert.match(tabletop, /piece p0 down active/)
+  assert.doesNotMatch(tabletop, /info:4"/)
 })
