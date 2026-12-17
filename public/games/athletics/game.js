@@ -9,6 +9,20 @@ export const prizes = [
   [6, 4],
 ]
 export const wild = {
+  1: 'star',
+  5: 'trip',
+  7: 3,
+  11: 1,
+  13: 'star',
+  16: -4,
+  17: 'trip',
+  23: 2,
+  24: -2,
+  26: 'trip',
+}
+
+// Saves are action logs. Replay the pre-update prefix on its original course.
+const legacyWild = {
   2: 3,
   4: 'star',
   6: 'trip',
@@ -56,9 +70,16 @@ export class Game {
     this.log = []
     this.racers = []
     this.actions = []
+    this.legacyActions = 0
     this.round = 0
     this.iterator = this.play()
     this.advance()
+  }
+  static restore({ names, settings, seed, actions, legacyActions = actions.length }) {
+    const game = new Game(names, settings, seed)
+    game.legacyActions = legacyActions
+    for (const [i, choice] of actions) game.act(i, choice)
+    return game
   }
   random() {
     this.rnd = (1664525 * this.rnd + 1013904223) >>> 0
@@ -683,7 +704,9 @@ export class Game {
       }
     }
     if (this.round % 2 === 0 && !this.ended && !a.done && pos === a.pos) {
-      const tile = wild[pos]
+      const course =
+        this.legacyActions > 0 && this.actions.length <= this.legacyActions ? legacyWild : wild
+      const tile = course[pos]
       if (tile === 'star') this.score(a, 1)
       else if (tile === 'trip') {
         a.down = true

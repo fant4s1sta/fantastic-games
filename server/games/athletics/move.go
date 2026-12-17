@@ -347,18 +347,20 @@ func (g *Game) land(a *runner, together bool) {
 	}
 	if g.round%2 == 0 && !g.ended && live(a) && pos == a.Pos {
 		switch pos {
-		case 4, 11, 19, 25:
+		case 1, 13:
 			g.score(a, 1)
-		case 6, 17, 28:
+		case 5, 17, 26:
 			a.Down = true
 			g.note(title[a.ID] + " 跌倒了")
-		case 2, 15, 24:
+		case 7:
 			g.move(a, 3, false)
-		case 8:
+		case 11:
+			g.move(a, 1, false)
+		case 16:
+			g.move(a, -4, false)
+		case 23:
 			g.move(a, 2, false)
-		case 13, 29:
-			g.move(a, -3, false)
-		case 22:
+		case 24:
 			g.move(a, -2, false)
 		}
 	}

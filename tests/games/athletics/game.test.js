@@ -87,15 +87,50 @@ test('预测自己夺冠可包揽前两名', () => {
   assert.deepEqual(g.order, [25, 25])
   assert.equal(g.players[0].score, 4)
 })
-test('狂野箭头、跌倒与星星独立结算', () => {
-  const g = setup([13, 14, 33], [1, 0, 0])
-  g.round = 2
-  run(g.move(g.active, 1))
-  assert.equal(g.active.pos, 5)
-  run(g.move(g.active, 1))
-  assert.ok(g.active.down)
-  run(g.move(g.active, 5))
-  assert.equal(g.players[0].score, 1)
+test('两条赛道的每个落点都按图结算，箭头方向随上下排变化', () => {
+  for (const round of [1, 2, 3, 4]) {
+    for (let pos = 1; pos < 30; pos++) {
+      const g = setup([13, 14, 33], [pos - 1, 0, 0])
+      g.round = round
+      run(g.move(g.active, 1))
+      const tile = round % 2 === 0 ? pos : 0
+      const destinations = { 7: 10, 11: 12, 16: 12, 23: 25, 24: 22 }
+      assert.equal(g.active.pos, destinations[tile] ?? pos)
+      assert.equal(g.active.down, [5, 17, 26].includes(tile))
+      assert.equal(g.players[0].score, [1, 13].includes(tile) ? 1 : 0)
+    }
+  }
+})
+
+test('旧单机存档按原赛道重放，续玩部分使用新赛道', () => {
+  // The last two rolls on the old board land on 2 (advance three) and 6 (trip).
+  const save = {
+    names: ['a', 'b', 'c'],
+    seed: 2,
+    // prettier-ignore
+    actions: [
+      [0,[35]],[1,[12]],[2,[21]],[2,0],[0,0],[1,35],[2,0],[0,0],[1,21],[2,0],[0,0],[1,0],
+      [2,0],[0,0],[1,35],[2,0],[0,0],[1,0],[2,0],[0,0],[1,21],[2,0],[0,0],[1,0],[2,0],
+      [0,0],[1,0],[2,0],[0,0],[0,1],[1,1],[2,1],[0,[32]],[1,[20]],[2,[2]],[2,0],[0,0],
+    ],
+  }
+  const restored = Game.restore(save)
+  assert.deepEqual(
+    restored.racers.map((a) => [a.pos, a.down]),
+    [
+      [6, true],
+      [5, false],
+      [3, false],
+    ],
+  )
+  assert.equal(restored.legacyActions, save.actions.length)
+  save.legacyActions = restored.legacyActions
+  while (restored.round === 2) {
+    const seat = restored.q.who.find((i) => restored.waiting(i))
+    assert.ok(restored.act(seat, restored.bot(seat)))
+  }
+  save.actions = restored.actions
+  assert.deepEqual(Game.restore(save).view(0), restored.view(0))
 })
 test('双人蛇形选秀和暗选校验', () => {
   const g = new Game(['a', 'b'], { draft: true }, 80)
