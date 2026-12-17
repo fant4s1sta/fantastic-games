@@ -12,6 +12,14 @@ func abs(x int) int { return max(x, -x) }
 
 func sign(x int) int { return min(1, max(-1, x)) }
 
+func (g *Game) setDown(a *runner, down bool) {
+	if a.Down == down {
+		return
+	}
+	a.Down = down
+	g.poses = append(g.poses, poseChange{ID: a.ID, Down: down, After: len(g.moves)})
+}
+
 func (g *Game) mainMove(a *runner, start int) {
 	opts := []option{{0, "掷骰子"}}
 	text, best := "主要移动", 0
@@ -122,7 +130,7 @@ func (g *Game) mainMove(a *runner, start int) {
 	}
 	g.move(a, max(0, steps), false)
 	if rocket && live(a) {
-		a.Down = true
+		g.setDown(a, true)
 	}
 }
 
@@ -279,7 +287,7 @@ func (g *Game) move(a *runner, n int, teleport bool) {
 		}
 		for _, y := range passed {
 			if y.has(3) && live(x) {
-				x.Down = true
+				g.setDown(x, true)
 				g.note(title[x.ID] + " 踩到香蕉跌倒")
 				g.trigger(y)
 			}
@@ -317,7 +325,7 @@ func (g *Game) land(a *runner, together bool) {
 				g.move(x, pos-1, true)
 				g.trigger(b)
 				if banana && live(b) {
-					b.Down = true
+					g.setDown(b, true)
 					g.note(title[b.ID] + " 踩到香蕉跌倒")
 					g.trigger(x)
 				}
@@ -330,7 +338,7 @@ func (g *Game) land(a *runner, together bool) {
 			}
 			for _, x := range victims {
 				if live(x) && x.Pos == pos {
-					x.Down = true
+					g.setDown(x, true)
 					g.note(title[x.ID] + " 被绊倒")
 					g.trigger(b)
 				}
@@ -356,7 +364,7 @@ func (g *Game) land(a *runner, together bool) {
 		case 1, 13:
 			g.score(a, 1)
 		case 5, 17, 26:
-			a.Down = true
+			g.setDown(a, true)
 			g.note(title[a.ID] + " 跌倒了")
 		case 7:
 			g.move(a, 3, false)

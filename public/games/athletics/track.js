@@ -189,7 +189,7 @@ export function tokenStyle(i) {
 export function tokenClass(i, count, occupied) {
   const compact =
     i > 0 && [i - 1, i + 1].some((j) => j > 0 && occupied(j) && center(j)[0] === center(i)[0])
-  return `tokens${compact ? ' compact' : ''} count${count}`
+  return `tokens${i >= CORNER ? ' right-lane' : ''}${compact ? ' compact' : ''} count${count}`
 }
 
 function tokens(i, groups, turn, tabletop) {

@@ -212,3 +212,28 @@ test('只发布当前行动的位移，技能响应时不会重复上一次的�
   assert.deepEqual(g.view(0).moves, [])
   assert.equal(g.view(0).actionNo, before.actionNo + 1)
 })
+
+test('经过香蕉后先跌倒再触发蹭蹭怪，重复跌倒不重复播放', () => {
+  const g = setup([1, 3, 30], [2, 3, 8])
+  run(g.move(g.active, 2))
+  assert.deepEqual(g.view(0).poses, [{ id: 1, down: true, after: 1 }])
+  assert.equal(g.moves.length, 2)
+  g.setDown(g.active, true)
+  assert.equal(g.poses.length, 1)
+  run(g.turn(g.active))
+  assert.deepEqual(g.poses.at(-1), { id: 1, down: false, after: 2 })
+})
+
+test('跟随者与行动者同格跌倒，起身时只记录当前选手', () => {
+  const g = setup([1, 34, 3], [4, 4, 11])
+  g.round = 2
+  run(g.move(g.active, 1))
+  assert.deepEqual(g.poses, [
+    { id: 1, down: true, after: 1 },
+    { id: 34, down: true, after: 1 },
+  ])
+  run(g.turn(g.active))
+  assert.equal(g.poses.length, 3)
+  assert.deepEqual(g.poses[2], { id: 1, down: false, after: 1 })
+  assert.equal(g.find(34).down, true)
+})

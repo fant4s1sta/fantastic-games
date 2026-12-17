@@ -40,6 +40,12 @@ type displacement struct {
 	To   int `json:"to"`
 }
 
+type poseChange struct {
+	ID    int  `json:"id"`
+	Down  bool `json:"down"`
+	After int  `json:"after"` // Number of completed move batches.
+}
+
 type result struct {
 	Points []int            `json:"points"`
 	Order  []int            `json:"order"`
@@ -71,6 +77,7 @@ type Game struct {
 	active, nextRunner           *runner
 	dice                         map[string]int
 	moves                        [][]displacement
+	poses                        []poseChange
 	order                        []int
 	ended                        bool
 	effects                      int
@@ -88,7 +95,11 @@ type cancelled struct{}
 
 func New(names []string, settings Settings, seed uint32) *Game {
 	settings.Dual = len(names) == 2 || len(names) == 3 && settings.Dual
-	g := &Game{moves: [][]displacement{}, settings: settings, rnd: seed, width: 1, history: []result{}, log: []string{}, racers: []*runner{}}
+	g := &Game{
+		settings: settings, rnd: seed, width: 1,
+		history: []result{}, log: []string{}, racers: []*runner{},
+		moves: [][]displacement{}, poses: []poseChange{},
+	}
 	if settings.Dual {
 		g.width = 2
 	}
@@ -209,6 +220,7 @@ func (g *Game) Act(i int, action any, _ time.Time) bool {
 		}
 	}
 	g.moves = [][]displacement{}
+	g.poses = []poseChange{}
 	g.answers[i] = action
 	g.actions++
 	if len(g.answers) == len(g.q.Waiting) {
@@ -226,7 +238,7 @@ func (g *Game) View(i int) any {
 		}
 	}
 	view := map[string]any{
-		"actionNo": g.actions, "moves": g.moves,
+		"actionNo": g.actions, "moves": g.moves, "poses": g.poses,
 		"me": i, "settings": g.settings, "round": g.round, "phase": g.phase,
 		"players": players, "racers": g.racers, "history": g.history, "log": g.log,
 	}

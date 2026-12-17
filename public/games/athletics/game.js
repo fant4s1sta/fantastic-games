@@ -70,6 +70,7 @@ export class Game {
     this.log = []
     this.racers = []
     this.moves = []
+    this.poses = []
     this.actions = []
     this.legacyActions = 0
     this.round = 0
@@ -126,6 +127,7 @@ export class Game {
     )
       return false
     this.moves = []
+    this.poses = []
     this.actions.push([i, choice])
     this.answers[i] = choice
     if (this.q.who.every((k) => k in this.answers))
@@ -139,6 +141,7 @@ export class Game {
       me: i,
       actionNo: this.actions.length,
       moves: this.moves,
+      poses: this.poses,
       settings: this.settings,
       round: this.round,
       phase: this.phase,
@@ -404,7 +407,7 @@ export class Game {
           'skip',
         )
         if (!a.down) yield* this.trigger(a)
-        a.down = false
+        this.setDown(a, false)
         this.note(title(a.id) + ' 跳过主要移动')
       } else yield* this.main(a, start)
     }
@@ -569,7 +572,7 @@ export class Game {
       }
     }
     yield* this.move(a, Math.max(0, steps))
-    if (rocket && !a.done) a.down = true
+    if (rocket && !a.done) this.setDown(a, true)
   }
   roll(a) {
     const value = this.die()
@@ -589,6 +592,12 @@ export class Game {
         this.reactions.delete(key)
       }
     }
+  }
+  // Keep the point in the move sequence where the standee actually tips or rises.
+  setDown(runner, down) {
+    if (runner.down === down) return
+    runner.down = down
+    this.poses.push({ id: runner.id, down, after: this.moves.length })
   }
   // One batch per effect. Followers and swaps move together, before landing reactions.
   relocate(destinations) {
@@ -655,7 +664,7 @@ export class Game {
         if (to >= FINISH) this.finish(x)
         for (const y of passed) {
           if (this.has(y, 3) && !x.done) {
-            x.down = true
+            this.setDown(x, true)
             this.note(title(x.id) + ' 踩到香蕉跌倒')
             yield* this.trigger(y)
           }
@@ -685,7 +694,7 @@ export class Game {
           yield* this.move(x, pos - 1, true)
           yield* this.trigger(b)
           if (banana && !b.done) {
-            b.down = true
+            this.setDown(b, true)
             this.note(title(b.id) + ' 踩到香蕉跌倒')
             yield* this.trigger(x)
           }
@@ -694,7 +703,7 @@ export class Game {
       if (!together && others.length && here && this.has(b, 2)) {
         for (const x of b === a ? others : [a]) {
           if (!x.done && x.pos === pos) {
-            x.down = true
+            this.setDown(x, true)
             this.note(title(x.id) + ' 被绊倒')
             yield* this.trigger(b)
           }
@@ -721,7 +730,7 @@ export class Game {
       const tile = course[pos]
       if (tile === 'star') this.score(a, 1)
       else if (tile === 'trip') {
-        a.down = true
+        this.setDown(a, true)
         this.note(title(a.id) + ' 跌倒了')
       } else if (tile) yield* this.move(a, tile)
     }

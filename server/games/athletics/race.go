@@ -297,7 +297,7 @@ func (g *Game) turn(a *runner) {
 			if !a.Down {
 				g.trigger(a)
 			}
-			a.Down = false
+			g.setDown(a, false)
 			g.note(title[a.ID] + " 跳过主要移动")
 		} else {
 			g.mainMove(a, start)

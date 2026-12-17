@@ -138,6 +138,7 @@
 .tabletop .tokens.compact.count1 {
   width: min(11cqw, 6.5cqh);
 }
+.standee,
 .cast,
 .disc,
 .acrylic {
@@ -146,7 +147,7 @@
 .cast {
   pointer-events: none;
   inset: -72% -36% -25% 1%;
-  background: radial-gradient(ellipse at 42% 58%, #2411279c 5%, #140b1e45 43%, transparent 72%);
+  background: radial-gradient(ellipse at 42% 58%, #2411279c 5%, #140b1e45 36%, transparent 60%);
   transform: rotate(17deg);
 }
 .disc {
@@ -161,7 +162,45 @@
     0 2px var(--team),
     0 3px 0 #162432,
     1px 5px 3px #1a112792;
-  transform: translateZ(3px);
+  transform-style: preserve-3d;
+}
+/* The rim and the underside are exposed when the whole piece tips over. */
+.disc::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse,
+      #243343 0 19%,
+      #ffffffaa 21% 26%,
+      transparent 29% 54%,
+      #131f3c77 56% 62%,
+      transparent 64%
+    ),
+    var(--team);
+  border: 1px solid #122237;
+  transform: translateZ(-3px);
+}
+.rim,
+.rim::before,
+.rim::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--team);
+  transform-style: preserve-3d;
+  transform: translateZ(-1.5px);
+}
+.rim::before,
+.rim::after {
+  content: '';
+  inset: 0;
+  transform: translateZ(-0.75px);
+}
+.rim::after {
+  transform: translateZ(0.75px);
 }
 .disc::after {
   content: '';
@@ -185,13 +224,88 @@
   width: 200%;
   height: auto;
   transform-origin: 50% 100%;
-  transform: translateZ(3px) rotateZ(-6deg) rotateX(-90deg) scale(0.5, var(--sheet-height, 0.62));
+  transform: rotateX(-90deg) scale(0.5, var(--sheet-height, 0.62));
   pointer-events: bounding-box;
   overflow: visible;
 }
-.tabletop .piece.down .acrylic {
-  transform: translateZ(3px) rotateZ(-25deg) rotateX(-14deg) scale(0.5);
-  filter: saturate(0.4);
+/* Both the disc and the print turn about the back edge of the base. The
+   extra 14 degrees bring the top of the print into contact with the board. */
+.standee {
+  inset: 0;
+  transform-style: preserve-3d;
+  --side: 1;
+  --upright: translateZ(3px) translate(0, 0) rotateZ(-6deg) scale3d(1, 1, 1) translateY(-41%)
+    rotateX(0deg) translateY(41%);
+  --hinge: translateZ(2px) translate(calc(var(--slide, -32%) * var(--side)), var(--reach, 60%))
+    rotateZ(calc(55deg * var(--side))) scale3d(0.76, 0.76, 0.76) translateY(-41%);
+  --fallen: var(--hinge) rotateX(104deg) translateY(41%);
+  transform: var(--upright);
+}
+.right-lane .standee {
+  --side: -1;
+}
+.tokens.compact.count1 .standee {
+  --slide: -8%;
+  --reach: 17%;
+}
+.tokens:not(.count1) .standee {
+  --slide: -16%;
+}
+.down .standee {
+  transform: var(--fallen);
+}
+.down .disc {
+  box-shadow: 0 1px 1px #172c4199;
+}
+.down .cast {
+  transform: translate(1%, 10%) rotate(-22deg) scale(0.9, 0.6);
+  opacity: 0.8;
+}
+.right-lane .down .cast {
+  transform: translate(-17%, 10%) rotate(22deg) scale(0.9, 0.6);
+}
+.tipping .cast {
+  transition:
+    transform var(--tip-time) ease,
+    opacity var(--tip-time) ease;
+}
+.tipping.down .standee {
+  animation: topple var(--tip-time) both;
+}
+.tipping:not(.down) .standee {
+  animation: stand-up var(--tip-time) both;
+}
+@keyframes topple {
+  0% {
+    transform: var(--upright);
+    animation-timing-function: cubic-bezier(0.45, 0.04, 0.88, 0.48);
+  }
+  58%,
+  86%,
+  100% {
+    transform: var(--fallen);
+    animation-timing-function: ease-out;
+  }
+  72% {
+    transform: var(--hinge) rotateX(90deg) translateY(41%);
+    animation-timing-function: ease-in;
+  }
+  93% {
+    transform: var(--hinge) rotateX(101deg) translateY(41%);
+    animation-timing-function: ease-in;
+  }
+}
+@keyframes stand-up {
+  from {
+    transform: var(--fallen);
+    animation-timing-function: cubic-bezier(0.15, 0.65, 0.3, 1);
+  }
+  80% {
+    transform: var(--upright) rotateX(-6deg);
+  }
+  to {
+    transform: var(--upright);
+  }
 }
 
 .tabletop .tokens .piece:focus-visible .disc {

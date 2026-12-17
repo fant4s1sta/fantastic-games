@@ -278,10 +278,13 @@ function actor(id, prompt) {
 }
 
 function moving(batch) {
-  const { id, from, to } = batch[0]
+  const { id, from, to, down } = batch[0]
   const swap = batch.length === 2 && batch[1].from === to && batch[1].to === from
   const names = batch.map((m) => cards[m.id].name).join('、')
-  const movement = swap ? '交换位置' : `${to > from ? '前进' : '后退'} ${Math.abs(to - from)} 格`
+  let movement
+  if (down !== undefined) movement = down ? '跌倒' : '起身'
+  else if (swap) movement = '交换位置'
+  else movement = `${to > from ? '前进' : '后退'} ${Math.abs(to - from)} 格`
   app.querySelector('.log span').textContent = names + ' ' + movement
   app.querySelector('.actor').outerHTML = actor(id, movement)
   for (const row of app.querySelectorAll('.runner')) {
@@ -404,7 +407,7 @@ async function draw() {
     choiceStep = step
   }
   // Show opening skills from the starting line, but never replay a restored save.
-  if (v?.phase === 'race' && prev === 'select' + v.round && v.moves?.length) {
+  if (v?.phase === 'race' && prev === 'select' + v.round && (v.moves?.length || v.poses?.length)) {
     render()
     const racers = v.racers.map((r) => ({ ...r, pos: 0, done: false, down: false }))
     app.querySelector('.board').outerHTML = board({ ...v, racers }, awards(), tabletop)
@@ -412,7 +415,7 @@ async function draw() {
   const field = app.querySelector('.board')
   const dice = field && v?.dice?.n !== lastRoll ? v?.dice : null
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const moves = field && v && !reduced ? movesSince(field, v, lastAction) : []
+  const moves = field && v && !reduced ? movesSince(field, v, lastAction, tabletop) : []
   lastAction = v?.actionNo
   lastRoll = v?.dice?.n
   let canvas

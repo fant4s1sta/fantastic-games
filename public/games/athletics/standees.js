@@ -81,25 +81,27 @@ const outlines = [
 export function standee(id, src) {
   const [y, shape] = outlines[id]
   return `<span class="cast"></span>
-    <span class="disc"></span>
-    <svg class="acrylic" viewBox="-9 ${y - 106} 118 114" aria-hidden="true">
-      <defs>
-        <path id="shape-${id}" d="${shape}" clip-rule="evenodd" fill-rule="evenodd"/>
-        <clipPath id="cut-${id}"><use href="#shape-${id}"/></clipPath>
-        <linearGradient id="shine-${id}" x2=".8" y2=".5">
-          <stop stop-color="white" stop-opacity=".45"/><stop offset=".23" stop-color="white" stop-opacity="0"/>
-          <stop offset=".56" stop-color="white" stop-opacity="0"/><stop offset=".57" stop-color="white" stop-opacity=".25"/>
-          <stop offset=".68" stop-color="white" stop-opacity=".04"/><stop offset="1" stop-color="#bceaff" stop-opacity=".05"/>
-        </linearGradient>
-      </defs>
-      <g stroke-linejoin="round">
-        <path d="M34 ${y - 20}h32v27H34Z" fill="#dbfaff" fill-opacity=".85" stroke="white" stroke-width="2"/>
-        <use href="#shape-${id}" fill="#7ab7cb" stroke="#2d4759" stroke-width="15" transform="translate(2 2)"/>
-        <use href="#shape-${id}" fill="#c9f6ff" stroke="#f4ffff" stroke-width="11"/>
-      </g>
-      <g clip-path="url(#cut-${id})">
-        <image href="${src}" width="100" height="100" preserveAspectRatio="none"/>
-        <use href="#shape-${id}" fill="url(#shine-${id})" stroke="#202441" stroke-width="2"/>
-      </g>
-    </svg>`
+    <span class="standee">
+      <span class="disc"><span class="rim"></span></span>
+      <svg class="acrylic" viewBox="-9 ${y - 106} 118 114" aria-hidden="true">
+        <defs>
+          <path id="shape-${id}" d="${shape}" clip-rule="evenodd" fill-rule="evenodd"/>
+          <clipPath id="cut-${id}"><use href="#shape-${id}"/></clipPath>
+          <linearGradient id="shine-${id}" x2=".8" y2=".5">
+            <stop stop-color="white" stop-opacity=".45"/><stop offset=".23" stop-color="white" stop-opacity="0"/>
+            <stop offset=".56" stop-color="white" stop-opacity="0"/><stop offset=".57" stop-color="white" stop-opacity=".25"/>
+            <stop offset=".68" stop-color="white" stop-opacity=".04"/><stop offset="1" stop-color="#bceaff" stop-opacity=".05"/>
+          </linearGradient>
+        </defs>
+        <g stroke-linejoin="round">
+          <path d="M34 ${y - 20}h32v27H34Z" fill="#dbfaff" fill-opacity=".85" stroke="white" stroke-width="2"/>
+          <use href="#shape-${id}" fill="#7ab7cb" stroke="#2d4759" stroke-width="15" transform="translate(2 2)"/>
+          <use href="#shape-${id}" fill="#c9f6ff" stroke="#f4ffff" stroke-width="11"/>
+        </g>
+        <g clip-path="url(#cut-${id})">
+          <image href="${src}" width="100" height="100" preserveAspectRatio="none"/>
+          <use href="#shape-${id}" fill="url(#shine-${id})" stroke="#202441" stroke-width="2"/>
+        </g>
+      </svg>
+    </span>`
 }
