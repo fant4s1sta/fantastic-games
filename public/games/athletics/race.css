@@ -41,68 +41,104 @@
   flex: 1;
   gap: var(--gap);
 }
-.standing,
-.race .standings {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-around;
+.race-scores {
+  display: grid;
   flex: none;
-  border: 2px solid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.race-scores:is(.teams2, .teams4) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.score-team {
   background: var(--paper);
-  border-radius: 14px;
-  box-shadow: 0 2px;
-  padding: 4px;
-  margin: 0;
-}
-.standing button,
-.race .standings button {
+  border: 2px solid;
+  border-radius: 12px;
+  box-shadow: 0 2px var(--ink);
   min-width: 0;
-  flex: 1;
-  gap: 4px;
-  font-size: 12px;
-  padding: 2px;
-  white-space: nowrap;
-}
-.standing .dot {
-  margin: 0;
-  flex: none;
-}
-.standing b {
-  font-size: 16px;
-  font-weight: 1000;
-}
-.standing button + button {
-  border-left: 1px dashed #19191d44;
-}
-.standing span,
-.race .standings .player-name {
-  display: block;
   overflow: hidden;
+}
+.score-team.acting {
+  background: #fff1aa;
+}
+.score-team.acting .score-owner {
+  background: var(--yellow);
+}
+.score-owner,
+.runner {
+  width: 100%;
+  gap: 4px;
+  padding: 3px 6px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: left;
+}
+.score-owner {
+  background: #f0e7d6;
+  min-height: 25px;
+  --face-size: 20px;
+}
+.score-owner .dot {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  margin: 0;
+}
+.score-owner .player-badge {
+  gap: 4px;
+}
+.score-owner .player-face small {
+  width: 12px;
+  height: 12px;
+  font: 700 9px/12px sans-serif;
+}
+.score-owner > span:not(.player-badge),
+.score-owner .player-name,
+.runner strong {
+  overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
 }
-.standing:has(:nth-child(5)),
-.race .standings:has(:nth-child(5)) {
+.score-owner b {
+  font-size: 13px;
+  font-weight: 1000;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.runner {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  justify-items: start;
+  gap: 0 5px;
+  min-height: 34px;
 }
-.standing button:nth-child(4):has(+ button) {
-  border-left: 0;
+.runner img {
+  border: 2px solid var(--team);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px;
+  width: 27px;
+  aspect-ratio: 1;
 }
-.race .standings {
-  --face-size: clamp(20px, 3.5dvh, 30px);
-  gap: 2px;
+.runner strong {
+  max-width: 100%;
 }
-.race .standings .player-badge {
-  gap: 4px;
-}
-.race .player-detail {
+.runner small {
   font-size: 11px;
-  gap: 3px;
-  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
 }
-.race .player-detail .dot {
-  width: 10px;
-  height: 10px;
+.runner.current {
+  background: #ffe580;
+}
+.runner.finished {
+  opacity: 0.66;
+}
+.race-scores:not(.teams4) .runner {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.race-scores:not(.teams4) .runner img {
+  grid-row: span 2;
 }
 .board {
   position: relative;
@@ -110,120 +146,52 @@
   container-type: size;
   width: 100%;
   flex: 1;
-  min-height: 226px;
+  min-height: 210px;
 }
 .board > .course {
   height: 100%;
 }
 .infield {
   position: absolute;
-  inset: 8.6% 21% 8.8%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(5px, 2cqh, 14px);
-  background: radial-gradient(ellipse at center, #45405e, #19161e 74%);
+  inset: 8.6% 27% 8.8%;
+  display: grid;
+  grid-template-rows: 12% 1fr 12%;
+  place-items: center;
+  pointer-events: none;
 }
 .infield .track-art {
-  width: 97%;
-  height: min(10cqh, 12cqw);
-  object-fit: contain;
-  flex: none;
-}
-.runners {
-  width: 92%;
-  flex: 1;
-  min-height: 0;
-  max-height: min(63cqh, 112cqw);
-  transition: opacity 0.18s;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
-  gap: clamp(5px, 1.45cqh, 10px);
-}
-.runner {
-  position: relative;
-  flex-direction: column;
-  gap: 1px;
-  border-radius: 13px;
-  color: var(--ink);
-  background: #fff9e9;
-  padding: 4px;
-  box-shadow: 0 3px #080812;
-}
-.runners:is(.count3, .count5) .runner:last-child {
-  grid-column: 1 / -1;
-  width: calc(50% - 4px);
-  justify-self: center;
-}
-.runner img {
   width: 100%;
-  aspect-ratio: 1;
-  min-height: 0;
-  border-radius: 9px;
-  border: 1.5px solid var(--ink);
+  height: 100%;
+  object-fit: contain;
 }
-.runner strong {
-  margin-top: 3px;
-  font-size: clamp(11px, 3.4cqw, 16px);
-  font-weight: 1000;
-  line-height: 1.4;
-  white-space: nowrap;
+.turf {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 12px;
+  background:
+    url('./assets/turf.svg') center / 100% 100% no-repeat,
+    repeating-linear-gradient(135deg, #78d68e 0 7cqw, #6bcf84 7cqw 14cqw);
+  box-shadow: inset 0 0 0 3px #31965b;
 }
-.runner small {
-  font-size: clamp(10px, 2.85cqw, 13px);
-  line-height: 1.25;
-  white-space: nowrap;
-}
-.runner.finished {
-  opacity: 0.65;
-}
-.runner.current {
-  background: var(--yellow);
-  outline: 2px solid var(--yellow);
-  box-shadow:
-    0 0 0 4px #080812,
-    0 5px #080812;
-}
-.owner {
+.turf::before,
+.turf::after {
+  content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  font-size: 12px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
-.owner i {
-  width: 15px;
-  height: 15px;
-  flex: none;
+.turf::before {
+  width: calc(100% - 18px);
+  border-top: 2px solid #ffffd999;
+}
+.turf::after {
+  width: min(24cqw, 23cqh);
+  aspect-ratio: 1;
+  border: 2px solid #ffffd999;
   border-radius: 50%;
-  background: var(--team);
-  border: 1.5px solid var(--ink);
-  box-shadow: 0 0 0 2px var(--paper);
-}
-.owner bdi {
-  display: none;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-@container (min-height: 535px) {
-  .runners:is(.count3, .count4) .owner {
-    position: static;
-    width: 100%;
-    padding: 2px 0 4px;
-  }
-  .owner i {
-    width: 12px;
-    height: 12px;
-  }
-  .runners:is(.count3, .count4) bdi {
-    display: block;
-  }
+  background: radial-gradient(circle, #ffffd9 3px, transparent 4px);
 }
 .awards {
   display: flex;
@@ -236,12 +204,6 @@
   height: 11px;
   border-left: 1px solid #fff7;
 }
-.board:has(.toss) .runners {
-  opacity: 0.12;
-}
-.board:has(.toss:not(.landed)) .runners {
-  pointer-events: none;
-}
 .tokens {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -249,7 +211,7 @@
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  width: min(7.45cqw, 5.15cqh);
+  width: min(9.5cqw, 5.15cqh);
 }
 .tokens:has(.active) {
   z-index: 2;
@@ -292,7 +254,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 90%;
+  width: min(82cqw, 103cqh);
   height: auto;
   pointer-events: none;
   z-index: 4;
@@ -463,10 +425,7 @@
     width: 34px;
     height: 34px;
   }
-  .standing,
-  .race .standings {
-    padding: 2px;
-  }
+
   .turn {
     padding: 6px 8px 10px;
   }
@@ -493,22 +452,68 @@
   .actor small {
     font-size: 11px;
   }
-  .race .standings button {
-    padding: 0 1px;
+  .runner,
+  .score-owner {
+    padding: 2px 4px;
     font-size: 11px;
+  }
+  .runner img {
+    width: 23px;
+  }
+  .runner {
+    min-height: 28px;
+  }
+  .score-owner {
+    min-height: 21px;
+    --face-size: 16px;
+  }
+  .score-owner b {
+    font-size: 11px;
+  }
+  .runner small {
+    font-size: 10px;
   }
 }
 
-/* Keep the last row of action targets reachable on short phones. */
-@media (max-height: 620px) {
-  .race:has(.choosing) .standings .player-info {
-    display: flex;
-    align-items: center;
-    gap: 3px;
+@media (max-width: 365px) {
+  .runner,
+  .score-owner {
+    gap: 0 3px;
+    padding-inline: 3px;
   }
-  .race:has(.choosing) .standings .player-detail {
-    white-space: nowrap;
-    flex: none;
+  .runner img {
+    width: 21px;
+  }
+  .runner strong {
+    font-size: 10px;
+  }
+  .race-scores.teams4 .runner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .race-scores.teams4 .runner img {
+    grid-row: span 2;
+  }
+  .runner small {
+    font-size: 10px;
+  }
+}
+@media (max-height: 620px) {
+  .play.playing:has(.choosing) {
+    --gap: 5px;
+  }
+  .options.multi:has(.target) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .options.multi .target .big {
+    font-size: 11px;
+    line-height: 1.1;
+    padding: 1px;
+  }
+  .target .mini {
+    width: 24px;
+    padding: 0;
   }
   .choosing .actor img {
     width: 26px;
@@ -516,50 +521,19 @@
   .turn.choosing {
     gap: 5px;
   }
+  .race:has(.choosing) .log {
+    height: 23px;
+  }
+  .race:has(.choosing) .runner {
+    min-height: 24px;
+  }
+  .race:has(.choosing) .runner img {
+    width: 19px;
+  }
 }
-
-@container (height < 480px) {
-  .runners:is(.count5, .count6) {
-    grid-template-columns: 1fr;
-    gap: 4px;
-    max-height: 66cqh;
-  }
-  .infield .runners:is(.count5, .count6) .runner {
-    display: grid;
-    width: 100%;
-    grid-template-columns: auto 1fr auto;
-    padding: 2px 5px 2px 2px;
-    border-radius: 8px;
-    text-align: left;
-    gap: 4px;
-  }
-  .runners:is(.count5, .count6) img {
-    width: min(8cqh, 9cqw);
-    border: 2px solid var(--team);
-    border-radius: 7px;
-  }
-  .runners:is(.count5, .count6) strong {
-    margin: 0;
-    font-size: 11px;
-  }
-  .runners:is(.count5, .count6) small {
+@container (max-height: 295px) {
+  .awards {
     font-size: 10px;
-  }
-  .runners:is(.count5, .count6) .owner {
-    display: none;
-  }
-}
-@container (height < 335px) {
-  .infield .awards {
-    display: none;
-  }
-  .infield .track-art {
-    height: 9cqh;
-  }
-  .infield .runners {
-    max-height: none;
-  }
-  .runner strong {
-    font-size: 11px;
+    gap: 3px;
   }
 }

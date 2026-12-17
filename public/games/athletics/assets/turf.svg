@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 340" preserveAspectRatio="none" fill="none" stroke-linejoin="round">
+  <g stroke="#fffdda" stroke-width="2" opacity=".7">
+    <rect x="9" y="9" width="142" height="322" rx="7"/>
+    <path d="M38 9V51H122V9M58 9V26H102V9M62 51Q80 70 98 51M38 331V289H122V331M58 331V314H102V331M62 289Q80 270 98 289"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="2.5" stroke="#289355" opacity=".58">
+    <path id="grass" d="M-5-2l2 3M0-5v4M5-3L3 1"/>
+    <use href="#grass" x="26" y="55"/>
+    <use href="#grass" x="128" y="90"/>
+    <use href="#grass" x="43" y="124"/>
+    <use href="#grass" x="115" y="221"/>
+    <use href="#grass" x="27" y="258"/>
+    <use href="#grass" x="134" y="283"/>
+  </g>
+</svg>

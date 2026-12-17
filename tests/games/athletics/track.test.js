@@ -48,6 +48,23 @@ test('竖屏实战与横版示意的格序、配色及三个圆弧外角一致',
   }
 })
 
+test('两条竖屏赛道的直道、顶部和转角均占一个等宽等高的格子', () => {
+  for (const round of [1, 2]) {
+    const tiles = spaces(board({ round, racers: [] }))
+    const width = (tiles.at(-1).x - tiles[0].x) / 3
+    const height = tiles[0].y - tiles[1].y
+    const top = tiles.slice(11, 15)
+    assert.deepEqual(
+      top.map((t) => t.x),
+      [0, 1, 2, 3].map((n) => tiles[0].x + n * width),
+    )
+    for (const tile of tiles) {
+      assert.ok(tile.shape.includes('H' + width) || tile.shape.includes(' ' + width + ' '))
+      assert.ok(tile.shape.includes('V' + height) || tile.shape.includes(' ' + height + ' '))
+    }
+  }
+})
+
 test('普通赛道每五格标记距离，狂野赛道按行进方向显示特殊格', () => {
   const normal = board({ round: 1, racers: [] })
   assert.match(normal, /mild-mile.svg/)
@@ -110,19 +127,18 @@ test('竖版棋子落在格内，标记与棋子分开，直道和拐角共用�
   const lane = tiles[12].x - tiles[11].x
   for (let pos = 0; pos < FINISH; pos++) {
     const { x, y } = pos ? tiles[pos - 1] : { x: tiles[0].x, y: tiles[0].y + step }
-    const w = pos === 13 || pos === 14 ? tiles[13].x - tiles[12].x : lane
     for (const count of [1, 2, 6]) {
       const racers = Array.from({ length: count }, (_, p) => ({ p, id: p + 1, pos }))
       const markup = board({ round: 2, racers })
       const [, left, top] = markup.match(/style="left:([\d.]+)%;top:([\d.]+)%"/)
       const dx = (left * width) / 100 - x
       const dy = (top * height) / 100 - y
-      assert.ok(dx >= 16 && dx <= w - 16)
+      assert.ok(dx >= 16 && dx <= lane - 16)
       if (!pos) {
         assert.ok(dy > step && dy < 3 * step)
       } else {
         assert.ok(Math.abs(dy - step / 2) < 0.01)
-        assert.ok(pos < CORNER ? dx < w / 2 : dx > w / 2)
+        assert.ok(pos < CORNER ? dx < lane / 2 : dx > lane / 2)
       }
     }
   }

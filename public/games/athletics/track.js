@@ -10,8 +10,7 @@ const width = 360
 const height = 556
 const margin = 8
 const step = 36
-const lane = 64
-const middle = (width - 2 * (margin + lane)) / 2
+const lane = (width - 2 * margin) / 4
 const spaces = Array.from({ length: FINISH }, (_, i) => i)
 const colors = ['#ff573d', '#ff93ca', '#ffd044', '#60cc7b', '#79bfff']
 const [red, pink, yellow, green, blue] = colors
@@ -19,16 +18,15 @@ const distances = { 5: blue, 10: pink, 15: yellow, 20: green, 25: blue }
 const arrows = { 7: green, 11: blue, 16: pink, 23: blue, 24: red }
 
 function cell(i) {
-  if (i <= 12) return [margin, margin + (12 - i) * step, lane]
-  if (i < CORNER) return [margin + lane + (i - 13) * middle, margin, middle]
-  return [width - margin - lane, margin + (i - CORNER) * step, lane]
+  const col = Math.max(0, Math.min(3, i - 12))
+  const row = Math.max(12 - i, 0, i - CORNER)
+  return [margin + col * lane, margin + row * step]
 }
 
 function center(i) {
-  const [x, y, w] = cell(i)
-  if (!i) return [x + w / 2, y + 65]
-  const offset = i >= CORNER ? w - 17 : w === middle ? w / 2 - 17 : 17
-  return [x + offset, y + step / 2]
+  const [x, y] = cell(i)
+  if (!i) return [x + lane / 2, y + 65]
+  return [x + lane * (i >= CORNER ? 0.75 : 0.25), y + step / 2]
 }
 
 function mark(i, tile, portrait = false) {
@@ -130,22 +128,22 @@ export function trackPreview(round) {
 }
 
 function portraitSpace(i, isWild) {
-  const [x, y, w] = cell(i)
+  const [x, y] = cell(i)
   const tile = isWild && wild[i]
   const [description, symbol] = tile ? mark(i, tile, true) : []
-  const inner = i >= CORNER ? 16 : w === middle ? w / 2 + 17 : w - 16
+  const inner = lane * (i >= CORNER ? 0.25 : 0.75)
   const corner = {
-    12: 'M0 24Q0 0 24 0H64V36H0Z',
-    15: 'M0 0H40Q64 0 64 24V36H0Z',
-    29: 'M0 0H64V12Q64 36 40 36H0Z',
+    12: `M0 24Q0 0 24 0H${lane}V${step}H0Z`,
+    15: `M0 0H${lane - 24}Q${lane} 0 ${lane} 24V${step}H0Z`,
+    29: `M0 0H${lane}V${step - 24}Q${lane} ${step} ${lane - 24} ${step}H0Z`,
   }[i]
   const label =
     !isWild && distances[i] ? `<text fill="${distances[i]}" font-size="20">${i}</text>` : symbol
   const direction = i < 12 ? -90 : i > CORNER ? 90 : 0
   const chevron = `<path transform="rotate(${direction})" d="M-3-5 2 0-3 5" fill="none" stroke="#191421" opacity=".21" stroke-width="3.2" stroke-linecap="round"/>`
   return `<g class="space" aria-label="第 ${i} 格${tile ? '，' + description : ''}" transform="translate(${x} ${y})">
-    <path fill="${colors[i % 5]}" d="${corner || 'M0 0H' + w + 'V36H0Z'}"/>
-    <g transform="translate(${inner} 18) scale(${tile ? 0.58 : 1})">${label || (corner ? '' : chevron)}</g>
+    <path fill="${colors[i % 5]}" d="${corner || `M0 0H${lane}V${step}H0Z`}"/>
+    <g transform="translate(${inner} ${step / 2}) scale(${tile ? 0.58 : 1})">${label || (corner ? '' : chevron)}</g>
   </g>`
 }
 
@@ -154,21 +152,21 @@ function portrait(round) {
   return `<svg class="course" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${trackName(round)}，从左下角向上出发，顺时针走 ${FINISH} 步到右下角终点">
     <rect width="360" height="556" rx="32" fill="#19161e"/>
     <g stroke="#19161e" stroke-width="2" stroke-linejoin="round" font-size="28">
-      <path d="M8 440V32Q8 8 32 8H328Q352 8 352 32V524Q352 548 328 548H288V44H72V440Z" fill="none" stroke="white" stroke-width="5.5"/>
+      <path d="M8 440V32Q8 8 32 8H328Q352 8 352 32V524Q352 548 328 548H266V44H94V440Z" fill="none" stroke="white" stroke-width="5.5"/>
       <g aria-label="起点">
-        <path fill="${blue}" stroke="white" stroke-width="5" d="M8 440H72V516a32 32 0 0 1-64 0Z"/>
-        <path fill="none" d="M8 440H72V516a32 32 0 0 1-64 0Z"/>
-        <text transform="translate(40 456) skewX(-12)" font-size="16" fill="#ff452a" stroke="#fff" textLength="52" lengthAdjust="spacingAndGlyphs">START</text>
+        <path fill="${blue}" stroke="white" stroke-width="5" d="M8 440H94V505a43 43 0 0 1-86 0Z"/>
+        <path fill="none" d="M8 440H94V505a43 43 0 0 1-86 0Z"/>
+        <text transform="translate(51 457) skewX(-12)" font-size="16" fill="#ff452a" stroke="#fff" textLength="64" lengthAdjust="spacingAndGlyphs">START</text>
       </g>
-      <g aria-label="终点">
-        <path fill="#fff8e6" stroke="#fff" stroke-width="5" d="M288 512H140a18 18 0 0 0 0 36H288Z"/>
-        <path fill="${yellow}" d="M202 512H140a18 18 0 0 0 0 36H202Z"/>
-        <path fill="#acd9ff" d="M202 512H268V548H202Z"/>
-        <path stroke-dasharray="9 9" stroke-width="9" d="M273 512V548M282 548V512"/>
+      <g aria-label="终点" transform="translate(100 512)">
+        <path fill="#fff8e6" stroke="#fff" stroke-width="5" d="M166 0H18a18 18 0 0 0 0 36H166Z"/>
+        <path fill="${yellow}" d="M80 0H18a18 18 0 0 0 0 36H80Z"/>
+        <path fill="#acd9ff" d="M80 0H146V36H80Z"/>
+        <path stroke-dasharray="9 9" stroke-width="9" d="M151 0V36M160 36V0"/>
         <g font-size="18" stroke="none" fill="#19161e">
-          <text x="181" y="530">1</text><text x="239" y="530">2</text>
+          <text x="59" y="18">1</text><text x="117" y="18">2</text>
         </g>
-        <path fill="#ff9b29" d="M139 522H160Q159 534 152 534V537H156V540H143V537H147V534Q140 534 139 522Z"/>
+        <path fill="#ff9b29" d="M17 10H38Q37 22 30 22V25H34V28H21V25H25V22Q18 22 17 10Z"/>
       </g>
       ${spaces
         .slice(1)
@@ -200,6 +198,7 @@ export function board({ round, racers, turn, q }, infield = '') {
     ${surfaces[Number(isWild)]}
     <div class="infield">
       <img class="track-art" src="./assets/${isWild ? 'wild-wilds' : 'mild-mile'}.svg" alt="">
+      <div class="turf" aria-hidden="true"></div>
       ${infield}
     </div>
     ${groups.map((group, i) => tokens(i, group, q?.actor || turn)).join('')}

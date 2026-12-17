@@ -213,12 +213,6 @@ function waiting() {
   return '等待 ' + v.q.waiting.map(player).join('、') + '…'
 }
 function standings() {
-  if (!room) {
-    const scores = v.players.map(({ i, score }) =>
-      btn('scores', dot(i) + '<span>' + player(i) + '</span><b>' + score + '</b>'),
-    )
-    return `<div class="standing">${scores.join('')}</div>`
-  }
   const crowded = v.players.length > 4 || v.players.length === 3
   const seats = v.players.map(({ i, score }) => {
     const detail = dot(i) + score + ' 分'
@@ -248,19 +242,29 @@ function team() {
     ${btn('confirm', mine ? (draft ? '确认选人' : '确认出场') + '　' + selection.length + ' / ' + need : '等待其他玩家…', 'big yellow', !mine || selection.length !== need)}
   </div>`
 }
-function fieldCards(active) {
-  const racers = v.racers.map((r) => {
-    const name = cards[r.id].name
-    return btn(
-      'info:' + r.id,
-      `<span class="owner"><i></i><bdi>${player(r.p)}</bdi></span>
-       ${image(r.id)}<strong>${name}</strong><small>${position(r)}</small>`,
-      'runner p' + r.p + (r.id === active ? ' current' : '') + (r.done ? ' finished' : ''),
+function raceScores(active) {
+  const teams = v.players.map(({ i, score }) => {
+    const racers = v.racers.filter((r) => r.p === i)
+    const current = racers.some((r) => r.id === active)
+    const owner = room ? playerBadge(room, i) : dot(i) + '<span>' + player(i) + '</span>'
+    const roster = racers.map((r) =>
+      btn(
+        'info:' + r.id,
+        `${image(r.id)}<strong>${cards[r.id].name}</strong><small>${position(r)}</small>`,
+        'runner' + (r.id === active ? ' current' : '') + (r.done ? ' finished' : ''),
+      ),
     )
+    return `<div class="score-team p${i}${current ? ' acting' : ''}">
+      ${btn('scores', owner + '<b>' + score + ' 分</b>', 'score-owner')}
+      ${roster.join('')}
+    </div>`
   })
+  return `<div class="race-scores teams${teams.length}">${teams.join('')}</div>`
+}
+
+function awards() {
   const [first, second] = prizes[v.round - 1]
-  return `<div class="runners count${racers.length}">${racers.join('')}</div>
-    <div class="awards">${icon('trophy', 18)} 冠军 +${first} <i></i> 亚军 +${second}</div>`
+  return `<div class="awards">${icon('trophy', 18)} 冠军 +${first} <i></i> 亚军 +${second}</div>`
 }
 
 function race() {
@@ -281,8 +285,8 @@ function race() {
   })
   const prompt = mine ? (q.text === '主要移动' ? '轮到你了' : q.text) : '正在行动'
   return `<div class="race">
-    ${standings()}
-    ${board(v, fieldCards(id))}
+    ${raceScores(id)}
+    ${board(v, awards())}
     <div class="controls">
       ${btn('log', icon('book', 17) + '<span>' + esc(v.log[0] || '运动员已就位') + '</span>' + lastRoll + icon('arrow', 14), 'log')}
       <div class="turn${actions.length > 1 ? ' choosing' : ''}">
