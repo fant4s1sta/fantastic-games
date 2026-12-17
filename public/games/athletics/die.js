@@ -144,7 +144,7 @@ export function throwDie(board, dice, duration, onLand) {
   const pitch = board.closest('.tabletop') ? Math.PI / 4 : 0.46
   const start = performance.now()
   function frame(now) {
-    if (!canvas.isConnected) return
+    if (!canvas.isConnected) return onLand()
     const t = duration ? Math.min(1, Math.max(0, (now - start) / duration)) : 1
     paint(ctx, dice, t, pitch)
     if (t < 1) requestAnimationFrame(frame)

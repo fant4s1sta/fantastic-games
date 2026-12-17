@@ -10,7 +10,8 @@ import {
 } from '../../shared/rooms/ui.js'
 import { cards } from './cards.js'
 import { Game, prizes } from './game.js'
-import { animatePieces, board, piecePositions, trackName, trackPreview } from './track.js'
+import { board, trackName, trackPreview } from './track.js'
+import { playMoves, movesSince } from './motion.js'
 import { needsSkillChoice, skillChoice } from './skill-choice.js'
 import { throwDie } from './die.js'
 import { icon } from '../../shared/icons.js'
@@ -271,11 +272,33 @@ function awards() {
   return `<div class="awards">${icon('trophy', 18)} 冠军 +${first} <i></i> 亚军 +${second}</div>`
 }
 
+function actor(id, prompt) {
+  const { p } = v.racers.find((r) => r.id === id)
+  return `<div class="actor p${p}">${image(id)}<div><strong>${player(p)} · ${cards[id].name}</strong><small>${esc(prompt)}</small></div></div>`
+}
+
+function moving(batch) {
+  const { id, from, to } = batch[0]
+  const swap = batch.length === 2 && batch[1].from === to && batch[1].to === from
+  const names = batch.map((m) => cards[m.id].name).join('、')
+  const movement = swap ? '交换位置' : `${to > from ? '前进' : '后退'} ${Math.abs(to - from)} 格`
+  app.querySelector('.log span').textContent = names + ' ' + movement
+  app.querySelector('.actor').outerHTML = actor(id, movement)
+  for (const row of app.querySelectorAll('.runner')) {
+    row.classList.toggle(
+      'current',
+      batch.some((m) => row.dataset.do === 'info:' + m.id),
+    )
+  }
+  for (const team of app.querySelectorAll('.score-team')) {
+    team.classList.toggle('acting', !!team.querySelector('.current'))
+  }
+}
+
 function race() {
   const q = v.q
   const mine = q.waiting.includes(me())
   const id = q.actor || v.turn
-  const a = v.racers.find((x) => x.id === id)
   const d = v.dice
   const lastRoll = d
     ? `<span class="die" aria-label="${cards[d.id].name}掷出 ${d.value} 点">${['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][d.value]}</span>`
@@ -299,7 +322,7 @@ function race() {
     <div class="controls">
       ${btn('log', icon('book', 17) + '<span>' + esc(v.log[0] || '运动员已就位') + '</span>' + lastRoll + icon('arrow', 14), 'log')}
       <div class="turn">
-        <div class="actor p${a.p}">${image(id)}<div><strong>${player(a.p)} · ${cards[id].name}</strong><small>${esc(prompt)}</small></div></div>
+        ${actor(id, prompt)}
         <div class="options">${action}</div>
       </div>
     </div>
@@ -349,15 +372,17 @@ function result() {
     ${final ? (local || room.host === me() ? btn('again', '再来一局', 'big yellow') : '<p>等待房主再开一局</p>') + btn('leave', '返回首页', 'big') : btn('next', v.q.waiting.includes(me()) ? '下一场' : '等待其他玩家…', 'big yellow', !v.q.waiting.includes(me()))}
   </div>`
 }
+const pendingRooms = []
 let prev = '',
+  lastAction,
   lastRoll,
-  rolling = false
+  playingMove = false
 // The same decision may be rendered again after a room update or a view switch.
 // Only prompt once per action, so dismissing it leaves the board accessible.
 let choiceStep, choiceTimer
 function showChoice() {
   clearTimeout(choiceTimer)
-  if (rolling || choice.open || choiceStep === undefined) return
+  if (playingMove || choice.open || choiceStep === undefined) return
   if (modal.open) {
     modal.addEventListener('close', showChoice, { once: true })
     return
@@ -366,7 +391,7 @@ function showChoice() {
   choice.showModal()
   choice.scrollTop = 0
 }
-function draw() {
+async function draw() {
   const step =
     v?.phase === 'race' && needsSkillChoice(v.q, me())
       ? (room?.count ?? local.actions.length)
@@ -378,45 +403,58 @@ function draw() {
     choice.close()
     choiceStep = step
   }
+  // Show opening skills from the starting line, but never replay a restored save.
+  if (v?.phase === 'race' && prev === 'select' + v.round && v.moves?.length) {
+    render()
+    const racers = v.racers.map((r) => ({ ...r, pos: 0, done: false, down: false }))
+    app.querySelector('.board').outerHTML = board({ ...v, racers }, awards(), tabletop)
+  }
   const field = app.querySelector('.board')
-  const dice = v?.dice
-  // Present each roll once, before revealing movement or the next decision.
-  // A restored game has no previous board, so its last roll is already settled.
-  if (field && dice && dice.n !== lastRoll) {
-    lastRoll = dice.n
-    rolling = true
+  const dice = field && v?.dice?.n !== lastRoll ? v?.dice : null
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const moves = field && v && !reduced ? movesSince(field, v, lastAction) : []
+  lastAction = v?.actionNo
+  lastRoll = v?.dice?.n
+  let canvas
+  if (dice || moves.length) {
+    playingMove = true
     app.querySelector('.turn').setAttribute('inert', '')
     app.querySelector('[data-do=tabletop]').disabled = true
-    const quick = local && fast && v.racers.find((r) => r.id === dice.id)?.p !== me()
-    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : quick ? 180 : 640
-    throwDie(field, dice, duration, (canvas) => {
-      beep(285)
-      // On a deciding roll the results screen replaces the whole field.
-      if (canvas && v.phase !== 'race') {
-        setTimeout(() => {
-          if (!canvas.isConnected) return
-          rolling = false
-          render()
-        }, 380)
-        return
+    app.querySelector('.log .die')?.remove()
+    app.querySelector('.actor small').textContent = dice ? '掷骰中…' : '移动中…'
+    const quick = pendingRooms.length > 0 || (local && fast && local.actions.at(-1)?.[0] !== me())
+    try {
+      if (dice) {
+        canvas = await new Promise((resolve) =>
+          throwDie(field, dice, reduced ? 0 : quick ? 180 : 640, resolve),
+        )
+        if (!field.isConnected) return
+        beep(285)
+        if (canvas) {
+          canvas.classList.add('landed')
+          setTimeout(() => canvas.remove(), 1050)
+          if (!moves.length && v.phase !== 'race' && !reduced)
+            await new Promise((resolve) => setTimeout(resolve, 380))
+        }
       }
-      rolling = false
-      render()
-      // Leave the die visible briefly before offering a reroll or reaction.
-      if (choiceStep !== undefined) choiceTimer = setTimeout(showChoice, duration ? 550 : 0)
-      if (canvas) {
-        canvas.classList.add('landed')
-        app.querySelector('.board').append(canvas)
-        setTimeout(() => canvas.remove(), 1050)
-      }
-    })
-    return
+      if (moves.length) await playMoves(field, moves, quick, moving)
+    } catch (error) {
+      // A browser animation failure must not block the next turn.
+      console.error('移动动画中断', error)
+    } finally {
+      if (field.isConnected) playingMove = false
+    }
+    if (!field.isConnected) return
   }
-  if (rolling && dice && dice.n === lastRoll) return
-  rolling = false
-  lastRoll = dice?.n
+  const keepDie = canvas?.isConnected
   render()
-  if (changed && step !== undefined) showChoice()
+  if (keepDie) app.querySelector('.board')?.append(canvas)
+  if (changed && step !== undefined) {
+    if (dice && !moves.length && !reduced) choiceTimer = setTimeout(showChoice, 550)
+    else showChoice()
+  }
+  if (pendingRooms.length) receiveRoom(pendingRooms.shift(), 'poll')
+  return !!dice || moves.length > 0
 }
 function viewSwitch() {
   return `<button class="view-switch" data-do="tabletop" aria-label="立体桌面" aria-pressed="${tabletop}">
@@ -425,7 +463,7 @@ function viewSwitch() {
     </svg>${tabletop ? '3D' : '2D'}
   </button>`
 }
-function render(animate = true) {
+function render() {
   if (!room && !local) {
     app.innerHTML = home()
     return
@@ -456,13 +494,11 @@ function render(animate = true) {
   const heading =
     { lobby: '联机房间', draft: '组建队伍', final: '最终排名' }[phase] || '第 ' + v.round + ' / 4 场'
   const course = phase === 'race' ? '<small>' + trackName(v.round) + '</small>' : ''
-  const before = phase === 'race' && animate ? piecePositions(app) : null
   const playClass = phase === 'race' ? (tabletop ? 'playing tabletop' : 'playing') : ''
   app.innerHTML = `<div class="play ${playClass}"><div class="wrap"><header>${circle('back', 'back', '返回')}<b>${heading}${course}</b>${phase === 'race' ? viewSwitch() : ''}${circle('rules', 'help', '规则')}</header>
     ${{ lobby, draft: team, select: team, race, result, final: result }[phase]()}</div></div>`
-  if (before) animatePieces(app, before, fast)
 }
-function localUpdate() {
+async function localUpdate() {
   clearTimeout(aiTimer)
   v = local.view(0)
   if (v.phase === 'draft') selection = selection.filter((x) => v.q.pool.includes(x))
@@ -478,19 +514,22 @@ function localUpdate() {
           legacyActions: local.legacyActions,
         },
   )
-  draw()
+  // Give the last landing a moment to read before starting the next AI turn.
+  const current = v
+  const animated = await draw()
+  if (current !== v) return
   const i = v.q?.waiting.find((x) => x !== 0)
   if (i !== undefined)
     aiTimer = setTimeout(
       function run() {
-        if (rolling || modal.open) {
-          aiTimer = setTimeout(run, rolling ? 100 : 350)
+        if (modal.open) {
+          aiTimer = setTimeout(run, 350)
           return
         }
         local.act(i, local.bot(i))
         localUpdate()
       },
-      v.phase === 'select' || v.phase === 'result' ? 120 : fast ? 240 : 880,
+      v.phase === 'select' || v.phase === 'result' ? 120 : fast ? 180 : animated ? 480 : 880,
     )
 }
 function startSolo(save) {
@@ -513,23 +552,33 @@ function reset() {
   modal.close()
   clearTimeout(aiTimer)
   prev = ''
+  pendingRooms.length = 0
+  playingMove = false
   room = local = v = null
   history.replaceState({}, '', '/games/athletics/')
   draw()
 }
+// Room pushes can arrive faster than a chain of skills can be animated.
+function receiveRoom(next, op) {
+  if (playingMove && op === 'poll') {
+    const last = pendingRooms.at(-1)
+    if (last && last.game?.actionNo === next.game?.actionNo) pendingRooms.pop()
+    pendingRooms.push(next)
+    return
+  }
+  room = next
+  v = room.game
+  if (op !== 'poll') modal.close()
+  if (v?.phase === 'draft') selection = selection.filter((x) => v.q.pool.includes(x))
+  draw()
+}
 const client = createRoomClient('athletics', {
-  onRoom(next, op) {
-    room = next
-    v = room.game
-    if (op !== 'poll') modal.close()
-    if (v?.phase === 'draft') selection = selection.filter((x) => v.q.pool.includes(x))
-    draw()
-  },
+  onRoom: receiveRoom,
   onClose: reset,
   notify: toast,
 })
 function act(action) {
-  if (rolling) return
+  if (playingMove) return
   if (room) return client.act(action)
   if (local.act(0, action)) localUpdate()
 }
@@ -563,7 +612,7 @@ document.addEventListener('click', (e) => {
     case 'tabletop':
       tabletop = !tabletop
       put('tabletop', tabletop)
-      render(false)
+      render()
       break
     case 'sound':
       sound = !sound

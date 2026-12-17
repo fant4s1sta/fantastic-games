@@ -41,6 +41,7 @@ func (g *Game) mainMove(a *runner, start int) {
 	pick := g.ask(a, text, opts, best, "roll")
 	if pick != 0 && a.has(12) {
 		b := g.find(pick)
+		g.moves = append(g.moves, []displacement{{a.ID, a.Pos, b.Pos}, {b.ID, b.Pos, a.Pos}})
 		b.Pos, a.Pos = a.Pos, b.Pos
 		g.note(title[a.ID] + " 与" + title[b.ID] + "互换位置")
 		g.land(a, true)
@@ -252,9 +253,14 @@ func (g *Game) move(a *runner, n int, teleport bool) {
 		}
 	}
 	passed := filter(g.ordered(), func(b *runner) bool { return !teleport && (b.Pos-from)*(b.Pos-to) < 0 })
+	// Keep one batch per effect so a later reaction cannot hide this landing.
+	batch := make([]displacement, 0, len(group))
 	for _, x := range group {
-		x.Pos = min(finish, to)
+		dest := min(finish, to)
+		batch = append(batch, displacement{x.ID, x.Pos, dest})
+		x.Pos = dest
 	}
+	g.moves = append(g.moves, batch)
 	if teleport {
 		g.note(fmt.Sprintf("%s 传送到 %d", title[a.ID], a.Pos))
 	} else {

@@ -26,6 +26,7 @@ function cell(i) {
 
 function center(i) {
   const [x, y] = cell(i)
+  if (i === FINISH) return [222, 530]
   if (!i) return [x + lane / 2, y + 65]
   return [x + lane * (i >= CORNER ? 0.75 : 0.25), y + step / 2]
 }
@@ -179,13 +180,21 @@ function portrait(round) {
 
 const surfaces = [portrait(1), portrait(2)]
 
+export function tokenStyle(i) {
+  const [x, y] = center(i)
+  return `left:${(100 * x) / width}%;top:${(100 * y) / height}%`
+}
+
+// A tall standee can hide the base in the next row of the same lane.
+export function tokenClass(i, count, occupied) {
+  const compact =
+    i > 0 && [i - 1, i + 1].some((j) => j > 0 && occupied(j) && center(j)[0] === center(i)[0])
+  return `tokens${compact ? ' compact' : ''} count${count}`
+}
+
 function tokens(i, groups, turn, tabletop) {
   const group = groups[i]
   if (!group.length) return ''
-  const [x, y] = center(i)
-  // A tall standee can hide the base in the next row of the same lane.
-  const compact =
-    tabletop && i > 0 && [i - 1, i + 1].some((j) => j > 0 && groups[j]?.length && center(j)[0] === x)
   const pieces = group.map(({ id, p, down }) => {
     const name = cards[id].name
     const src = characters[id - 1].src
@@ -194,7 +203,8 @@ function tokens(i, groups, turn, tabletop) {
       ${tabletop ? standee(id, src) : `<img alt="" src="${src}">`}
     </button>`
   })
-  return `<div class="tokens${compact ? ' compact' : ''} count${group.length}" data-pos="${i}" style="left:${(100 * x) / width}%;top:${(100 * y) / height}%">${pieces.join('')}</div>`
+  const cls = tokenClass(i, group.length, (j) => tabletop && groups[j]?.length)
+  return `<div class="${cls}" data-pos="${i}" style="${tokenStyle(i)}">${pieces.join('')}</div>`
 }
 
 export function board({ round, racers, turn, q }, infield = '', tabletop = false) {
@@ -209,58 +219,4 @@ export function board({ round, racers, turn, q }, infield = '', tabletop = false
     </div>
     ${spaces.map((i) => tokens(i, groups, q?.actor || turn, tabletop)).join('')}
   </div></div>`
-}
-
-// Measure in board coordinates before the perspective transform. This keeps
-// animation waypoints on the printed route even as the controls resize.
-function locationOnBoard(piece) {
-  const group = piece.parentElement
-  const pos = Number(group.dataset.pos)
-  const [x, y] = center(pos)
-  return {
-    pos,
-    x,
-    y,
-    dx: piece.offsetLeft + (piece.offsetWidth - group.offsetWidth) / 2,
-    dy:
-      piece.offsetTop +
-      (piece.offsetHeight - group.offsetHeight) / 2 +
-      parseFloat(getComputedStyle(group).marginTop),
-  }
-}
-
-export function piecePositions(root) {
-  return new Map(
-    [...root.querySelectorAll('.piece')].map((piece) => [piece.dataset.do, locationOnBoard(piece)]),
-  )
-}
-
-export function animatePieces(root, before, fast) {
-  if (!before.size || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const surface = root.querySelector('.surface')
-  const sx = surface.offsetWidth / width
-  const sy = surface.offsetHeight / height
-  for (const piece of surface.querySelectorAll('.piece')) {
-    const from = before.get(piece.dataset.do)
-    if (!from) continue
-    const to = locationOnBoard(piece)
-    if (to.pos === from.pos && from.dx === to.dx && from.dy === to.dy) continue
-    const frame = (x, y, dx = 0, dy = 0) => ({
-      translate: `${(x - to.x) * sx + dx - to.dx}px ${(y - to.y) * sy + dy - to.dy}px`,
-    })
-    const frames = [frame(from.x, from.y, from.dx, from.dy)]
-    const direction = Math.sign(to.pos - from.pos)
-    for (let j = 1; j < Math.abs(to.pos - from.pos); j++) {
-      frames.push(frame(...center(from.pos + j * direction)))
-    }
-    frames.push({ translate: '0px 0px' })
-    const duration = fast ? 180 : Math.min(660, 230 + 40 * frames.length)
-    piece.animate(frames, { duration, easing: 'ease-out' })
-    // Lift the disc and print together, leaving the shadow on the track.
-    if (direction) {
-      for (const part of piece.querySelectorAll('.disc, .acrylic')) {
-        part.animate({ translate: ['0 0 0', '0 0 16px', '0 0 0'] }, { duration, easing: 'ease-out' })
-      }
-    }
-  }
 }

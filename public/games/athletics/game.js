@@ -69,6 +69,7 @@ export class Game {
     this.history = []
     this.log = []
     this.racers = []
+    this.moves = []
     this.actions = []
     this.legacyActions = 0
     this.round = 0
@@ -124,6 +125,7 @@ export class Game {
       !values.every((x) => this.options(i).some((o) => o[0] === x))
     )
       return false
+    this.moves = []
     this.actions.push([i, choice])
     this.answers[i] = choice
     if (this.q.who.every((k) => k in this.answers))
@@ -135,6 +137,8 @@ export class Game {
     const waiting = q?.who.filter((k) => this.waiting(k)) || []
     return {
       me: i,
+      actionNo: this.actions.length,
+      moves: this.moves,
       settings: this.settings,
       round: this.round,
       phase: this.phase,
@@ -457,7 +461,10 @@ export class Game {
     )
     if (pick && this.has(a, 12)) {
       const b = this.find(pick)
-      ;[b.pos, a.pos] = [a.pos, b.pos]
+      this.relocate([
+        [a, b.pos],
+        [b, a.pos],
+      ])
       this.note(title(a.id) + ' 与' + title(b.id) + '互换位置')
       yield* this.land(a, true)
       yield* this.land(b, true)
@@ -583,6 +590,11 @@ export class Game {
       }
     }
   }
+  // One batch per effect. Followers and swaps move together, before landing reactions.
+  relocate(destinations) {
+    this.moves.push(destinations.map(([runner, to]) => ({ id: runner.id, from: runner.pos, to })))
+    for (const [runner, to] of destinations) runner.pos = to
+  }
   // Re-entrant reactions are stopped when the same movement and board repeat.
   *move(a, n, teleport = false) {
     if (this.ended || a.done || (!n && !teleport) || this.chain.size >= 48 || ++this.effects > 180)
@@ -628,7 +640,7 @@ export class Game {
         }
       const group = [a, ...followers]
       const passed = this.ordered.filter((b) => !teleport && (b.pos - from) * (b.pos - to) < 0)
-      for (const x of group) x.pos = Math.min(FINISH, to)
+      this.relocate(group.map((x) => [x, Math.min(FINISH, to)]))
       this.note(
         title(a.id) +
           (teleport

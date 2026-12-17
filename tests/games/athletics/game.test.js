@@ -169,3 +169,46 @@ test('多种人数、发牌方式、四场完赛与存档重放', () => {
     assert.deepEqual(copy.view(0), g.view(0))
   }
 })
+
+test('移动记录按结算顺序保留先前进后退回的经过，未移动不产生记录', () => {
+  const g = setup([13, 14, 33], [12, 0, 0])
+  g.round = 2
+  run(g.move(g.active, 4))
+  assert.deepEqual(g.moves, [[{ id: 13, from: 12, to: 16 }], [{ id: 13, from: 16, to: 12 }]])
+  run(g.move(g.active, 19))
+  assert.equal(g.moves.length, 2)
+})
+
+test('跟随与换位同时移动，后续技能单独记录', () => {
+  const follow = setup([7, 34, 30], [2, 2, 7])
+  run(follow.move(follow.active, 2))
+  assert.deepEqual(follow.moves[0], [
+    { id: 7, from: 2, to: 4 },
+    { id: 34, from: 2, to: 4 },
+  ])
+  assert.deepEqual(follow.moves[1], [{ id: 30, from: 7, to: 8 }])
+  const swap = setup([12, 3, 4], [4, 12, 0])
+  run(swap.main(swap.active, 4), () => 3)
+  assert.deepEqual(swap.moves, [
+    [
+      { id: 12, from: 4, to: 12 },
+      { id: 3, from: 12, to: 4 },
+    ],
+  ])
+})
+
+test('只发布当前行动的位移，技能响应时不会重复上一次的移动', () => {
+  const g = setup([7, 34, 30], [4, 5, 5])
+  g.iterator = (function* () {
+    yield* g.move(g.active, 1)
+    yield* g.ask(g.find(34), '跟随？', [[0, '放弃']], 0)
+  })()
+  g.advance()
+  const before = g.view(0)
+  assert.deepEqual(before.moves, [[{ id: 7, from: 4, to: 5 }]])
+  assert.equal(g.act(0, 0), false)
+  assert.deepEqual(g.moves, before.moves)
+  assert.equal(g.act(1, 0), true)
+  assert.deepEqual(g.view(0).moves, [])
+  assert.equal(g.view(0).actionNo, before.actionNo + 1)
+})
