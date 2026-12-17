@@ -141,7 +141,7 @@ function detail(id, back = false) {
     r = v?.racers.find((x) => x.id === id)
   dialog(
     c.name,
-    `<div class="detail">${image(id)}<strong>${c.en}</strong><p>${c.skill}</p>
+    `<div class="detail">${image(id)}<strong>${c.name}</strong><p>${c.skill}</p>
   ${r ? `<b>${esc(v.players[r.p].name)} · ${position(r)}</b>${r.copy || r.skill !== r.id ? '<p>当前能力 · ' + cards[r.copy || r.skill].name + '<br>' + cards[r.copy || r.skill].skill + '</p>' : ''}` : ''}</div>
   ${btn(back ? 'gallery' : 'close', back ? '返回图鉴' : '知道了', 'big yellow')}`,
   )
