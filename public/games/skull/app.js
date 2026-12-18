@@ -92,6 +92,19 @@ function seat(s, room, p, i) {
   </button>`
 }
 
+function choices(name, title, labels, first, selected) {
+  const options = labels
+    .map(
+      (label, i) => `
+    <label>
+      <input type="radio" name="${name}" value="${first + i}" ${first + i === selected ? 'checked' : ''}>
+      <span>${label}</span>
+    </label>`,
+    )
+    .join('')
+  return `<fieldset class="choices"><legend>${title}</legend><div>${options}</div></fieldset>`
+}
+
 function actions(s, me) {
   const { phase, seats, leader, bid, total } = s
   const active = seats[me].ready
@@ -100,8 +113,7 @@ function actions(s, me) {
   const cards = blind ? Array(seats[leader].count).fill(0) : s.hand || []
   const enabled = discard || (active && ['opening', 'place'].includes(phase))
   const bidding = active && ['place', 'bid'].includes(phase)
-  const options =
-    bidding && Array.from({ length: total - bid }, (_, i) => `<option>${bid + i + 1}</option>`).join('')
+  const amounts = Array.from({ length: total - bid }, (_, i) => bid + i + 1)
   return `${
     cards.length
       ? `<div class="hand ${enabled ? 'playable' : ''}"><small>${blind ? '盲抽' : '手牌'}</small>
@@ -110,8 +122,8 @@ function actions(s, me) {
   }
     ${
       bidding
-        ? `<div class="auction">
-      <select aria-label="挑战张数">${options}</select>
+        ? `${choices('amount', '挑战张数', amounts, bid + 1, bid + 1)}
+      <div class="auction">
       <button class="primary" data-bid>${bid ? '加价' : '叫价'}</button>
       ${bid ? '<button data-move="2,0">放弃</button>' : ''}
     </div>`
@@ -132,17 +144,16 @@ function render(s, me, finished, room) {
 $('#play').addEventListener('click', (event) => {
   const button = event.target.closest('button')
   if (!button || button.disabled) return
-  if (button.hasAttribute('data-bid')) game.act([1, Number($('.auction select').value)])
+  if (button.hasAttribute('data-bid')) game.act([1, Number($('[name=amount]:checked').value)])
   else if (button.dataset.move) game.act(button.dataset.move.split(',').map(Number))
 })
 
 game.open({
-  soloOptions:
-    '<label>总人数　<select id="size"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>',
-  options: '<label class="variant"><input type="checkbox" id="chance">开局启用「最后的机会」</label>',
+  soloOptions: choices('size', '对局人数（含你）', ['3 人', '4 人', '5 人', '6 人'], 3, 4),
+  options: choices('variant', '开局玩法', ['基础规则', '最后的机会'], 0, 0),
   createOptions: () => ({
-    solo: Number($('#size')?.value || 0),
-    settings: { lastChance: $('#chance').checked },
+    solo: Number($('[name=size]:checked')?.value || 0),
+    settings: { lastChance: $('[name=variant]:checked').value === '1' },
   }),
   roomHint: (room) =>
     `3～6 人开局，可以添加 AI。当前玩法为${room.settings.lastChance ? '最后的机会' : '基础规则'}。`,
