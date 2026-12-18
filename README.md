@@ -10,6 +10,7 @@ by Fantasista
 | 五子棋 | [/games/gomoku/](public/games/gomoku/) | 单人对战 AI、双人同屏、双人在线、本地悔棋 |
 | 黑白棋 | [/games/reversi/](public/games/reversi/) | 单人对战 AI、双人同屏、双人在线、合法落点提示、本地悔棋 |
 | 翻翻配对 | [/games/pairs/](public/games/pairs/) | 单人挑战、双人同屏、双人在线、个人最佳步数 |
+| 骷髅牌 | [/games/skull/](public/games/skull/) | 单人对战 AI、3～6 人在线房间、AI 补位、可选「最后的机会」 |
 
 ## 运行和测试
 
@@ -37,6 +38,8 @@ REPLAY_SEEDS=150 go test -count=1 -v ./server/games/athletics
 
 五子棋和黑白棋由房主执黑，在线对局关闭悔棋。翻翻配对由房主先翻，配对成功继续，错配后双方短暂看到牌面，再由服务器盖回并换手。这三款游戏在对局中主动离开或失联超过 90 秒视为弃权。刷新后在原浏览器点击「返回在线房间」即可重连。运动会延续原有的 AI 代打规则。
 
+骷髅牌的单人和多人模式都需要连接 Go 服务，共用同一套判定和 AI。非先手先同时暗盖，先手最后盖牌并率先行动。牌堆从左到右排列，最右为顶牌，虚线右边展示已翻的牌。基础玩法默认开启，建房或单人开局时可勾选「最后的机会」。断线时可重连，联机中主动离开由 AI 接替。
+
 收藏、最近游戏、昵称和本地存档保存在当前浏览器的 localStorage。更换浏览器、域名或端口会使用独立的数据。沿用旧版的 `hn-` 存储键以兼容已有运动会进度。联机房间保存在服务器内存里，重启服务会清空房间。
 
 ## 代码结构
@@ -55,12 +58,14 @@ public/
     gomoku/             五子棋
     reversi/            黑白棋
     pairs/              翻翻配对、独立牌面与规则
+    skull/              骷髅牌牌桌、操作与矢量牌面
 cmd/server/main.go      Go 入口、端口与定时调度
 server/
   transport/            静态文件、HTTP 指令、WebSocket 订阅
   rooms/                房间生命周期、会话校验、超时与私有快照
   games/                联机规则与游戏注册表
     athletics/          运动会联机引擎、角色效果与 AI
+    skull/              骷髅牌规则、私有视图与 AI
 tests/
   integration/          H5 资源和联机协议测试，由 Go 启动临时测试服务
   games/                按游戏分组的浏览器规则测试和回放脚本

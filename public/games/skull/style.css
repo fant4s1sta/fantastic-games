@@ -1,0 +1,192 @@
+.variant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+}
+.variant input {
+  width: 20px;
+  height: 20px;
+  accent-color: #7042c2;
+}
+select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: var(--stroke);
+  border-radius: 12px;
+  padding: 7px 18px;
+}
+.score {
+  justify-content: space-between;
+  background: var(--ink);
+  color: white;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.score strong {
+  color: var(--yellow);
+  font-size: 16px;
+}
+.board {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto;
+  aspect-ratio: auto;
+  gap: 8px;
+}
+.board .seat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  background: #f0e4d2;
+  border: var(--stroke);
+  border-radius: 14px;
+  padding: 7px;
+  font-size: 14px;
+  --face-size: 32px;
+}
+.board .seat:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+  width: calc(50% - 4px);
+  justify-self: center;
+}
+.seat .player-badge {
+  gap: 5px;
+}
+.seat .player-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.seat .player-detail {
+  font-size: 11px;
+}
+.seat b {
+  font-size: 11px;
+  align-self: start;
+  background: var(--ink);
+  color: white;
+  padding: 2px 5px;
+  border-radius: 7px;
+}
+.board .active {
+  background: var(--yellow);
+}
+.board .out {
+  opacity: 0.55;
+}
+.board .seat:enabled {
+  background: #a7ebfa;
+  box-shadow: 0 3px var(--ink);
+}
+.seat:enabled:after {
+  content: '↗';
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
+.stack,
+.reveals,
+.hand,
+.auction,
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stack {
+  grid-column: 1/-1;
+  min-height: clamp(31px, 5dvh, 46px);
+  color: #756954;
+}
+.stack .disc {
+  width: min(24%, 5dvh, 46px);
+}
+.reveals {
+  border-left: 2px dashed #25193355;
+  padding-left: 4px;
+  margin-left: 4px;
+}
+.reveals .disc {
+  width: min(7vw, 4dvh, 36px);
+}
+.reveals .disc:last-child {
+  animation: flip 0.34s ease-out;
+}
+@keyframes flip {
+  from {
+    transform: perspective(160px) rotateY(90deg);
+  }
+}
+.status {
+  display: grid;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.result {
+  font-size: 13px;
+  gap: 6px;
+  line-height: 1.25;
+}
+.result .disc {
+  width: 30px;
+  flex: none;
+}
+.hand {
+  gap: 6px;
+  font-size: 12px;
+}
+.hand button {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  background: #fff5d6;
+  border-radius: 12px;
+  width: min(20%, 8.5dvh, 76px);
+  padding: 3px 1px;
+}
+.hand button:disabled {
+  border-color: transparent;
+  box-shadow: none;
+  background: none;
+}
+.hand .disc {
+  width: 100%;
+  max-width: 60px;
+}
+.playable button {
+  background: #fff;
+  border-color: var(--ink);
+}
+.auction {
+  gap: 9px;
+}
+.auction button {
+  flex: 1;
+  min-height: 43px;
+}
+.controls button:only-child {
+  border: none;
+  box-shadow: none;
+  background: none;
+  font-size: 13px;
+  min-height: 28px;
+  color: #655e53;
+}
+@media (max-width: 365px) {
+  .board .seat {
+    --face-size: 25px;
+    font-size: 12px;
+    padding: 5px;
+  }
+  .seat b {
+    padding: 1px 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveals .disc:last-child {
+    animation: none;
+  }
+}

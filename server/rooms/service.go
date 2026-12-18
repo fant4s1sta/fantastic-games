@@ -33,6 +33,7 @@ type Request struct {
 	Token    string          `json:"token"`
 	Name     string          `json:"name"`
 	AvatarID json.RawMessage `json:"avatarId"`
+	Solo     int             `json:"solo"`
 	Settings games.Settings  `json:"settings"`
 	Action   json.RawMessage `json:"action"`
 	Count    *int            `json:"count"`
@@ -93,6 +94,21 @@ func (s *Service) create(req Request) (Reply, error) {
 		r.settings = req.Settings
 	}
 	r.join(req, now)
+	if req.Solo != 0 {
+		if !adapter.Bots || req.Solo < adapter.Min || req.Solo > adapter.Max {
+			return Reply{}, errors.New("无效的单人人数")
+		}
+		r.solo = true
+		for len(r.players) < req.Solo {
+			if err := r.manage(0, "add"); err != nil {
+				return Reply{}, err
+			}
+		}
+		if err := r.manage(0, "start"); err != nil {
+			return Reply{}, err
+		}
+		r.nextAuto = now.Add(700 * time.Millisecond)
+	}
 	s.rooms[code] = r
 	return r.snapshot(0)
 }

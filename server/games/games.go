@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"fantastic-games/server/games/athletics"
+	"fantastic-games/server/games/skull"
 )
 
 type Match interface {
@@ -23,7 +24,10 @@ type Automated interface {
 	Close()
 }
 
-type Settings = athletics.Settings
+type Settings struct {
+	athletics.Settings
+	LastChance bool `json:"lastChance,omitempty"`
+}
 type Adapter struct {
 	Min, Max int
 	Bots     bool
@@ -31,12 +35,15 @@ type Adapter struct {
 }
 
 var Registry = map[string]Adapter{
+	"skull": {Min: 3, Max: 6, Bots: true, New: func(names []string, settings Settings) Match {
+		return skull.New(len(names), settings.LastChance)
+	}},
 	"gomoku":  {Min: 2, Max: 2, New: func([]string, Settings) Match { return newBoard(15) }},
 	"reversi": {Min: 2, Max: 2, New: func([]string, Settings) Match { return newBoard(8) }},
 	"pairs":   {Min: 2, Max: 2, New: func([]string, Settings) Match { return newPairs() }},
 	"athletics": {Min: 2, Max: 6, Bots: true, New: func(names []string, settings Settings) Match {
 		var seed [4]byte
 		rand.Read(seed[:])
-		return athletics.New(names, settings, binary.LittleEndian.Uint32(seed[:]))
+		return athletics.New(names, settings.Settings, binary.LittleEndian.Uint32(seed[:]))
 	}},
 }

@@ -34,7 +34,7 @@ type room struct {
 	seen, nextAuto time.Time
 	rev            int
 	changes        chan struct{}
-	closed         bool
+	solo, closed   bool
 }
 
 func (r *room) host() int {
@@ -96,6 +96,9 @@ func (r *room) snapshot(seat int) (Reply, error) {
 			"min": r.adapter.Min, "max": r.adapter.Max, "bots": r.adapter.Bots,
 			"settings": struct{}{}, "players": r.players, "finished": r.finished(),
 		}
+		if r.solo {
+			state["solo"] = true
+		}
 		if r.adapter.Bots {
 			state["settings"] = r.settings
 		}
@@ -150,6 +153,9 @@ func (r *room) manage(seat int, op string) error {
 		r.closeMatch()
 		r.forfeit = nil
 		r.players = slices.DeleteFunc(r.players, func(p *player) bool { return p.Left })
+		if r.solo {
+			return r.manage(seat, "start")
+		}
 		return nil
 	}
 	if r.match != nil {

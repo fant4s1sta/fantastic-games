@@ -53,6 +53,18 @@ export const games = [
     color: '#ffb3c8',
     description: '记住图案的位置，用最少的步数找齐八对！',
   },
+  {
+    ...tableDefaults,
+    id: 'skull',
+    name: '骷髅牌',
+    subtitle: 'SKULL',
+    genre: '心理博弈',
+    players: '3–6',
+    minutes: '15–45',
+    sameScreen: false,
+    color: '#ffac72',
+    description: '盖下鲜花或骷髅，猜猜谁敢翻到底！',
+  },
 ]
 export const gamePath = (id) => '/games/' + id + '/'
 

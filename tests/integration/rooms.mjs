@@ -146,12 +146,14 @@ test('所有联机游戏都向双方同步昵称和头像，重连时仅更新�
       ['团子', 8],
     ]
     assert.deepEqual(identities(guest), expected)
+    for (let i = 2; i < host.min; i++) {
+      const name = '玩家' + (i + 1)
+      await send('join', { name, avatarId: 9 })
+      expected.push([name, 9])
+    }
     assert.deepEqual(identities(await send('start', { token: host.token })), expected)
     const resume = await send('resume', { token: guest.token, name: '天星', avatarId: 6 })
-    assert.deepEqual(identities(resume), [
-      ['阿七', 7],
-      ['天星', 6],
-    ])
+    assert.deepEqual(identities(resume), [['阿七', 7], ['天星', 6], ...expected.slice(2)])
     if (gameId === 'athletics') assert.equal(resume.game.players[1].name, '天星')
     const seen = await send('poll', { token: host.token, name: '不更改', avatarId: 9 })
     assert.deepEqual(seen.players, resume.players)
@@ -159,7 +161,7 @@ test('所有联机游戏都向双方同步昵称和头像，重连时仅更新�
     assert.deepEqual((await send('resume', { token: guest.token })).players, seen.players)
     await send('leave', { token: guest.token })
     const departed = (await send('poll', { token: host.token })).players[1]
-    if (gameId === 'athletics') {
+    if (host.bots) {
       assert.ok(departed.bot)
       assert.notEqual(departed.avatarId, 6)
     } else {
@@ -174,4 +176,63 @@ test('头像只接受清单内的数字编号，旧版请求和无效值使用�
     const room = await command({ gameId: 'pairs', op: 'create', avatarId })
     assert.equal(room.players[0].avatarId, 1)
   }
+})
+
+test('骷髅牌 · 暗盖、盲抽、重连和秘密自弃均按座位保密', async () => {
+  const { host, guest, send, poll, act } = await setup('skull')
+  await assert.rejects(() => send(host, 'start'), /还需要/)
+  const third = await send(host, 'join')
+  const seats = [host, guest, third]
+  const start = await send(host, 'start')
+  const i = start.game.first
+  const [a, b, c] = [seats[i], seats[(i + 1) % 3], seats[(i + 2) % 3]]
+  await act(b, [0, 3])
+  await act(c, [0, 1])
+  const mine = (await send(b, 'resume')).game
+  assert.deepEqual(mine.hand, [1, 1, 1])
+  assert.deepEqual(mine.seats[b.me].pile, [2])
+  const other = (await poll(a)).game
+  assert.deepEqual(other.seats[b.me].pile, [0])
+  assert.deepEqual(other.seats[c.me].pile, [0])
+  assert.ok(other.seats.every((p) => !('hand' in p) && !('deck' in p)))
+  await act(a, [0, 0])
+  await act(a, [1, 3])
+  await act(a, [3, a.me])
+  const fail = (await act(a, [3, b.me])).game
+  assert.equal(fail.phase, 'discard')
+  assert.deepEqual(fail.seats[b.me].shown, [2])
+  await assert.rejects(() => act(a, [4, 0]))
+  const after = (await act(b, [4, 3])).game
+  assert.equal(after.lost, 0)
+  assert.equal(after.first, a.me)
+  assert.equal(after.seats[a.me].count, 3)
+  assert.deepEqual(Object.keys(after.last).sort(), ['bid', 'challenger', 'source'])
+  const back = (await send(a, 'resume')).game
+  assert.equal(back.hand.length, 3)
+  assert.equal(back.lost, back.hand.includes(2) ? 1 : 2)
+  await act(b, [0, 3])
+  await act(c, [0, 0])
+  await act(a, [0, 0])
+  await act(a, [1, 1])
+  await act(b, [1, 3])
+  await act(b, [3, b.me])
+  await act(b, [4, 3])
+  assert.deepEqual((await poll(b)).game.hand, [1, 1, 1])
+  assert.equal((await poll(a)).game.lost, 0)
+  assert.equal((await poll(c)).game.lost, 0)
+})
+
+test('骷髅牌 · 单人模式按指定人数开局，AI 等待真人盖牌', async () => {
+  const create = (solo) =>
+    command({ gameId: 'skull', op: 'create', solo, settings: { lastChance: true } })
+  for (const n of [2, 7]) await assert.rejects(() => create(n))
+  const room = await create(6)
+  assert.equal(room.players.filter((p) => p.bot).length, 5)
+  assert.equal(room.settings.lastChance, true)
+  assert.equal(room.solo, true)
+  for (let k = 0; k < 6; k++) await advance(1000)
+  const { gameId, token, code } = room
+  const { game } = await command({ gameId, token, code, op: 'poll' })
+  assert.equal(game.seats[0].ready, true)
+  assert.equal(game.total, game.first === 0 ? 5 : 4)
 })

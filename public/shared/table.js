@@ -102,7 +102,7 @@ export function table(id, rules, onLocal) {
   }
   function entry(code) {
     show(
-      `<div class="sheet"><h2>在线对战</h2>${entryPanel(code)}<button class="plain" data-do="dismiss">返回游戏首页</button></div>`,
+      `<div class="sheet"><h2>在线对战</h2>${callbacks.options || ''}${entryPanel(code)}<button class="plain" data-do="dismiss">返回游戏首页</button></div>`,
     )
   }
   function confirmLeave() {
@@ -110,8 +110,13 @@ export function table(id, rules, onLocal) {
       client.send('leave')
       return
     }
+    const warning = room.solo
+      ? '离开后本局将结束，无法恢复。'
+      : room.bots
+        ? '离开后将由 AI 接替你的座位。暂时断网可重连。'
+        : '离开将视为弃权，对方获胜。暂时断网可在 90 秒内重连。'
     show(
-      '<div class="sheet"><h2>离开房间？</h2><p>离开将视为弃权，对方获胜。暂时断网可在 90 秒内重连。</p><button class="primary" data-do="dismiss">继续对局</button><button data-do="leave">弃权并离开</button></div>',
+      `<div class="sheet"><h2>确认离开？</h2><p>${warning}</p><button class="primary" data-do="dismiss">继续对局</button><button data-do="leave">${room.bots ? '确认离开' : '弃权并离开'}</button></div>`,
     )
   }
   function renderOnline(next, op) {
@@ -129,7 +134,7 @@ export function table(id, rules, onLocal) {
     if (!room.game) {
       $('.controls').replaceChildren()
       $('#waiting').innerHTML =
-        waitingPanel(room, { hint: callbacks.hint }) +
+        waitingPanel(room, { hint: callbacks.roomHint?.(room) ?? callbacks.hint }) +
         '<button class="plain" data-do="leave">离开房间</button>'
       return
     }
@@ -151,6 +156,13 @@ export function table(id, rules, onLocal) {
     if (forfeit != null)
       $('.status').textContent = forfeit === me ? '你已弃权' : players[forfeit].name + ' 弃权，你获胜！'
     const host = me === room.host
+    if (room.solo) {
+      label.textContent = '单人对战 AI · ' + players.length + ' 人对局'
+      $('.controls').innerHTML = finished
+        ? '<button class="primary" data-do="again">再来一局</button><button data-do="leave">返回首页</button>'
+        : '<button data-do="exit">结束对局</button>'
+      return
+    }
     $('.controls').innerHTML = finished
       ? `${host ? '<button class="primary" data-do="again">返回房间</button>' : '<span>等待房主再开一局</span>'}<button data-do="leave">离开房间</button>`
       : '<button data-do="exit">离开房间</button>'
@@ -180,6 +192,12 @@ export function table(id, rules, onLocal) {
   }
   app.addEventListener('click', (e) => {
     const mode = e.target.closest('[data-mode]')?.dataset.mode
+    if (mode === 'single' && callbacks.soloOptions) {
+      show(`<div class="sheet"><h2>单人对战 AI</h2>${callbacks.soloOptions}
+        ${callbacks.options || ''}<button class="primary" data-do="newRoom">开始游戏</button>
+        <button class="plain" data-do="dismiss">返回游戏首页</button></div>`)
+      return
+    }
     if (mode) {
       const saved = store.get('save')
       if (mode === 'resume') startLocal(saved, mode)
@@ -208,7 +226,7 @@ export function table(id, rules, onLocal) {
         entry()
         break
       case 'newRoom':
-        client.send('create')
+        client.send('create', callbacks.createOptions?.())
         break
       case 'join':
         client.join($('#code').value.trim())
