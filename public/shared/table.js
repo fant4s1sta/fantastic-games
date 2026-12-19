@@ -3,7 +3,7 @@ import { gameHome } from './game-home.js'
 import { gameStorage, rememberGame, getFavorites, toggleFavorite } from './storage.js'
 import { icon } from './icons.js'
 import { createRoomClient } from './rooms/client.js'
-import { entryPanel, waitingPanel, invite, playerBadge } from './rooms/ui.js'
+import { entryPanel, waitingPanel, invite } from './rooms/ui.js'
 
 export const $ = (selector) => document.querySelector(selector)
 
@@ -18,15 +18,6 @@ export function choices(name, title, labels, first, selected) {
     )
     .join('')
   return `<fieldset class="choices"><legend>${title}</legend><div>${options}</div></fieldset>`
-}
-
-export function onlineScores(room, turn, details) {
-  return room.players
-    .map(
-      (_, i) =>
-        `<div class="online-score ${turn === i && !room.finished ? 'active' : ''}">${playerBadge(room, i, details[i])}</div>`,
-    )
-    .join('')
 }
 
 export function table(id, rules, onLocal) {

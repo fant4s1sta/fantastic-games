@@ -24,15 +24,15 @@ function navigation(userAgent) {
 
 test('微信内进入游戏、续玩、输入房号和返回大厅都替换当前历史记录', () => {
   const { navigate, visits, click } = navigation('Mobile MicroMessenger/8.0')
-  assert.ok(click('/games/gomoku/'))
+  assert.ok(click('/games/skull/'))
   assert.ok(click('/games/athletics/?resume=1'))
-  navigate('/games/pairs/?join=123456')
+  navigate('/games/bulls/?join=123456')
   assert.ok(click('/'))
   navigate('/')
   assert.deepEqual(visits, [
-    ['replace', '/games/gomoku/'],
+    ['replace', '/games/skull/'],
     ['replace', '/games/athletics/?resume=1'],
-    ['replace', '/games/pairs/?join=123456'],
+    ['replace', '/games/bulls/?join=123456'],
     ['replace', '/'],
     ['replace', '/'],
   ])
@@ -51,8 +51,8 @@ test('微信内尊重离开房间确认和特殊点击', () => {
 
 test('普通浏览器沿用原生链接和正常的前进后退记录', () => {
   const { navigate, visits, click } = navigation('Mobile Safari')
-  assert.equal(click('/games/reversi/'), false)
+  assert.equal(click('/games/bulls/'), false)
   assert.equal(click('/'), false)
-  navigate('/games/reversi/?join=123456')
-  assert.deepEqual(visits, [['assign', '/games/reversi/?join=123456']])
+  navigate('/games/bulls/?join=123456')
+  assert.deepEqual(visits, [['assign', '/games/bulls/?join=123456']])
 })

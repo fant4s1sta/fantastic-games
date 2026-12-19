@@ -7,9 +7,6 @@ by Fantasista
 | 游戏 | 页面 | 支持模式 |
 | --- | --- | --- |
 | 胡闹运动会 | [/games/athletics/](public/games/athletics/) | 单人对战 AI、2～6 人在线房间、AI 补位 |
-| 五子棋 | [/games/gomoku/](public/games/gomoku/) | 单人对战 AI、双人同屏、双人在线、本地悔棋 |
-| 黑白棋 | [/games/reversi/](public/games/reversi/) | 单人对战 AI、双人同屏、双人在线、合法落点提示、本地悔棋 |
-| 翻翻配对 | [/games/pairs/](public/games/pairs/) | 单人挑战、双人同屏、双人在线、个人最佳步数 |
 | 骷髅牌 | [/games/skull/](public/games/skull/) | 单人对战 AI、3～6 人在线房间、AI 补位、可选「最后的机会」 |
 | 牛头王 | [/games/bulls/](public/games/bulls/) | 单人对战 AI、2～10 人在线房间、AI 补位 |
 
@@ -37,7 +34,7 @@ REPLAY_SEEDS=150 go test -count=1 -v ./server/games/athletics
 
 房主选择一款游戏，点击「多人在线对战」和「创建房间」。其他玩家在大厅点击「加入房间」并输入六位房间号，即可自动进入对应游戏，也可以打开邀请链接。人数到齐后由房主开始。邀请链接沿用当前访问地址，房主请避免分享 localhost。旧版 `/?room=123456` 链接仍可使用。
 
-五子棋和黑白棋由房主执黑，在线对局关闭悔棋。翻翻配对由房主先翻，配对成功继续，错配后双方短暂看到牌面，再由服务器盖回并换手。这三款游戏在对局中主动离开或失联超过 90 秒视为弃权。刷新后在原浏览器点击「返回在线房间」即可重连。运动会延续原有的 AI 代打规则。
+刷新后在原浏览器点击「返回在线房间」即可重连。
 
 骷髅牌的单人和多人模式都需要连接 Go 服务，共用同一套判定和 AI。非先手先同时暗盖，先手最后盖牌并率先行动。牌堆从左到右排列，最右为顶牌，虚线右边展示已翻的牌。基础玩法默认开启，建房或单人开局时可勾选「最后的机会」。断线时可重连，联机中主动离开由 AI 接替。
 
@@ -52,15 +49,12 @@ public/
   index.html            大厅入口
   catalog.js            游戏清单与入口路径
   lobby/                大厅交互、布局、品牌图标
-  shared/               棋盘界面、通用组件、存储、玩家头像与角色图
+  shared/               对局界面、通用组件、存储、玩家头像与角色图
     game-home.js         全屏游戏首页、单人和联机入口
     game-home.css        首页布局、标题和主按钮样式
     rooms/              联机客户端、建房、邀请和等候室界面
   games/
     athletics/          胡闹运动会客户端、规则、角色说明与专属素材
-    gomoku/             五子棋
-    reversi/            黑白棋
-    pairs/              翻翻配对、独立牌面与规则
     skull/              骷髅牌牌桌、操作与矢量牌面
     bulls/              牛头王牌桌、接牌预览与矢量牌面
 cmd/server/main.go      Go 入口、端口与定时调度
@@ -80,10 +74,10 @@ tests/
 
 ## 接入新游戏
 
-1. 在 `public/games/<id>/` 放置 `index.html`、`app.js`、封面及规则模块。目录名使用小写英文、数字和短横线。独立页面使用相对资源路径，返回大厅使用 `<a href="/">`。公共棋盘已接入微信导航。自定义页面在游戏根节点上调用一次 `const navigate = bindGameNavigation(root)`（来自 `public/catalog.js`），代码触发的跳转也使用 `navigate(url)`。
+1. 在 `public/games/<id>/` 放置 `index.html`、`app.js`、封面及规则模块。目录名使用小写英文、数字和短横线。独立页面使用相对资源路径，返回大厅使用 `<a href="/">`。公共对局界面已接入微信导航。自定义页面在游戏根节点上调用一次 `const navigate = bindGameNavigation(root)`（来自 `public/catalog.js`），代码触发的跳转也使用 `navigate(url)`。
 2. 在 [游戏清单](public/catalog.js) 注册唯一 id、中文名、分类、人数、预计时长、封面路径、主题色和介绍。全屏主页复用 [gameHome](public/shared/game-home.js)，支持标题图 `logo`、英文副标题 `subtitle` 和专用插画 `scenery`，未指定插画时使用 `cover`。数组顺序决定大厅和轮播的顺序。已发布的 id 不宜更名，否则会影响收藏、存档和分享链接。
 3. 用 [存储模块](public/shared/storage.js) 的 `rememberGame(id)` 记录访问，使用 `gameStorage(id)` 隔离存档。支持续玩时写入 `save`，完赛时清除，并处理 `?resume=1`。复用 [通用对局界面](public/shared/table.js) 时已包含最近访问和续玩入口。
-4. 规则模块可在 Node 中直接测试，避免绑定 DOM。棋类可以参考 [五子棋](public/games/gomoku/engine.js) 和 [棋盘界面](public/shared/board.js)。联机游戏在 [服务端注册表](server/games/games.go) 注册规则适配器，设置清单的 `online: true`，复用[公共联机客户端](public/shared/rooms/client.js)。
+4. 规则模块可在 Node 中直接测试，避免绑定 DOM。联机游戏在 [服务端注册表](server/games/games.go) 注册规则适配器，设置清单的 `online: true`，复用[公共联机客户端](public/shared/rooms/client.js)。
 5. 在 `tests/games/<id>/` 增加测试，在对应的 Go 包中补充服务端测试，并执行 `npm test`。修改 public 中的静态文件无需重启本地 Go 服务。提交前检查手机尺寸、浏览器返回、刷新和恢复对局。
 
 Go 代码使用 gofmt，前端使用两空格缩进。统一使用 UTF-8 和 LF，格式化配置见 .editorconfig 和 .prettierrc.json。图片与规则源文件跟随项目管理，导出压缩包和测试截图放在仓库外。

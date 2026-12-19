@@ -43,9 +43,6 @@ var Registry = map[string]Adapter{
 	"skull": {Min: 3, Max: 6, Bots: true, New: func(names []string, settings Settings) Match {
 		return skull.New(len(names), settings.LastChance)
 	}},
-	"gomoku":  {Min: 2, Max: 2, New: func([]string, Settings) Match { return newBoard(15) }},
-	"reversi": {Min: 2, Max: 2, New: func([]string, Settings) Match { return newBoard(8) }},
-	"pairs":   {Min: 2, Max: 2, New: func([]string, Settings) Match { return newPairs() }},
 	"athletics": {Min: 2, Max: 6, Bots: true, New: func(names []string, settings Settings) Match {
 		var seed [4]byte
 		rand.Read(seed[:])

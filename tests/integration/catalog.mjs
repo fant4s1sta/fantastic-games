@@ -1,9 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { faces } from '../../public/games/pairs/faces.js'
-import { initial } from '../../public/games/pairs/engine.js'
-import { waitingPanel } from '../../public/shared/rooms/ui.js'
-import { onlineScores } from '../../public/shared/table.js'
+import { waitingPanel, playerBadge } from '../../public/shared/rooms/ui.js'
 import { games, gamePath } from '../../public/catalog.js'
 import { gameHome } from '../../public/shared/game-home.js'
 import { base } from './api.mjs'
@@ -71,7 +68,7 @@ test('玩家头像独立于运动员卡图，已保存的头像编号均能加�
   }
 })
 
-test('房间与计分栏使用同一头像和转义后的昵称，仅标识本人', () => {
+test('房间与玩家标识使用同一头像和转义后的昵称，仅标识本人', () => {
   const room = {
     players: [
       { name: '<b>&', avatarId: 8 },
@@ -84,29 +81,11 @@ test('房间与计分栏使用同一头像和转义后的昵称，仅标识本�
     max: 2,
   }
   const lobby = waitingPanel(room)
-  const score = onlineScores(room, 0, ['1 分', '0 分'])
+  const score = room.players.map((_, i) => playerBadge(room, i)).join('')
   for (const html of [lobby, score]) {
     assert.match(html, /&lt;b&gt;&amp;/)
     assert.ok(html.includes(avatars[7].src))
     assert.ok(html.includes(avatars[31].src))
     assert.equal(html.match(/<small>我<\/small>/g).length, 1)
-  }
-})
-
-test('翻翻配对的每种牌面都有独立图案，牌组编号与素材一一对应', async () => {
-  const back = '/games/pairs/assets/back.svg'
-  assert.equal((await request(back)).status, 200)
-  assert.ok(faces.every((face) => face.src !== back))
-  const { deck } = initial('single')
-  assert.deepEqual(
-    [...new Set(deck)].sort(),
-    faces.map((_, i) => i),
-  )
-  assert.equal(new Set(faces.map((face) => face.src)).size, faces.length)
-  for (const { name, src } of faces) {
-    assert.match(src, /^\/games\/pairs\/assets\/[a-z-]+\.svg$/)
-    const file = await request(src)
-    assert.equal(file.status, 200, src)
-    assert.ok(file.content.includes('<title>' + name + '</title>'))
   }
 })

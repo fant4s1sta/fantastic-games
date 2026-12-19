@@ -13,8 +13,8 @@ type snapshot struct {
 	Rev, Count, Me int
 	Players        []player
 	Game           struct {
-		Players []struct{ Hand []int }
-		Board   []int
+		Hand []int
+		Pick int
 	}
 }
 
@@ -33,8 +33,11 @@ func must(t testing.TB, s *Service, q Request) snapshot {
 
 func TestConcurrentSeatAndMove(t *testing.T) {
 	s := New(time.Now)
-	host := must(t, s, Request{Op: "create", GameID: "gomoku"})
-	q := Request{GameID: "gomoku", Code: host.Code, Op: "join"}
+	host := must(t, s, Request{Op: "create", GameID: "bulls"})
+	q := Request{GameID: "bulls", Code: host.Code, Op: "join"}
+	for range 8 {
+		must(t, s, q)
+	} // Leave one seat open.
 	race := func() {
 		var wg sync.WaitGroup
 		var accepted atomic.Int32
@@ -56,11 +59,12 @@ func TestConcurrentSeatAndMove(t *testing.T) {
 	race()
 	q.Token, q.Op = host.Token, "start"
 	started := must(t, s, q)
-	q.Op, q.Count, q.Action = "act", &started.Count, json.RawMessage("0")
+	q.Op, q.Count = "act", &started.Count
+	q.Action, _ = json.Marshal([]int{started.Game.Hand[0], 0})
 	race()
 	q.Op = "poll"
 	after := must(t, s, q)
-	if after.Game.Board[0] != 1 || after.Count != started.Count+1 {
+	if after.Game.Pick != started.Game.Hand[0] || after.Count != started.Count+1 {
 		t.Fatal("duplicate or lost move")
 	}
 }
@@ -84,8 +88,8 @@ func BenchmarkRoomPoll(b *testing.B) {
 	s := New(time.Now)
 	queries := make([]Request, 500)
 	for i := range queries {
-		host := must(b, s, Request{Op: "create", GameID: "gomoku"})
-		queries[i] = Request{GameID: "gomoku", Op: "poll", Code: host.Code, Token: host.Token, Rev: host.Rev}
+		host := must(b, s, Request{Op: "create", GameID: "bulls"})
+		queries[i] = Request{GameID: "bulls", Op: "poll", Code: host.Code, Token: host.Token, Rev: host.Rev}
 	}
 	b.ReportAllocs()
 	b.ResetTimer()
