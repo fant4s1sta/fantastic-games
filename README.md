@@ -11,6 +11,7 @@ by Fantasista
 | 黑白棋 | [/games/reversi/](public/games/reversi/) | 单人对战 AI、双人同屏、双人在线、合法落点提示、本地悔棋 |
 | 翻翻配对 | [/games/pairs/](public/games/pairs/) | 单人挑战、双人同屏、双人在线、个人最佳步数 |
 | 骷髅牌 | [/games/skull/](public/games/skull/) | 单人对战 AI、3～6 人在线房间、AI 补位、可选「最后的机会」 |
+| 牛头王 | [/games/bulls/](public/games/bulls/) | 单人对战 AI、2～10 人在线房间、AI 补位 |
 
 ## 运行和测试
 
@@ -40,6 +41,8 @@ REPLAY_SEEDS=150 go test -count=1 -v ./server/games/athletics
 
 骷髅牌的单人和多人模式都需要连接 Go 服务，共用同一套判定和 AI。非先手先同时暗盖，先手最后盖牌并率先行动。牌堆从左到右排列，最右为顶牌，虚线右边展示已翻的牌。基础玩法默认开启，建房或单人开局时可勾选「最后的机会」。断线时可重连，联机中主动离开由 AI 接替。
 
+牛头王采用三局累计罚分的摇铃玩法。每局每人有 10 张手牌和一次摇铃机会。所有人同时选牌，摇铃组先于普通组接牌，组内按数字从小到大结算。接到第六张时收走前五张，牌太小时自选一行收走。三局后罚分最少者获胜。单人和多人模式都需要连接 Go 服务，支持重连和 AI 接替。
+
 收藏、最近游戏、昵称和本地存档保存在当前浏览器的 localStorage。更换浏览器、域名或端口会使用独立的数据。沿用旧版的 `hn-` 存储键以兼容已有运动会进度。联机房间保存在服务器内存里，重启服务会清空房间。
 
 ## 代码结构
@@ -59,6 +62,7 @@ public/
     reversi/            黑白棋
     pairs/              翻翻配对、独立牌面与规则
     skull/              骷髅牌牌桌、操作与矢量牌面
+    bulls/              牛头王牌桌、接牌预览与矢量牌面
 cmd/server/main.go      Go 入口、端口与定时调度
 server/
   transport/            静态文件、HTTP 指令、WebSocket 订阅
@@ -66,6 +70,7 @@ server/
   games/                联机规则与游戏注册表
     athletics/          运动会联机引擎、角色效果与 AI
     skull/              骷髅牌规则、私有视图与 AI
+    bulls/              牛头王暗选、摇铃顺序、计分与 AI
 tests/
   integration/          H5 资源和联机协议测试，由 Go 启动临时测试服务
   games/                按游戏分组的浏览器规则测试和回放脚本

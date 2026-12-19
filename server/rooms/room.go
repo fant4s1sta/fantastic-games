@@ -227,12 +227,18 @@ func (r *room) refresh(now time.Time) bool {
 		r.changed(now)
 	}
 	if m, ok := r.match.(games.Automated); ok && !now.Before(r.nextAuto) && now.Sub(r.seen) <= awayAfter {
+		acted := false
 		for i, p := range r.players {
 			if (p.Bot || p.Away) && m.Auto(i) {
 				p.count++
-				r.changed(now)
-				break
+				acted = true
+				if !r.adapter.Simultaneous {
+					break
+				}
 			}
+		}
+		if acted {
+			r.changed(now)
 		}
 	}
 	return true

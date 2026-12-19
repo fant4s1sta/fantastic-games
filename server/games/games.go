@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"fantastic-games/server/games/athletics"
+	"fantastic-games/server/games/bulls"
 	"fantastic-games/server/games/skull"
 )
 
@@ -29,12 +30,16 @@ type Settings struct {
 	LastChance bool `json:"lastChance,omitempty"`
 }
 type Adapter struct {
-	Min, Max int
-	Bots     bool
-	New      func([]string, Settings) Match
+	Min, Max     int
+	Bots         bool
+	Simultaneous bool // All bots can act on the same tick.
+	New          func([]string, Settings) Match
 }
 
 var Registry = map[string]Adapter{
+	"bulls": {Min: 2, Max: 10, Bots: true, Simultaneous: true, New: func(names []string, _ Settings) Match {
+		return bulls.New(len(names))
+	}},
 	"skull": {Min: 3, Max: 6, Bots: true, New: func(names []string, settings Settings) Match {
 		return skull.New(len(names), settings.LastChance)
 	}},

@@ -7,6 +7,19 @@ import { entryPanel, waitingPanel, invite, playerBadge } from './rooms/ui.js'
 
 export const $ = (selector) => document.querySelector(selector)
 
+export function choices(name, title, labels, first, selected) {
+  const options = labels
+    .map(
+      (label, i) => `
+    <label>
+      <input type="radio" name="${name}" value="${first + i}" ${first + i === selected ? 'checked' : ''}>
+      <span>${label}</span>
+    </label>`,
+    )
+    .join('')
+  return `<fieldset class="choices"><legend>${title}</legend><div>${options}</div></fieldset>`
+}
+
 export function onlineScores(room, turn, details) {
   return room.players
     .map(

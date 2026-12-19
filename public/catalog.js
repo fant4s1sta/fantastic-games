@@ -65,6 +65,18 @@ export const games = [
     color: '#ffac72',
     description: '盖下鲜花或骷髅，猜猜谁敢翻到底！',
   },
+  {
+    ...tableDefaults,
+    id: 'bulls',
+    name: '牛头王',
+    subtitle: 'BELL RUSH',
+    genre: '欢乐派对',
+    players: '2–10',
+    minutes: '5–15',
+    sameScreen: false,
+    color: '#80dfd1',
+    description: '摇铃抢先接牌，小心第六张吃下整行！',
+  },
 ]
 export const gamePath = (id) => '/games/' + id + '/'
 

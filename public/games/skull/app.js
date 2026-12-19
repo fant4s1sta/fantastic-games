@@ -1,4 +1,4 @@
-import { $, table } from '../../shared/table.js'
+import { $, choices, table } from '../../shared/table.js'
 import { escapeText, playerBadge } from '../../shared/rooms/ui.js'
 
 const rules = `<b>3～6 人 · 先得 2 分或最后存活即赢</b><br>
@@ -90,19 +90,6 @@ function seat(s, room, p, i) {
       ${p.shown ? '<span class="reveals">' + p.shown.map(disc).join('') + '</span>' : ''}
     </span>
   </button>`
-}
-
-function choices(name, title, labels, first, selected) {
-  const options = labels
-    .map(
-      (label, i) => `
-    <label>
-      <input type="radio" name="${name}" value="${first + i}" ${first + i === selected ? 'checked' : ''}>
-      <span>${label}</span>
-    </label>`,
-    )
-    .join('')
-  return `<fieldset class="choices"><legend>${title}</legend><div>${options}</div></fieldset>`
 }
 
 function actions(s, me) {

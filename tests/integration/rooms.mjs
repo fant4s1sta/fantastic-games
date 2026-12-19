@@ -236,3 +236,35 @@ test('骷髅牌 · 单人模式按指定人数开局，AI 等待真人盖牌', a
   assert.equal(game.seats[0].ready, true)
   assert.equal(game.total, game.first === 0 ? 5 : 4)
 })
+
+test('牛头王 · 暗选和摇铃保密，重连后保留选择，全部锁定才亮牌', async () => {
+  const { host, guest, send, poll, act } = await setup('bulls')
+  const start = await send(host, 'start')
+  const before = (await poll(guest)).game
+  const card = start.game.hand.at(-1)
+  await act(host, [card, 1])
+  await assert.rejects(() => act(host, [card, 0]), /回合/)
+  const other = (await poll(guest)).game
+  before.seats[0].ready = true
+  assert.deepEqual(other, before)
+  assert.ok(other.seats.every((p) => !('hand' in p) && !('pick' in p) && !('ring' in p)))
+  const mine = (await send(host, 'resume')).game
+  assert.equal(mine.pick, card)
+  assert.equal(mine.ring, true)
+  const revealed = (await act(guest, [other.hand[0], 0])).game
+  assert.equal(revealed.phase, 'reveal')
+  assert.deepEqual(revealed.queue.map((m) => m.card), [card, other.hand[0]])
+  assert.equal(revealed.hand.length, 9)
+  await send(host, 'leave')
+  assert.equal((await poll(guest)).players[0].bot, true)
+})
+
+test('牛头王 · 十人单人房间的 AI 同时选牌', async () => {
+  const gameId = 'bulls'
+  for (const solo of [1, 11]) await assert.rejects(() => command({ op: 'create', gameId, solo }))
+  const { token, code } = await command({ op: 'create', gameId, solo: 10 })
+  await advance(1000)
+  const { game } = await command({ op: 'poll', gameId, token, code })
+  assert.equal(game.seats.filter((p) => p.ready).length, 9)
+  assert.equal(game.phase, 'pick')
+})

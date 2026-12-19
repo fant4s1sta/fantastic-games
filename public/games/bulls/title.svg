@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 180">
+  <title>牛头王</title>
+  <defs>
+    <path id="niu" transform="translate(84 86) rotate(-6)" d="M-43-12L-55-20Q-41-33-36-54L-15-49L-18-38H-11V-57H12V-38H46V-18H12V-4H55V17H12V56H-11V17H-55V-4H-11V-18H-28L-36-8Z"/>
+    <path id="tou" transform="translate(207 78) rotate(2)" d="M-45-41L-32-56L-8-40L-22-25ZM-54-16L-42-32L-16-16L-30 0ZM-53 2H-4V-56H19V2H53V22H13Q9 29 5 32L16 21L55 39L41 58L3 35Q-14 51-43 58L-55 39Q-27 33-16 22H-53Z"/>
+    <path id="wang" transform="translate(325 86) rotate(6)" d="M-49-49H49V-27H12V-10H43V11H12V31H55V53H-55V31H-12V11H-43V-10H-12V-27H-49Z"/>
+    <g id="word"><use href="#niu"/><use href="#tou"/><use href="#wang"/></g>
+  </defs>
+  <g stroke-linejoin="round" fill="#19171e" stroke="#19171e">
+    <use href="#word" transform="translate(0 13)" stroke-width="19"/>
+    <use href="#word" transform="translate(0 9)" stroke-width="12" fill="#ff5a54" stroke="#ff5a54"/>
+    <use href="#word" stroke-width="14"/>
+    <g stroke="none" fill="#ffdc2c"><use href="#niu"/><use href="#tou"/><use href="#wang" fill="#fffbe5"/></g>
+  </g>
+</svg>
