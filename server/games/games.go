@@ -8,6 +8,7 @@ import (
 
 	"fantastic-games/server/games/athletics"
 	"fantastic-games/server/games/bulls"
+	"fantastic-games/server/games/gems"
 	"fantastic-games/server/games/skull"
 )
 
@@ -27,6 +28,7 @@ type Automated interface {
 
 type Settings struct {
 	athletics.Settings
+	First      int  `json:"first,omitempty"`
 	LastChance bool `json:"lastChance,omitempty"`
 }
 type Adapter struct {
@@ -37,6 +39,9 @@ type Adapter struct {
 }
 
 var Registry = map[string]Adapter{
+	"gems": {Min: 2, Max: 4, Bots: true, New: func(names []string, options Settings) Match {
+		return gems.New(len(names), options.First)
+	}},
 	"bulls": {Min: 2, Max: 10, Bots: true, Simultaneous: true, New: func(names []string, _ Settings) Match {
 		return bulls.New(len(names))
 	}},

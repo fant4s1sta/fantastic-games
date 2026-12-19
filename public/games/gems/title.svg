@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525 180">
+  <title>璀璨宝石</title>
+  <defs>
+    <path id="g0" d="M14 131 39 -6C135 17 255 45 365 73L350 203L260 182V354H330C310 328 288 305 266 286C296 266 348 224 371 201C384 215 398 230 411 246V-96H541V-63H974V58H798V94H939V195H798V228H939V329H798V364H956V478H797C787 505 772 536 759 562H946V807H808V687H733V855H594V687H520V807H389V562H444C420 494 384 426 342 369V481H260V655H349V782H33V655H131V481H40V354H131V154C88 145 48 137 14 131ZM623 539C631 521 640 499 647 478H551L573 531L456 562H721ZM541 58V94H664V58ZM541 228H664V195H541ZM541 329V364H664V329Z"/>
+    <path id="g1" d="M13 141 37 10C120 30 219 54 311 78L295 202L228 186V386H295V390C314 366 335 332 345 309C480 362 585 459 638 610L711 545C671 503 621 472 565 451C582 434 603 406 618 381H561V253H512L543 269C534 295 511 333 489 361L388 311C399 294 411 273 420 253H323V141H499C440 94 357 52 277 29C305 4 344 -43 363 -74C432 -46 503 -2 561 50V-96H698V61C753 5 822 -43 892 -72C911 -39 950 9 978 34C899 55 819 95 764 141H951V253H834L878 321L767 368C755 333 732 285 712 253H698V381H687C728 404 765 431 797 463C830 430 860 398 879 372L963 462C941 490 907 523 869 557C907 619 934 695 951 786L875 808L855 805H640V691H805C797 672 788 653 779 635L712 690L641 618C646 634 651 650 655 667L585 691L566 688H542V709H616V809H542V854H439V728L364 741C350 670 316 610 263 572C281 553 311 508 321 487C359 514 390 550 413 593H514C502 570 487 548 470 528C456 541 439 554 425 565L357 498C369 487 383 474 396 461C365 439 331 422 295 409V511H228V676H302V803H27V676H103V511H33V386H103V159Z"/>
+    <path id="g2" d="M403 837 430 750H67V497H161V408H417V324H200V191H417V68H78V-66H925V68H792L833 97C813 122 778 158 746 191H808V324H577V408H837V497H931V750H595C583 786 566 832 551 868ZM607 157 684 68H577V191H659ZM211 542V613H780V542Z"/>
+    <path id="g3" d="M55 791V648H303C247 501 145 342 6 253C37 226 85 173 109 140C151 169 190 204 226 242V-95H374V-40H736V-90H892V451H379C415 515 446 582 472 648H947V791ZM374 100V312H736V100Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(88 97) rotate(-6) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g1" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(204 88) rotate(2) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g2" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(320 89) rotate(-4) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g3" fill="#17171c" stroke="#17171c" stroke-width="155" transform="translate(435 99) rotate(5) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g0" fill="#fa5262" stroke="#fa5262" stroke-width="104" transform="translate(88 93) rotate(-6) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g1" fill="#fa5262" stroke="#fa5262" stroke-width="104" transform="translate(204 84) rotate(2) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g2" fill="#fa5262" stroke="#fa5262" stroke-width="104" transform="translate(320 85) rotate(-4) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g3" fill="#fa5262" stroke="#fa5262" stroke-width="104" transform="translate(435 95) rotate(5) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g0" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(88 84) rotate(-6) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g1" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(204 75) rotate(2) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g2" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(320 76) rotate(-4) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g3" fill="#17171c" stroke="#17171c" stroke-width="115" transform="translate(435 86) rotate(5) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g0" fill="#ffda22" stroke="#ffda22" stroke-width="12" transform="translate(88 84) rotate(-6) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g1" fill="#ffda22" stroke="#ffda22" stroke-width="12" transform="translate(204 75) rotate(2) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g2" fill="#fffbea" stroke="#fffbea" stroke-width="12" transform="translate(320 76) rotate(-4) translate(-58 46) scale(.116 -.116)"/>
+    <use href="#g3" fill="#fffbea" stroke="#fffbea" stroke-width="12" transform="translate(435 86) rotate(5) translate(-58 46) scale(.116 -.116)"/>
+  </g>
+</svg>

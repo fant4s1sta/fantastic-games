@@ -185,3 +185,51 @@ test('牛头王 · 十人单人房间的 AI 同时选牌', async () => {
   assert.equal(game.seats.filter((p) => p.ready).length, 9)
   assert.equal(game.phase, 'pick')
 })
+
+test('璀璨宝石 · 盲抽不泄露牌面，重连恢复私牌，离开后由 AI 接手', async () => {
+  const { host, guest, send, act, poll } = await setup('gems')
+  await assert.rejects(() => send(host, 'start', { settings: { first: 2 } }), /先手/)
+  const start = await send(host, 'start', { settings: { first: 1 } })
+  assert.equal(start.game.turn, guest.me)
+  await assert.rejects(() => act(host, [0, 1, 2, 3]))
+  const own = (await act(guest, [1, -2])).game
+  const other = (await poll(host)).game
+  assert.equal(own.hand.length, 1)
+  assert.equal(own.hand[0].tier, 1)
+  assert.equal(other.hand, null)
+  assert.equal(other.seats[guest.me].held, 1)
+  assert.ok(other.seats.every((p) => !('hand' in p)))
+  assert.ok(!('decks' in other))
+  assert.deepEqual((await send(guest, 'resume')).game, own)
+  await send(host, 'leave')
+  await advance(1000)
+  const after = await poll(guest)
+  assert.equal(after.players[host.me].bot, true)
+  assert.equal(after.game.turn, guest.me)
+})
+
+test('璀璨宝石 · 超限必须先退还，重连后仍能自选筹码', async () => {
+  const { host, guest, send, act } = await setup('gems')
+  await send(host, 'start')
+  for (const action of [
+    [0, 0, 1, 2],
+    [0, 0, 3, 4],
+    [0, 1, 2, 3],
+  ]) {
+    await act(host, action)
+    await act(guest, action)
+  }
+  const pending = (await act(host, [0, 4])).game
+  assert.equal(pending.excess, 0)
+  await act(guest, [1, -1])
+  const over = (await act(host, [1, -3])).game
+  assert.equal(over.turn, host.me)
+  assert.equal(over.excess, 1)
+  await assert.rejects(() => act(guest, [1, -1]))
+  await assert.rejects(() => act(host, [4, 1, 2]))
+  assert.deepEqual((await send(host, 'resume')).game, over)
+  const next = (await act(host, [4, 5])).game
+  assert.equal(next.excess, 0)
+  assert.equal(next.supply[5], 4)
+  assert.equal(next.turn, guest.me)
+})

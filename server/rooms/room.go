@@ -142,7 +142,8 @@ func (r *room) depart(i int) {
 	r.players[i] = &player{Name: p.Name, AvatarID: p.AvatarID, Left: true}
 }
 
-func (r *room) manage(seat int, op string) error {
+func (r *room) manage(seat int, req Request) error {
+	op := req.Op
 	if r.host() != seat {
 		return errors.New("仅房主可操作")
 	}
@@ -154,7 +155,7 @@ func (r *room) manage(seat int, op string) error {
 		r.forfeit = nil
 		r.players = slices.DeleteFunc(r.players, func(p *player) bool { return p.Left })
 		if r.solo {
-			return r.manage(seat, "start")
+			return r.manage(seat, Request{Op: "start"})
 		}
 		return nil
 	}
@@ -172,7 +173,14 @@ func (r *room) manage(seat int, op string) error {
 			}
 			names = append(names, p.Name)
 		}
-		r.match = r.adapter.New(names, r.settings)
+		settings := r.settings
+		if r.gameID == "gems" {
+			if req.Settings.First < 0 || req.Settings.First >= len(names) {
+				return errors.New("请选择先手玩家")
+			}
+			settings.First = req.Settings.First
+		}
+		r.match = r.adapter.New(names, settings)
 		for _, p := range r.players {
 			p.count++
 		}

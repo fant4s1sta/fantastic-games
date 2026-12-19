@@ -100,11 +100,11 @@ func (s *Service) create(req Request) (Reply, error) {
 		}
 		r.solo = true
 		for len(r.players) < req.Solo {
-			if err := r.manage(0, "add"); err != nil {
+			if err := r.manage(0, Request{Op: "add"}); err != nil {
 				return Reply{}, err
 			}
 		}
-		if err := r.manage(0, "start"); err != nil {
+		if err := r.manage(0, Request{Op: "start"}); err != nil {
 			return Reply{}, err
 		}
 		r.nextAuto = now.Add(700 * time.Millisecond)
@@ -183,7 +183,7 @@ func (s *Service) Do(req Request) (Reply, error) {
 		}
 		return Reply{Data: []byte("{}")}, nil
 	case "start", "again", "add", "remove":
-		if err := r.manage(seat, req.Op); err != nil {
+		if err := r.manage(seat, req); err != nil {
 			return Reply{}, err
 		}
 	case "act":

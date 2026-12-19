@@ -42,6 +42,17 @@ export const games = [
     color: '#80dfd1',
     description: '摇铃抢先接牌，小心第六张吃下整行！',
   },
+  {
+    ...tableDefaults,
+    id: 'gems',
+    name: '璀璨宝石',
+    subtitle: 'SPLENDOR',
+    genre: '策略经营',
+    players: '2–4',
+    minutes: '30',
+    color: '#bba7ff',
+    description: '收集宝石，购买发展卡，吸引贵族来访！',
+  },
 ]
 export const gamePath = (id) => '/games/' + id + '/'
 

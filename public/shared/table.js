@@ -138,8 +138,10 @@ export function table(id, rules, onLocal) {
     if (!room.game) {
       $('.controls').replaceChildren()
       $('#waiting').innerHTML =
-        waitingPanel(room, { hint: callbacks.roomHint?.(room) ?? callbacks.hint }) +
-        '<button class="plain" data-do="leave">离开房间</button>'
+        waitingPanel(room, {
+          hint: callbacks.roomHint?.(room) ?? callbacks.hint,
+          options: callbacks.waitingOptions?.(room),
+        }) + '<button class="plain" data-do="leave">离开房间</button>'
       return
     }
     $('#waiting').replaceChildren()
@@ -239,6 +241,8 @@ export function table(id, rules, onLocal) {
         client.resume()
         break
       case 'start':
+        client.send(op, callbacks.startOptions?.())
+        break
       case 'leave':
       case 'again':
       case 'add':

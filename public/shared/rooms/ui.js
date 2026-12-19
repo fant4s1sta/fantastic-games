@@ -31,7 +31,7 @@ export function playerBadge(room, seat, detail = '') {
   </span>`
 }
 
-export function waitingPanel(room, { start = '开始游戏', hint = '' } = {}) {
+export function waitingPanel(room, { start = '开始游戏', hint = '', options = '' } = {}) {
   const { players, me, host, max, min, bots, code } = room
   const owner = me === host
   const seats = players
@@ -49,6 +49,7 @@ export function waitingPanel(room, { start = '开始游戏', hint = '' } = {}) {
     ${seats}
     ${players.length < min ? '<div class="room-seat empty">等待好友加入…</div>' : ''}
     ${owner && bots ? `<div class="room-tools">${button('add', '＋ 添加 AI', '', players.length === max)}${players.some((p) => p.bot) ? button('remove', '移除 AI') : ''}</div>` : ''}
+    ${owner ? options : ''}
     <p>${escapeText(hint)}</p>
     ${owner ? button('start', start, 'room-primary', players.length < min || players.some((p) => p.away)) : '<div class="room-wait">等待房主开始游戏…</div>'}
   </div>`
