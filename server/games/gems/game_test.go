@@ -154,6 +154,8 @@ func TestVisitAndFinish(t *testing.T) {
 	}
 	act(t, g, take, 0, 1, 2)
 	g.Seats[1].Points = 14
+	// A single-color cost prevents a second patron choice before scoring.
+	g.Market[8] = &card{ID: 91, Tier: 2, Points: 4, Color: 0, Cost: [5]int{0, 0, 0, 0, 7}}
 	g.Seats[1].Bonus = g.Market[8].Cost
 	act(t, g, buy, g.Market[8].ID)
 	if !slices.Equal(g.Winners, []int{1}) || g.Round != 17 || g.Auto(0) {
