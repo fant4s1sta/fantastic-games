@@ -1,25 +1,33 @@
 import { $, choices, table } from '../../shared/table.js'
 import { escapeText, playerBadge } from '../../shared/rooms/ui.js'
 import { icon } from '../../shared/icons.js'
-import { camel, desert, names, paints } from './art.js'
+import { createRace } from './race.js'
+import { camel, names, paints } from './art.js'
 import { rules } from './rules.js'
 
 const game = table('camel', rules)
 const colors = [0, 1, 2, 3, 4]
 const sides = ['冠军', '末名']
-const spaces = [16, 1, 2, 3, 4, 5, 15, 6, 14, 7, 13, 12, 11, 10, 9, 8]
+const spaces = Array.from({ length: 16 }, (_, i) => i + 1)
 const gain = (n) => (n > 0 ? '+' + n : String(n))
 const face = (n) => (n > 0 ? '加油' : '嘘声')
 const coin = '<i class="coin" aria-label="金币"></i>'
 const chip = (c, text = names[c]) => `<b class="chip" style="background:${paints[c]}">${text}</b>`
 const back = '<button data-panel="main">返回</button>'
+$('.board').innerHTML = `<div class="viewport">
+  <svg class="race" viewBox="0 0 960 540" role="img" aria-label="沙漠赛道"></svg>
+  <div class="celebrate" hidden></div>
+</div>
+<div class="overview" aria-label="全程位置"></div>
+<div class="pit"></div>`
+const race = createRace($('.race'))
 let room,
   panel = 'main',
   side = 0,
   selection = -1
 
 function describe(e, who) {
-  if (!e) return '彩驼顺时针跑，同格时上面的领先'
+  if (!e) return '左右滑动看赛场，点格号查看叠驼顺序'
   const { seat, op, target: t, value: v, hit, owner } = e
   const subject = who(seat)
   switch (op) {
@@ -44,16 +52,20 @@ function cell(g, x, legal) {
   const stack = g.track[x] || []
   const marker = owner >= 0 ? g.seats[owner].face : 0
   const label = `第${x}格` + (stack.length ? '，从下到上' + stack.map((c) => names[c]).join('、') : '')
-  const pieces = `<span class="stack size-${stack.length}">${stack.map(camel).join('')}</span>`
-  const control = legal ? `data-action="2,${x},${side}"` : stack.length ? 'data-inspect' : 'disabled'
+  const pieces = `<span class="stack">${stack.map((c) => `<i style="background:${paints[c]}"></i>`).join('')}</span>`
+  const control = legal
+    ? `data-action="2,${x},${side}"`
+    : panel === 'tile'
+      ? 'disabled'
+      : `data-view="${x}"`
   const tile = marker
-    ? `<span class="marker ${marker > 0 ? 'plus' : 'minus'}">${owner + 1}号<b>${gain(marker)}</b></span>`
+    ? `<span class="marker ${marker > 0 ? 'plus' : 'minus'}">${gain(marker)}</span>`
     : ''
-  return `<button class="cell ${x === 1 ? 'start-line' : ''}" aria-label="${label}${marker ? owner + 1 + '号' + face(marker) : ''}" ${control}>
-    <small>${x}</small>${tile || pieces}</button>`
+  return `<button class="cell" aria-label="${label}${marker ? owner + 1 + '号' + face(marker) : ''}" ${control}>
+    ${legal ? '<b>＋</b>' : tile || pieces}<small>${x}</small></button>`
 }
 
-function center(g, active) {
+function dicePanel(g, active) {
   const used = g.dice.filter(Boolean).length
   const dice = g.dice
     .map(
@@ -62,13 +74,12 @@ function center(g, active) {
     )
     .join('')
   let main = `<button class="primary shake" data-action="0" ${active && panel === 'main' ? '' : 'disabled'}>${icon('dice', 23)}摇金字塔</button>`
-  if (panel === 'tile') main = '<strong>点亮起的空格放板块</strong>'
+  if (panel === 'tile') main = '<strong>点绿色格放板块</strong>'
   if (g.winners) {
-    const crossed = g.track[17] || g.track[0]
+    const crossed = g.track[17]?.length ? g.track[17] : g.track[0]
     main = `<strong>${crossed.map((c) => names[c]).join('、')}驼${g.track[0] ? '逆向' : ''}越线</strong>`
   }
-  return `<div class="infield">${desert}${main}
-    <div class="dice">${dice}<b>${used}/5</b></div></div>`
+  return `<div class="dice">${dice}<b>${used}/5</b></div>${main}`
 }
 
 function menu(g, s, me, active) {
@@ -156,8 +167,11 @@ function draw() {
       : '等待' + who(g.turn) + '行动'
   $('.score').innerHTML =
     `<strong>第 ${g.leg} 赛段</strong><span class="order">${icon('trophy', 20)}${s.rank.map((c) => chip(c)).join('')}</span>`
-  $('.board').innerHTML =
-    center(g, active) + spaces.map((x) => cell(g, x, panel === 'tile' && s.spaces?.includes(x))).join('')
+  $('.overview').classList.toggle('choosing', panel === 'tile')
+  $('.overview').innerHTML = spaces
+    .map((x) => cell(g, x, panel === 'tile' && s.spaces?.includes(x)))
+    .join('')
+  $('.pit').innerHTML = dicePanel(g, active)
   const hint = {
     main: '点击拿赛段券或选择其他行动',
     tile: '选择板块面，再点赛道',
@@ -171,43 +185,33 @@ function draw() {
 }
 
 function render(s, me, finished, next) {
-  const moved =
-    room?.code === next.code &&
-    s.race.last?.op === 0 &&
-    room.game.race.dice.join() !== s.race.dice.join()
-  const old = new Map()
-  if (moved && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const animation of $('.board').getAnimations({ subtree: true })) animation.finish()
-    for (const pawn of document.querySelectorAll('.cell .pawn'))
-      old.set(pawn.dataset.color, pawn.getBoundingClientRect())
-  }
+  const fresh = room?.code !== next.code || (room.finished && !finished) || next.rev < room.rev
+  const previous = room?.game.race
+  const consecutive = !fresh && next.rev === room.rev + 1
   room = next
-  panel = 'main'
+  if (fresh || s.race.turn !== me || previous.turn !== me) panel = 'main'
   draw()
-  for (const pawn of document.querySelectorAll('.cell .pawn')) {
-    const before = old.get(pawn.dataset.color)
-    if (!before) continue
-    const now = pawn.getBoundingClientRect()
-    const x = before.left - now.left,
-      y = before.top - now.top
-    if (Math.abs(x) < 2 && Math.abs(y) < 2) continue
-    pawn.parentElement.style.zIndex = '1'
-    pawn.animate(
-      [
-        { transform: `translate(${x}px,${y}px)` },
-        { transform: `translate(${x / 2}px,${y / 2 - 14}px)` },
-        { transform: 'none' },
-      ],
-      { duration: 390, easing: 'ease-in-out' },
+  if (
+    fresh ||
+    previous.leg !== s.race.leg ||
+    previous.dice.join() !== s.race.dice.join() ||
+    s.race.seats.some(
+      (seat, i) => seat.space !== previous.seats[i].space || seat.face !== previous.seats[i].face,
     )
+  ) {
+    race.show(s.race, consecutive ? previous : null)
   }
+  const banner = $('.celebrate')
+  banner.hidden = !finished
+  if (finished) banner.innerHTML = `${icon('trophy', 23)}${names[s.rank[0]]}驼夺冠！`
 }
 
 $('#play').addEventListener('click', (e) => {
   const button = e.target.closest('button:enabled')
   if (!button) return
   const d = button.dataset
-  if (d.inspect != null) {
+  if (d.view != null) {
+    race.lookAt(+d.view)
     $('.news').textContent = button.getAttribute('aria-label')
     return
   }
