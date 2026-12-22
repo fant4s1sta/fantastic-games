@@ -1,6 +1,8 @@
 import { $, choices, table } from '../../shared/table.js'
 import { escapeText, playerBadge } from '../../shared/rooms/ui.js'
 import { icon } from '../../shared/icons.js'
+import { label, slots, width, height } from './track.js'
+import { landscape } from './desert.js'
 import { createRace } from './race.js'
 import { camel, names, paints } from './art.js'
 import { rules } from './rules.js'
@@ -8,17 +10,16 @@ import { rules } from './rules.js'
 const game = table('camel', rules)
 const colors = [0, 1, 2, 3, 4]
 const sides = ['冠军', '末名']
-const spaces = Array.from({ length: 16 }, (_, i) => i + 1)
 const gain = (n) => (n > 0 ? '+' + n : String(n))
 const face = (n) => (n > 0 ? '加油' : '嘘声')
 const coin = '<i class="coin" aria-label="金币"></i>'
 const chip = (c, text = names[c]) => `<b class="chip" style="background:${paints[c]}">${text}</b>`
 const back = '<button data-panel="main">返回</button>'
 $('.board').innerHTML = `<div class="viewport">
-  <svg class="race" viewBox="0 0 960 540" role="img" aria-label="沙漠赛道"></svg>
-  <div class="celebrate" hidden></div>
+  <svg class="terrain" viewBox="0 0 ${width} ${height}" aria-hidden="true">${landscape}</svg>
+  <div class="overview" aria-label="全程位置"></div>
+  <svg class="race" viewBox="0 0 ${width} ${height}" role="img" aria-label="环形沙漠赛道"></svg>
 </div>
-<div class="overview" aria-label="全程位置"></div>
 <div class="pit"></div>`
 const race = createRace($('.race'))
 let room,
@@ -27,7 +28,7 @@ let room,
   selection = -1
 
 function describe(e, who) {
-  if (!e) return '左右滑动看赛场，点格号查看叠驼顺序'
+  if (!e) return '彩驼顺时针跑，点格号查看叠驼顺序'
   const { seat, op, target: t, value: v, hit, owner } = e
   const subject = who(seat)
   switch (op) {
@@ -51,18 +52,19 @@ function cell(g, x, legal) {
   const owner = g.seats.findIndex((p) => p.space === x)
   const stack = g.track[x] || []
   const marker = owner >= 0 ? g.seats[owner].face : 0
-  const label = `第${x}格` + (stack.length ? '，从下到上' + stack.map((c) => names[c]).join('、') : '')
-  const pieces = `<span class="stack">${stack.map((c) => `<i style="background:${paints[c]}"></i>`).join('')}</span>`
+  const description =
+    `第${x}格` + (stack.length ? '，从下到上' + stack.map((c) => names[c]).join('、') : '')
+  const pos = label(x)
   const control = legal
     ? `data-action="2,${x},${side}"`
     : panel === 'tile'
       ? 'disabled'
       : `data-view="${x}"`
   const tile = marker
-    ? `<span class="marker ${marker > 0 ? 'plus' : 'minus'}">${gain(marker)}</span>`
-    : ''
-  return `<button class="cell" aria-label="${label}${marker ? owner + 1 + '号' + face(marker) : ''}" ${control}>
-    ${legal ? '<b>＋</b>' : tile || pieces}<small>${x}</small></button>`
+    ? `<small class="marker ${marker > 0 ? 'plus' : 'minus'}">${x}<b>${gain(marker)}</b></small>`
+    : `<small>${x}</small>`
+  return `<button class="cell ${stack.length ? 'occupied' : ''}" style="left:${(pos.x / width) * 100}%;top:${(pos.y / height) * 100}%" aria-label="${description}${marker ? '，' + (owner + 1) + '号' + face(marker) : ''}" ${control}>
+    ${tile}</button>`
 }
 
 function dicePanel(g, active) {
@@ -161,14 +163,13 @@ function draw() {
   const who = (i) => (i === me ? '你' : escapeText(room.players[i].name))
   const active = g.turn === me && !finished
   const message = finished
-    ? g.winners.map(who).join('、') + '获胜！'
+    ? names[s.rank[0]] + '驼夺冠，' + g.winners.map(who).join('、') + '获胜！'
     : active
       ? '轮到你了'
       : '等待' + who(g.turn) + '行动'
   $('.score').innerHTML =
     `<strong>第 ${g.leg} 赛段</strong><span class="order">${icon('trophy', 20)}${s.rank.map((c) => chip(c)).join('')}</span>`
-  $('.overview').classList.toggle('choosing', panel === 'tile')
-  $('.overview').innerHTML = spaces
+  $('.overview').innerHTML = slots
     .map((x) => cell(g, x, panel === 'tile' && s.spaces?.includes(x)))
     .join('')
   $('.pit').innerHTML = dicePanel(g, active)
@@ -201,9 +202,6 @@ function render(s, me, finished, next) {
   ) {
     race.show(s.race, consecutive ? previous : null)
   }
-  const banner = $('.celebrate')
-  banner.hidden = !finished
-  if (finished) banner.innerHTML = `${icon('trophy', 23)}${names[s.rank[0]]}驼夺冠！`
 }
 
 $('#play').addEventListener('click', (e) => {
@@ -211,7 +209,8 @@ $('#play').addEventListener('click', (e) => {
   if (!button) return
   const d = button.dataset
   if (d.view != null) {
-    race.lookAt(+d.view)
+    $('.cell.selected')?.classList.remove('selected')
+    button.classList.add('selected')
     $('.news').textContent = button.getAttribute('aria-label')
     return
   }
