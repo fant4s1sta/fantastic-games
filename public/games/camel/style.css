@@ -342,6 +342,10 @@ header {
   }
 }
 
+.legs > g:nth-child(-n + 2) {
+  fill: var(--shade);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .balloon {
     animation: float 4s ease-in-out infinite alternate;
@@ -356,19 +360,16 @@ header {
     animation: breathe 1.5s ease-in-out infinite alternate;
   }
   .head {
-    transform-origin: 30px -103px;
+    transform-origin: 0 12px;
     animation: nod 1.9s ease-in-out infinite alternate;
   }
   .eyes {
-    transform-origin: 42px -129px;
+    transform-origin: 0 -6px;
     animation: blink 4.3s linear infinite;
   }
   .tail {
-    transform-origin: -60px -65px;
+    transform-origin: 0 0;
     animation: swish 1.3s ease-in-out infinite alternate;
-  }
-  .running .leg {
-    animation: gallop 0.29s linear infinite;
   }
   .running .head,
   .riding .head {
@@ -376,7 +377,7 @@ header {
   }
   .running .ribbon,
   .riding .ribbon {
-    transform-origin: 30px -94px;
+    transform-origin: 0 0;
     animation: swish 0.15s ease-in-out infinite alternate;
   }
 }
@@ -422,17 +423,5 @@ header {
 @keyframes swish {
   to {
     transform: rotate(-23deg);
-  }
-}
-@keyframes gallop {
-  0%,
-  100% {
-    transform: rotate(-42deg);
-  }
-  47% {
-    transform: rotate(42deg);
-  }
-  75% {
-    transform: rotate(0deg) translate(6px, -16px);
   }
 }

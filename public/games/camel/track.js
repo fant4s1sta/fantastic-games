@@ -3,12 +3,14 @@
 export const slots = Array.from({ length: 16 }, (_, i) => i + 1)
 export const width = 1000
 export const height = 790
+const perspective = 0.09
+const angleAt = (space) => ((space - 0.5) * Math.PI) / 8
 
 export function point(space, radius = 1) {
-  const angle = ((space - 0.5) * Math.PI) / 8
+  const angle = angleAt(space)
   const depth = Math.cos(angle)
   return {
-    x: 500 - 380 * radius * Math.sin(angle) * (1 + 0.09 * radius * depth),
+    x: 500 - 380 * radius * Math.sin(angle) * (1 + perspective * radius * depth),
     y: 445 + 211 * radius * depth,
     depth,
   }
@@ -25,6 +27,16 @@ export const spriteHeight = (count) => 158 + (count - 1) * riderStep
 // A finisher stops just across the stripe instead of covering a runner
 // still on the other side. Keep both edge spaces in the normal layout.
 export const lane = (space) => (space === 0 ? 0.44 : space === 17 ? 16.56 : space)
+
+// Differentiate the lane on the ground plane, before its vertical compression.
+// Positive forward depth points towards the camera.
+export function heading(space, color) {
+  const angle = angleAt(space)
+  const x = -Math.cos(angle) - perspective * Math.cos(2 * angle)
+  const z = -Math.sin(angle)
+  const length = Math.hypot(x, z) * (color >= 5 ? -1 : 1)
+  return { side: x / length, toward: z / length }
+}
 
 // Try nearby footholds when neighbouring stacks would overlap.
 function options(space, count) {

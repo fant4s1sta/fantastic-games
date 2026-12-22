@@ -1,12 +1,12 @@
-import { names, racer } from './art.js'
-import { feet, lane, positions, riderStep, spriteHeight, width } from './track.js'
+import { createRacer, names } from './art.js'
+import { feet, heading, lane, positions, riderStep, spriteHeight, width } from './track.js'
 
 const mix = (a, b, t) => a + (b - a) * t
 const ease = (t) => t * t * (3 - 2 * t)
 const arch = (t) => 4 * t * (1 - t)
 const tileTime = 0.68
-const transform = (el, x, y, scale = 1, face = 1) =>
-  el.setAttribute('transform', `translate(${x} ${y}) scale(${scale * face} ${scale})`)
+const transform = (el, x, y, scale = 1) =>
+  el.setAttribute('transform', `translate(${x} ${y}) scale(${scale})`)
 
 // Reconstruct only a single, confirmed roll. Never play a guessed route
 // when reconnecting to a snapshot that skipped turns.
@@ -52,22 +52,33 @@ export function travel(move, t) {
 
 export function createRace(svg) {
   svg.innerHTML = `
-    <g class="shadows">${names.map(() => '<ellipse rx="85" ry="18" fill="#9e4d22" opacity=".52"/>').join('')}</g>
-    <g class="runners">${names.map((_, c) => racer(c)).join('')}</g>
+    <g class="shadows">${names.map(() => '<g><ellipse fill="#9e4d22" opacity=".52"/></g>').join('')}</g>
+    <g class="runners">${names.map((_, c) => `<g data-runner="${c}"></g>`).join('')}</g>
     <g class="dust"></g><g class="prize"></g>`
   const shadows = svg.querySelector('.shadows').children
   const runners = svg.querySelector('.runners')
   const actors = Array.from(runners.children)
+  const pose = actors.map(createRacer)
+  const headings = []
   const dust = svg.querySelector('.dust')
   const prize = svg.querySelector('.prize')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let frame
 
   function paint(poses) {
-    poses.forEach(({ space, x, y, scale, level }, c) => {
-      const direction = feet(space).depth > 0 ? -1 : 1
-      transform(actors[c], x, y, scale, direction)
-      transform(shadows[c], x, poses[c].shadowY ?? y, level === 0 ? scale : 0)
+    poses.forEach(({ space, x, y, scale, level, phase, shadowY }, c) => {
+      const at = lane(space)
+      if (headings[c] !== at || phase != null) {
+        const direction = heading(at, c)
+        pose[c](direction, phase)
+        headings[c] = phase == null ? at : null
+        const shadow = shadows[c].firstElementChild
+        shadow.setAttribute('rx', 47 + 36 * Math.abs(direction.side))
+        shadow.setAttribute('ry', 17 + 11 * Math.abs(direction.toward))
+        shadow.setAttribute('transform', `skewY(${32 * direction.side * direction.toward})`)
+      }
+      transform(actors[c], x, y, scale)
+      transform(shadows[c], x, shadowY ?? y, level === 0 ? scale : 0)
     })
   }
 
@@ -121,7 +132,14 @@ export function createRace(svg) {
           const lift = hit < 0 && q.level > p.level ? 46 * arch(bounce) : 0
           return { ...q, x: mix(p.x, q.x, ease(t)), y: mix(p.y, q.y, ease(t)) - lift, scale }
         }
-        return { ...base, y: floor - rider * riderStep * scale, scale, level: rider, shadowY: ground.y }
+        return {
+          ...base,
+          y: floor - rider * riderStep * scale,
+          scale,
+          level: rider,
+          shadowY: ground.y,
+          phase: rider ? null : (base.space - lane(start.space)) * dir * 10,
+        }
       })
       paint(poses)
       const behind = feet(base.space - 0.32 * dir)

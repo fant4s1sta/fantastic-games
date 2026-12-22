@@ -1,6 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { slots, point, feet, positions, width, height, lane } from '../../../public/games/camel/track.js'
+import {
+  slots,
+  point,
+  feet,
+  positions,
+  width,
+  height,
+  lane,
+  heading,
+} from '../../../public/games/camel/track.js'
 import { route, travel } from '../../../public/games/camel/race.js'
 
 function state(stacks, last) {
@@ -18,6 +27,24 @@ test('顺时针绕行一周，前排更大，两种越线均有独立位置', ()
   assert.ok(feet(lane(0)).x > point(0.5).x)
   const layout = positions(state({ 1: [0], 8: [1] }).track)
   assert.ok(layout[0].scale > layout[1].scale)
+})
+
+test('朝向沿整圈切线连续变化，黑白驼始终面向反向', () => {
+  let previous = heading(0.5, 0)
+  for (let i = 1; i <= 320; i++) {
+    const space = 0.5 + i / 20
+    const { side, toward } = heading(space, 0)
+    assert.ok(Math.abs(Math.hypot(side, toward) - 1) < 1e-9)
+    assert.ok(Math.hypot(side - previous.side, toward - previous.toward) < 0.03)
+    const a = point(space - 0.001)
+    const b = point(space + 0.001)
+    const dx = b.x - a.x
+    const dy = b.y - a.y
+    assert.ok(Math.abs(dx * toward * 211 - dy * side * 380) < 1e-5)
+    assert.ok(dx * side + dy * toward > 0)
+    for (const c of [5, 6]) assert.deepEqual(heading(space, c), { side: -side, toward: -toward })
+    previous = { side, toward }
+  }
 })
 
 function checkVisible(track) {
