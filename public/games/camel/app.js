@@ -1,8 +1,8 @@
 import { $, choices, table } from '../../shared/table.js'
 import { escapeText, playerBadge } from '../../shared/rooms/ui.js'
 import { icon } from '../../shared/icons.js'
-import { label, slots, width, height } from './track.js'
-import { landscape } from './desert.js'
+import { point, slots, width, height } from './track.js'
+import { landscape, paving } from './desert.js'
 import { createRace } from './race.js'
 import { camel, names, paints } from './art.js'
 import { rules } from './rules.js'
@@ -28,7 +28,7 @@ let room,
   selection = -1
 
 function describe(e, who) {
-  if (!e) return '彩驼顺时针跑，点格号查看叠驼顺序'
+  if (!e) return '彩驼顺时针跑，点赛道格子查看叠驼顺序'
   const { seat, op, target: t, value: v, hit, owner } = e
   const subject = who(seat)
   switch (op) {
@@ -54,17 +54,14 @@ function cell(g, x, legal) {
   const marker = owner >= 0 ? g.seats[owner].face : 0
   const description =
     `第${x}格` + (stack.length ? '，从下到上' + stack.map((c) => names[c]).join('、') : '')
-  const pos = label(x)
+  const pos = point(x, 0.95)
   const control = legal
     ? `data-action="2,${x},${side}"`
     : panel === 'tile'
       ? 'disabled'
       : `data-view="${x}"`
-  const tile = marker
-    ? `<small class="marker ${marker > 0 ? 'plus' : 'minus'}">${x}<b>${gain(marker)}</b></small>`
-    : `<small>${x}</small>`
-  return `<button class="cell ${stack.length ? 'occupied' : ''}" style="left:${(pos.x / width) * 100}%;top:${(pos.y / height) * 100}%" aria-label="${description}${marker ? '，' + (owner + 1) + '号' + face(marker) : ''}" ${control}>
-    ${tile}</button>`
+  return `<button class="cell" style="left:${(pos.x / width) * 100}%;top:${(pos.y / height) * 100}%" aria-label="${description}${marker ? '，' + (owner + 1) + '号' + face(marker) : ''}" ${control}>
+    ${paving(x, marker, pos)}</button>`
 }
 
 function dicePanel(g, active) {

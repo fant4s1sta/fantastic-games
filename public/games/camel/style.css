@@ -81,55 +81,51 @@ header {
   width: 10%;
   aspect-ratio: 1;
   translate: -50% -50%;
-  border-radius: 50%;
-  font:
-    900 clamp(11px, 3vw, 15px) Arial,
-    sans-serif;
-  color: #63321d;
+  pointer-events: none;
 }
-.cell small {
-  display: grid;
-  place-items: center;
-  width: 60%;
-  aspect-ratio: 1;
-  border: 1px solid #bc7036;
-  background: #ffefbc;
-  font-size: inherit;
-  border-radius: 50%;
-  box-shadow: 0 1px #944820;
+.board .cell:active {
+  transform: none;
 }
-.occupied small {
-  border-color: var(--ink);
-  color: var(--ink);
-  background: #ffdb46;
+.cell svg {
+  width: 100%;
+  overflow: visible;
+  text-anchor: middle;
+  font: 900 52px Arial, sans-serif;
 }
-.cell.selected small {
-  background: #ffdc3f;
-  outline: 2px solid #211b27;
+.cell polygon {
+  pointer-events: fill;
 }
-.cell[data-action] small {
-  width: 84%;
-  background: #73f3b9;
-  border: 2px solid #184538;
-  box-shadow: 0 2px #184538;
-  color: #12372e;
-  font-size: 1.15em;
+.cell .number {
+  fill: currentColor;
+  stroke: currentColor;
+  color: #935029;
+  stroke-width: 1.5;
+}
+.cell.selected polygon,
+.cell:focus-visible polygon {
+  fill: #ffdd53;
+  stroke: #793c26;
+  stroke-width: 4;
+}
+.cell[data-action] polygon {
+  fill: #79e7ac;
+  stroke: #276f52;
+  stroke-width: 3;
+}
+.cell[data-action] .number {
+  color: #124534;
 }
 .cell .marker {
-  width: 68%;
-  font-size: clamp(9px, 2.6vw, 13px);
-  line-height: 1;
-  background: #ff9983;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  color: var(--ink);
-  box-shadow: 0 2px var(--ink);
+  font-size: 31px;
+  fill: var(--ink);
 }
-.marker b {
-  font-size: 1.08em;
+.marker rect {
+  fill: #ff9983;
+  stroke: var(--ink);
+  stroke-width: 4;
 }
-.cell .plus {
-  background: #7ff6b5;
+.marker.plus rect {
+  fill: #7ff6b5;
 }
 .pit {
   margin-top: 10px;

@@ -79,6 +79,21 @@ function disc(radius, drop, color) {
 function band(from, to, outer, inner, color) {
   return `<polygon points="${arc(from, to, outer)} ${arc(to, from, inner)}" fill="${color}"/>`
 }
+
+// The polygon is also the hit area, even when a runner covers the paint.
+export function paving(space, marker, { x, y, depth }) {
+  const scale = 1 + 0.09 * depth
+  const paint = marker
+    ? `<g class="marker ${marker > 0 ? 'plus' : 'minus'}">
+        <rect x="-40" y="-30" width="80" height="60" rx="10"/>
+        <text y="-4">${space}</text><text y="24">${marker > 0 ? '+1' : '−1'}</text>
+      </g>`
+    : `<text class="number" transform="scale(${scale} ${scale * 0.78})" y="18">${space}</text>`
+  return `<svg aria-hidden="true" viewBox="${x - 50} ${y - 50} 100 100">
+    ${band(space - 0.5, space + 0.5, 1.133, 0.77, 'transparent')}
+    <g transform="translate(${x} ${y})">${paint}</g>
+  </svg>`
+}
 const rim = `<defs>
   <linearGradient id="rock">
     <stop stop-color="#934331"/><stop offset=".32" stop-color="#cc6033"/><stop offset=".75" stop-color="#e88742"/><stop offset="1" stop-color="#ad492f"/>
@@ -131,7 +146,7 @@ const oasis = `
 </g>
 <path d="M424 482L461 491L431 525L376 510Z" fill="#ffefb2" stroke="#a6572c" stroke-width="4"/>
 <path d="M395 499L440 510M409 490L450 499" stroke="#bc6832" stroke-width="5"/>
-<g stroke="#542432" stroke-width="5" stroke-linejoin="round">
+<g transform="translate(470 306) scale(.55) translate(-470 -306)" stroke="#542432" stroke-width="5" stroke-linejoin="round">
   <path d="M470 306V236" stroke-width="7"/>
   <path d="M470 238Q500 225 530 242T591 244V291Q559 285 533 292T470 285Z" fill="url(#checks)"/>
   <circle cx="470" cy="233" r="9" fill="#ff5045"/>

@@ -14,22 +14,6 @@ export function point(space, radius = 1) {
   }
 }
 
-export function label(space) {
-  // At the bends keep the numbers on the outside, clear of the next stack.
-  const index = Math.min(space, 17 - space)
-  const [x, y] = [
-    null,
-    [412, 715],
-    [259, 681],
-    [110, 614],
-    [35, 516],
-    [34, 412],
-    [58, 301],
-    [328, 331],
-    [433, 297],
-  ][index]
-  return { x: space <= 8 ? x : width - x, y }
-}
 export const feet = (space) => {
   const p = point(space)
   return { ...p, y: p.y + 18 }
@@ -42,9 +26,7 @@ export const spriteHeight = (count) => 158 + (count - 1) * riderStep
 // still on the other side. Keep both edge spaces in the normal layout.
 export const lane = (space) => (space === 0 ? 0.44 : space === 17 ? 16.56 : space)
 
-// Try a few footholds across each lane. Fixed bounds keep the numbered
-// controls clear and the hooves near the ground mark for that space.
-const signs = slots.map(label)
+// Try nearby footholds when neighbouring stacks would overlap.
 function options(space, count) {
   const foot = feet(lane(space))
   const h = spriteHeight(count)
@@ -54,11 +36,7 @@ function options(space, count) {
     for (const dy of [0, 14, -14, 28]) {
       const x = foot.x + dx,
         y = foot.y + dy
-      let max = Math.min(0.64 + 0.09 * foot.depth, (y - 10) / h, (Math.min(x, width - x) - 7) / 98)
-      for (const sign of signs) {
-        if (y < sign.y - 30) continue
-        max = Math.min(max, Math.max((Math.abs(x - sign.x) - 29) / 89, (y - sign.y - 28) / h))
-      }
+      const max = Math.min(0.64 + 0.09 * foot.depth, (y - 10) / h, (Math.min(x, width - x) - 7) / 98)
       if (max < 0.31) continue
       choices.push({ space, x, y, max, h, cost: 0.0016 * (Math.abs(dx) + Math.abs(dy)) })
     }
