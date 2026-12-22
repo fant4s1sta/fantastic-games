@@ -174,7 +174,7 @@ func (r *room) manage(seat int, req Request) error {
 			names = append(names, p.Name)
 		}
 		settings := r.settings
-		if r.gameID == "gems" {
+		if r.gameID == "gems" || r.gameID == "camel" {
 			if req.Settings.First < 0 || req.Settings.First >= len(names) {
 				return errors.New("请选择先手玩家")
 			}

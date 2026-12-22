@@ -24,6 +24,40 @@ test('清单中所有联机游戏均已注册，房号跨游戏唯一，查询�
     await assert.rejects(() => command({ op: 'join', code, gameId: 'other' }), /其他游戏/)
   }
 })
+test('骆驼大赛 · 先手、终局暗牌保密、重连及终局揭晓', async () => {
+  const { host, guest, send, poll, act } = await setup('camel')
+  await assert.rejects(() => send(host, 'start'), /还需要/)
+  const third = await send(host, 'join')
+  await assert.rejects(() => send(host, 'start', { settings: { first: 3 } }), /先手/)
+  const start = await send(host, 'start', { settings: { first: 1 } })
+  assert.equal(start.game.race.turn, 1)
+  await assert.rejects(() => act(host, [0]), /回合/)
+  await act(guest, [3, 4, 1])
+  const other = (await poll(third)).game
+  assert.deepEqual(other.cards, [0, 0, 0, 0, 0])
+  assert.deepEqual(other.counts, [0, 1])
+  assert.equal(other.race.last.target, 1)
+  assert.ok(!('piles' in other) && !('piles' in other.race))
+  assert.ok(other.race.seats.every((p) => !('cards' in p)))
+  const mine = (await send(guest, 'resume')).game
+  assert.deepEqual(mine.cards, [0, 0, 0, 0, 2])
+  assert.deepEqual(mine.race, other.race)
+  await act(third, [2, 8, -1])
+  await act(host, [1, 2])
+  await assert.rejects(() => act(guest, [3, 4, 0]), /回合/)
+  let next = await act(guest, [0])
+  const seats = [host, guest, third]
+  for (let i = 0; i < 200 && !next.finished; i++) next = await act(seats[next.game.race.turn], [0])
+  assert.ok(next.finished)
+  const { piles, race } = next.game
+  assert.equal(piles[1][0].color, 4)
+  assert.equal(piles[1][0].seat, 1)
+  assert.ok(race.winners.length > 0)
+  assert.equal(race.results.length, race.leg)
+  assert.deepEqual((await poll(host)).game.piles, piles)
+  assert.ok(!(await send(host, 'again')).game)
+})
+
 test('牛头王 · 房主权限、重复请求、掉线恢复和房间过期', async () => {
   const { host, guest, send, poll, act } = await setup('bulls')
   assert.notEqual(guest.players[0].name, guest.players[1].name)

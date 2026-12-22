@@ -53,6 +53,17 @@ export const games = [
     color: '#bba7ff',
     description: '收集宝石，购买发展卡，吸引贵族来访！',
   },
+  {
+    ...tableDefaults,
+    id: 'camel',
+    name: '骆驼大赛',
+    subtitle: 'CAMEL UP',
+    genre: '欢乐派对',
+    players: '3–8',
+    minutes: '30–45',
+    color: '#ffbf68',
+    description: '摇动金字塔，猜猜哪只骆驼能叠到第一！',
+  },
 ]
 export const gamePath = (id) => '/games/' + id + '/'
 
