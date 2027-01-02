@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>焦糖布丁</title>
+  <path fill="#ffabc7" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-4 50 50)">
+      <ellipse cx="50" cy="77" rx="43" ry="11" fill="#fff9e9" stroke-width="3.5"/>
+      <path fill="#ffcf32" d="M25 35Q50 24 75 35L85 72C85 87 15 87 15 72Z"/>
+      <path fill="#c06535" d="M24 39C21 22 79 22 76 39Q75 44 68 43V48Q62 55 59 47V45Q45 48 34 44Q25 44 24 39Z" stroke-width="3.5"/>
+      <ellipse cx="50" cy="21" rx="10" ry="10" fill="#ff534b" stroke-width="3"/>
+      <path fill="none" d="M51 14Q53 6 61 6" stroke-width="3"/>
+      <ellipse cx="35" cy="58" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="34.3" cy="56" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="65" cy="58" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="64.3" cy="56" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <path fill="#fa6963" d="M44 62h12q-1 10 -6 10t-6 -10Z" stroke-width="3"/>
+      <ellipse cx="31" cy="65" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <ellipse cx="69" cy="65" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

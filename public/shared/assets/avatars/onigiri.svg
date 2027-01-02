@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>小饭团</title>
+  <path fill="#ffad65" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(6 50 50)">
+      <path fill="#fff9e9" d="M32 26Q50 -1 68 26L87 58Q100 85 72 85H28Q0 85 13 58Z"/>
+      <rect x="35" y="66" width="30" height="19" rx="3" fill="#44405a" stroke-width="3.5"/>
+      <path fill="none" d="M42 71V78M49 71V75" stroke-width="2.5"/>
+      <ellipse cx="36" cy="46" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="35.3" cy="44" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="64" cy="46" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="63.3" cy="44" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <path fill="none" d="M42 52q4 7 8 0q4 7 8 0" stroke-width="3"/>
+      <ellipse cx="32" cy="53" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <ellipse cx="68" cy="53" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <ellipse cx="50" cy="24" rx="7" ry="7" fill="#ff534b" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

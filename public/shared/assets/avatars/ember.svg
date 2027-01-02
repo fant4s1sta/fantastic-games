@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>小火苗</title>
+  <path fill="#74e7ca" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-8 50 50)">
+      <path fill="#ff534b" d="M30 48Q19 38 24 22L37 34Q54 27 49 6Q72 16 72 42L82 32C96 78 69 87 50 87C22 87 6 69 17 42Z"/>
+      <path fill="#ffcf32" d="M24 63Q26 43 40 56Q52 50 53 34Q76 52 75 64Q75 84 50 84T24 63Z" stroke-width="0"/>
+      <ellipse cx="36" cy="61" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="35.3" cy="59" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="64" cy="61" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="63.3" cy="59" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <path fill="none" d="M42 67q4 7 8 0q4 7 8 0" stroke-width="3"/>
+      <ellipse cx="32" cy="68" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <ellipse cx="68" cy="68" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

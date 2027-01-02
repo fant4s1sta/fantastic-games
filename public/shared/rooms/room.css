@@ -1,0 +1,165 @@
+.room-entry,
+.room-panel {
+  color: var(--ink);
+  text-align: center;
+}
+.room-entry button,
+.room-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 2px var(--ink);
+  min-height: 37px;
+  padding: 5px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  background: #fffef6;
+}
+.room-entry input,
+#invite {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font: inherit;
+  background: white;
+  padding: 12px;
+  text-align: center;
+  margin: 0 0 14px;
+}
+.room-entry #code {
+  font-size: 18px;
+  letter-spacing: 0.09em;
+}
+.room-entry .room-primary,
+.room-panel .room-primary,
+.room-entry .room-join {
+  width: 100%;
+  min-height: 51px;
+  background: #ffdc3f;
+  border-width: 2.5px;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #0001,
+    inset 0 3px #fff8;
+  font-size: 18px;
+  font-weight: 900;
+}
+.room-entry .room-join {
+  background: #65d6fa;
+}
+.room-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  margin: 24px 0 16px;
+}
+.room-divider:before,
+.room-divider:after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #19191d42;
+}
+.room-panel .code {
+  padding: 12px 0 18px;
+  background: #fff0bf;
+  border: 2px dashed #39251055;
+  border-radius: 15px;
+}
+.room-panel .code h2 {
+  font:
+    bold 38px/1.3 Arial,
+    sans-serif;
+  letter-spacing: 0.12em;
+  margin: 3px 0 9px;
+}
+.room-count,
+.room-seat,
+.room-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 12px 0;
+  justify-content: space-between;
+}
+.room-count {
+  font-weight: 900;
+  margin-top: 7px;
+}
+.room-seat {
+  font-size: 15px;
+  border-top: 1px dashed #19191d44;
+}
+.player-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  min-width: 0;
+  line-height: 1.3;
+}
+.player-face {
+  position: relative;
+  flex: none;
+  width: var(--face-size, 38px);
+}
+.player-face img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.player-face small {
+  position: absolute;
+  bottom: -2px;
+  left: -3px;
+  border-radius: 50%;
+  width: 17px;
+  font: bold 11px/17px sans-serif;
+  color: white;
+  background: var(--ink);
+  text-align: center;
+}
+.player-info {
+  min-width: 0;
+}
+.player-name {
+  display: block;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+.player-detail {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.room-seat > small {
+  flex: none;
+}
+.room-seat.empty {
+  font-size: 14px;
+  color: #706957;
+  justify-content: center;
+}
+.room-panel p {
+  font-size: 13px;
+  margin: 8px 0 18px;
+  text-align: left;
+  color: #655e53;
+}
+.room-panel button:disabled {
+  opacity: 0.55;
+  filter: grayscale(0.8);
+}
+.room-wait {
+  font-size: 16px;
+  padding: 10px 0;
+}

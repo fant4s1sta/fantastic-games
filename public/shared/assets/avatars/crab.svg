@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>横行小蟹</title>
+  <path fill="#7edcff" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(4 50 50)">
+      <path fill="none" d="M28 65Q13 61 17 45M30 64L15 71M34 72L25 82" stroke-width="4"/>
+      <path fill="#ff534b" d="M16 17L20 32L32 24Q40 46 19 47Q-3 45 16 17Z" stroke-width="3.5"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="none" d="M28 65Q13 61 17 45M30 64L15 71M34 72L25 82" stroke-width="4"/>
+        <path fill="#ff534b" d="M16 17L20 32L32 24Q40 46 19 47Q-3 45 16 17Z" stroke-width="3.5"/>
+      </g>
+      <ellipse cx="50" cy="60" rx="31" ry="20" fill="#ff534b" stroke-width="4"/>
+      <ellipse cx="39" cy="40" rx="10" ry="10" fill="#fff9e9" stroke-width="3.5"/>
+      <ellipse cx="40" cy="41" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="39.3" cy="39" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="33" cy="59" rx="5" ry="3" fill="#ff91ac" stroke-width="0"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <ellipse cx="39" cy="40" rx="10" ry="10" fill="#fff9e9" stroke-width="3.5"/>
+        <ellipse cx="40" cy="41" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+        <ellipse cx="39.3" cy="39" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+        <ellipse cx="33" cy="59" rx="5" ry="3" fill="#ff91ac" stroke-width="0"/>
+      </g>
+      <path fill="none" d="M43 57Q50 67 57 57" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>

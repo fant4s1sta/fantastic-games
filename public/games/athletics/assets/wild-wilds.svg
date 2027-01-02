@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 110" stroke="#211529" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="pine">
+      <path fill="#b46337" d="M-4 55H4V79H-4Z"/>
+      <path fill="#15874f" d="M0 0L-17 25H-10L-24 46H-14L-32 70L-8 67L0 71L9 67L31 70L15 46H24L11 25H18Z"/>
+      <path fill="#61c652" d="M0 1L-16 24L0 19L16 24ZM-10 26L-24 46L0 39L22 46L12 29L0 34Z"/>
+      <path d="M-12 53L-19 62M-3 53L-6 60M7 54L14 63" stroke="#4fc17a"/>
+    </g>
+    <g id="woods">
+      <use href="#pine" transform="translate(16 28) scale(.82)"/>
+      <use href="#pine" transform="translate(76 16) scale(.93)"/>
+      <use href="#pine" transform="translate(114 30) scale(.8)"/>
+      <use href="#pine" transform="translate(46 4) scale(1.08)"/>
+      <path d="M-11 91Q-6 70 8 76Q19 61 38 82L44 94ZM57 92Q71 57 89 74Q108 36 122 68Q139 67 145 88Z" fill="#32bc63"/>
+    </g>
+    <g id="mushroom">
+      <path fill="#ffeccc" d="M-4 0L-7 15Q0 19 7 15L4 0Z"/>
+      <path fill="#ff4135" d="M-18 1Q-17-13 0-14Q17-14 18 1Q17 6-18 1Z"/>
+      <path d="M-9-4L-8-5M0-10H2M8-4H11" stroke-width="5" stroke="#fff2e4"/>
+    </g>
+    <path id="w" d="M0 1H26L29 24L37 11L46 24L48 1H75L69 60H42L37 51L33 60H7Z"/>
+    <g id="word">
+      <use href="#w"/>
+      <path d="M75 16H98L99 60H74Z"/><ellipse cx="86" cy="6" rx="13" ry="11"/>
+      <path d="M100 1H125V34H139V60H98Z"/>
+      <path fill-rule="evenodd" d="M139 60L140 1H160C202 1 201 60 164 60ZM160 23V40Q172 32 160 23"/>
+    </g>
+    <g id="title">
+      <use href="#word"/><use href="#word" x="194"/>
+      <path d="M438 22H414Q409 16 405 20Q404 23 420 25Q447 28 437 49C428 68 382 65 380 37H404Q411 44 414 40Q416 36 400 35C374 33 377 9 397 2Q430-7 438 22Z"/>
+    </g>
+  </defs>
+  <path d="M1 97Q112 60 310 76Q487 55 600 97Q510 111 341 104Q99 111 1 97Z" fill="#9b55af"/>
+  <use href="#woods" transform="translate(25 0)"/>
+  <use href="#woods" transform="translate(559 4) scale(-.91 .95)"/>
+  <path d="M7 94L36 50L64 43L45 96H7Z" fill="#b05fe1"/>
+  <path d="M39 96L64 43L81 94L58 95L64 66Z" fill="#fed33e"/>
+  <g transform="translate(138 22) scale(.74 1)">
+    <use href="#title" y="5" fill="#b6a6d5" stroke-width="5"/>
+    <use href="#title" fill="#fffdf9" stroke-width="1.4"/>
+  </g>
+  <path d="M124 25Q157 31 180 8L145 12L155 6L114 11" fill="#fff8d3"/>
+  <path d="M98 5Q112 1 134 16L124 19L126 32Q110 30 98 5Z" fill="#ff4c26"/>
+  <circle cx="112" cy="14" r="4" fill="#63d7fc"/>
+  <path d="M542 57L561 20L570 34L599 14L583 53L575 41L559 59L558 42Z" fill="#ffe241"/>
+  <path d="M58 85Q58 67 51 67Q37 63 47 84Q42 100 105 93L123 88Z" fill="#c6dc48"/>
+  <circle cx="47" cy="66" r="5" fill="white"/><circle cx="45" cy="66" r="2"/>
+  <path d="M60 91Q50 55 80 55Q103 56 101 78Q100 97 73 92Z" fill="#ff64ab"/>
+  <path d="M81 91C50 80 77 52 92 71C103 85 70 91 77 76Q81 70 85 78" stroke="#9e295b" stroke-width="3" fill="none"/>
+  <use href="#mushroom" transform="translate(475 81) rotate(15)"/>
+  <use href="#mushroom" transform="translate(454 89) scale(.64)"/>
+  <use href="#mushroom" transform="translate(228 92) scale(.55)"/>
+  <path d="M320 90Q372 108 413 92M124 97L184 94" fill="none" stroke="#f186fa" stroke-width="3"/>
+  <path d="M15 33V21M9 27H21M511 13V3M506 8H516M585 81V67M578 74H592" stroke="#fffad5" stroke-width="3"/>
+</svg>

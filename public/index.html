@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fffaed" />
+    <title>Fantastic Games</title>
+    <meta name="author" content="Fantasista" />
+    <link rel="icon" href="/lobby/die.svg?v=fg" />
+    <link rel="stylesheet" href="/lobby/style.css" />
+    <script type="module" src="/lobby/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container bar">
+        <a class="wordmark" href="/" data-tab="all" lang="en" aria-label="Fantastic Games">
+          <img src="/lobby/die.svg?v=fg" alt="" />
+          <span aria-hidden="true">
+            <svg viewBox="0 0 287 56">
+              <defs>
+                <path
+                  id="fg-a"
+                  fill-rule="evenodd"
+                  d="M0 37L10 3Q11 1 13 1H23L34 37H23L21.5 31H12L10.5 37ZM14 23H20L17 10Z"
+                />
+                <path
+                  id="fg-s"
+                  d="M1 34L4 25Q10 29 16 29Q20 29 20 26Q20 24 12 23Q1 21 1 12Q1 0 16 0Q24 0 30 3L27 12Q21 9 16 9Q12 9 12 11.5Q12 13.5 20 15Q31 17 31 26Q31 38 15 38Q6 38 1 34Z"
+                />
+                <path id="fg-t" d="M0 1H30V10H20.5V37H9.5V10H0Z" />
+                <g id="fg-fantastic" transform="translate(12 8) skewX(-10)">
+                  <path d="M0 41V-2Q0 -4 2 -4H32L30 6H12V14H25L23 24H12V39Z" />
+                  <use href="#fg-a" x="25" />
+                  <path d="M63 37V1H73L84 19V1H94V37H84L73 19V37Z" />
+                  <use href="#fg-t" x="98" />
+                  <use href="#fg-a" x="123" />
+                  <use href="#fg-s" x="157" />
+                  <use href="#fg-t" x="190" />
+                  <path d="M224 37V12H235V37Z" />
+                  <path fill="var(--pip, currentColor)" d="M222.5 -0.5L234.5 -3L236.5 6.5L224.5 9Z" />
+                  <path
+                    d="M266 3L263 12Q260 10 256 10Q250 10 250 19T256 28Q260 28 264 25L267 34Q263 38 255 38Q239 38 239 19T255 0Q262 0 266 3Z"
+                  />
+                </g>
+              </defs>
+              <use href="#fg-fantastic" class="outline" y="3" />
+              <use href="#fg-fantastic" class="outline" />
+              <use href="#fg-fantastic" class="fantastic" />
+            </svg>
+            <svg viewBox="0 0 199 56">
+              <defs>
+                <g id="fg-games" transform="translate(12 8) skewX(-10)">
+                  <path
+                    d="M34 10H22Q22 6 17 6Q11.5 6 11.5 15V23Q11.5 30 17.5 30Q21 30 23 29V23H17V14H34V35Q27 40 17 40Q0 40 0 23V14Q0 -4 17 -4Q33 -4 34 10Z"
+                  />
+                  <use href="#fg-a" x="38" />
+                  <path d="M76 37V1H89L95 18L101 1H114V37H104V17L98 32H92L86 17V37Z" />
+                  <path d="M119 37V1H146V10H130V14.5H144V23H130V28H147V37Z" />
+                  <use href="#fg-s" x="150" />
+                </g>
+              </defs>
+              <use href="#fg-games" class="outline" y="3" />
+              <use href="#fg-games" class="outline" />
+              <use href="#fg-games" class="games" />
+            </svg>
+          </span>
+        </a>
+        <nav aria-label="大厅导航"></nav>
+        <div class="account">
+          <button id="join"><span data-icon="enter"></span>加入房间</button>
+          <button id="profile" aria-label="玩家资料"></button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section class="feature" aria-label="精选游戏" aria-roledescription="轮播">
+        <div id="slide"></div>
+        <div class="pager"></div>
+        <div class="arrows">
+          <button aria-label="上一个推荐" data-step="-1" data-icon="left"></button>
+          <button aria-label="下一个推荐" data-step="1" data-icon="right"></button>
+        </div>
+      </section>
+      <div class="shelf-head">
+        <h1></h1>
+        <label class="search"
+          ><span data-icon="search"></span
+          ><input type="search" aria-label="搜索游戏" placeholder="搜索游戏" maxlength="28"
+        /></label>
+      </div>
+      <section id="shelf" aria-label="游戏列表"></section>
+      <div id="empty" hidden></div>
+    </main>
+    <dialog>
+      <form>
+        <div class="dialog-head">
+          <h2></h2>
+          <button type="button" aria-label="关闭" data-icon="close"></button>
+        </div>
+        <div id="fields"></div>
+      </form>
+    </dialog>
+    <div id="message" role="status"></div>
+  </body>
+</html>

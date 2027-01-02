@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>骰仔</title>
+  <path fill="#7edcff" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-10 50 50)">
+      <path fill="#e62c35" d="M20 29L67 16 86 29V72L68 89H24Q16 89 16 81V38Z"/>
+      <path fill="#ffcf32" d="M19 34L36 17Q38 15 45 15H78Q87 15 86 27L68 42Z"/>
+      <path fill="none" d="M68 41L86 25" stroke-width="3.5"/>
+      <rect x="14" y="33" width="56" height="54" rx="10" fill="#ff534b" stroke-width="4"/>
+      <path fill="#ff8671" d="M22 45Q22 40 28 40H39Q41 43 37 44H27Q21 50 22 45" stroke-width="0"/>
+      <ellipse cx="37" cy="26" rx="4.4" ry="3" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="52" cy="24" rx="4.4" ry="3" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="67" cy="22" rx="4.4" ry="3" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="78" cy="48" rx="3" ry="5" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="78" cy="65" rx="3" ry="5" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="28" cy="57" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="27.3" cy="55" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <ellipse cx="56" cy="57" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="55.3" cy="55" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <path fill="#fa6963" d="M36 61h12q-1 10 -6 10t-6 -10Z" stroke-width="3"/>
+      <ellipse cx="24" cy="64" rx="4.3" ry="2.6" fill="#ffb799" stroke-width="0"/>
+      <ellipse cx="60" cy="64" rx="4.3" ry="2.6" fill="#ffb799" stroke-width="0"/>
+    </g>
+  </g>
+</svg>

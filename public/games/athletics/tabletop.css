@@ -1,0 +1,313 @@
+.playing .wrap > header {
+  gap: 8px;
+}
+.playing .wrap > header b {
+  margin-inline: auto;
+}
+.playing .view-switch {
+  font:
+    900 14px/1 Arial,
+    sans-serif;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 13px;
+  box-shadow: 0 3px var(--ink);
+  padding: 7px 9px;
+  gap: 4px;
+}
+.playing .view-switch[aria-pressed='true'] {
+  background: var(--yellow);
+}
+@media (max-width: 355px) {
+  .playing .wrap > header b {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .playing .wrap > header b small {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .playing .view-switch {
+    padding: 6px;
+  }
+}
+
+.play.tabletop {
+  overflow-x: clip;
+  background:
+    url('./assets/felt.svg') repeat,
+    radial-gradient(ellipse at 45% 32%, #328477, #155c56 56%, #0c393b 100%);
+}
+.tabletop .wrap > header b {
+  color: #fffae7;
+  text-shadow: 0 2px 2px #0e2629;
+}
+.tabletop .wrap > header b small {
+  color: #ffea9a;
+  background: #102f30;
+}
+.tabletop .race-scores,
+.tabletop .controls {
+  filter: drop-shadow(0 4px 3px #08181260);
+}
+.tabletop .score-team {
+  box-shadow:
+    0 2px 0 #c4a476,
+    0 4px 0 var(--ink);
+}
+.tabletop .score-team.acting {
+  box-shadow:
+    0 2px 0 #d6981e,
+    0 4px 0 var(--ink);
+}
+
+/* Use a longer playing surface to compensate for foreshortening. The near
+   edge is 1.16x and the far edge 0.88x the unprojected width. */
+.tabletop .surface {
+  inset: -14% 7.5% auto;
+  height: 120%;
+  transform: perspective(303cqh) rotateX(45deg);
+  transform-style: preserve-3d;
+  border-radius: 9% / 6%;
+  background: #1e1a20;
+  box-shadow:
+    0 2px 0 #815d3e,
+    0 4px 0 #e9ab62,
+    0 6px 0 #a05c2e,
+    0 9px 0 #56351f,
+    0 11px 0 #23181a,
+    0 15px 9px #051b17ce,
+    5px 26px 22px #041e17a8;
+}
+/* Supersample the SVG textures so perspective does not soften the print. */
+.tabletop .surface > .course {
+  width: 200%;
+  height: 200%;
+  transform-origin: 0 0;
+  transform: scale(0.5);
+}
+.tabletop .surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(124deg, #fff9d621, transparent 36%, #1010200a 66%, #fff3dc12);
+  box-shadow:
+    inset 0 2px 1px #fff8,
+    inset 0 -2px 1px #000a;
+  pointer-events: none;
+}
+.tabletop .toss {
+  top: 46%;
+}
+.tabletop .tokens,
+.tabletop .tokens .piece {
+  transform-style: preserve-3d;
+}
+.tabletop .tokens {
+  width: min(12.6cqw, 11cqh);
+  transform: translate3d(-50%, -50%, 1px);
+}
+.tabletop .tokens .piece {
+  aspect-ratio: 1.55;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  filter: none;
+  transform: none;
+  overflow: visible;
+}
+.tabletop .tokens[data-pos='0'] {
+  width: min(18.5cqw, 17cqh);
+  row-gap: min(1cqw, 1cqh);
+  margin-top: 1.8cqh;
+}
+.tabletop .tokens[data-pos='0'].count1 .piece {
+  width: 68%;
+}
+.tabletop .tokens[data-pos='0']:is(.count5, .count6) .piece {
+  width: min(39%, 6cqh);
+  --sheet-height: 0.48;
+}
+.tabletop .tokens:not([data-pos='0']):not(.count1) {
+  width: min(12cqw, 10cqh);
+}
+.tabletop .tokens.compact.count1 {
+  width: min(11cqw, 6.5cqh);
+}
+.standee,
+.cast,
+.disc,
+.acrylic {
+  position: absolute;
+}
+.cast {
+  pointer-events: none;
+  inset: -72% -36% -25% 1%;
+  background: radial-gradient(ellipse at 42% 58%, #2411279c 5%, #140b1e45 36%, transparent 60%);
+  transform: rotate(17deg);
+}
+.disc {
+  inset: 9% 10%;
+  border: 1px solid #122237;
+  border-radius: 50%;
+  background:
+    linear-gradient(130deg, #fff8, transparent 33%, #fff3 55%, #0002),
+    radial-gradient(ellipse, #effcffdd 0%, #caf6ff99 49%, #fff 53%, var(--team) 59%);
+  box-shadow:
+    inset 0 1.4px 1px #fffe,
+    0 2px var(--team),
+    0 3px 0 #162432,
+    1px 5px 3px #1a112792;
+  transform-style: preserve-3d;
+}
+/* The rim and the underside are exposed when the whole piece tips over. */
+.disc::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse,
+      #243343 0 19%,
+      #ffffffaa 21% 26%,
+      transparent 29% 54%,
+      #131f3c77 56% 62%,
+      transparent 64%
+    ),
+    var(--team);
+  border: 1px solid #122237;
+  transform: translateZ(-3px);
+}
+.rim,
+.rim::before,
+.rim::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--team);
+  transform-style: preserve-3d;
+  transform: translateZ(-1.5px);
+}
+.rim::before,
+.rim::after {
+  content: '';
+  inset: 0;
+  transform: translateZ(-0.75px);
+}
+.rim::after {
+  transform: translateZ(0.75px);
+}
+.disc::after {
+  content: '';
+  position: absolute;
+  inset: 39% 17%;
+  background: #324557;
+  border-radius: 2px;
+  box-shadow: 0 1px 1px white;
+}
+.active .disc {
+  outline: 2px solid #fffbb8;
+  box-shadow:
+    0 2px var(--team),
+    0 4px #31211e,
+    0 0 10px 4px #ffdb22;
+}
+/* Anchor the acrylic sheet at its foot and stand it normal to the board. */
+.acrylic {
+  left: -50%;
+  bottom: 50%;
+  width: 200%;
+  height: auto;
+  transform-origin: 50% 100%;
+  transform: rotateX(-90deg) scale(0.5, var(--sheet-height, 0.62));
+  pointer-events: bounding-box;
+  overflow: visible;
+}
+/* Both the disc and the print turn about the back edge of the base. The
+   extra 14 degrees bring the top of the print into contact with the board. */
+.standee {
+  inset: 0;
+  transform-style: preserve-3d;
+  --side: 1;
+  --upright: translateZ(3px) translate(0, 0) rotateZ(-6deg) scale3d(1, 1, 1) translateY(-41%)
+    rotateX(0deg) translateY(41%);
+  --hinge: translateZ(2px) translate(calc(var(--slide, -32%) * var(--side)), var(--reach, 60%))
+    rotateZ(calc(55deg * var(--side))) scale3d(0.76, 0.76, 0.76) translateY(-41%);
+  --fallen: var(--hinge) rotateX(104deg) translateY(41%);
+  transform: var(--upright);
+}
+.right-lane .standee {
+  --side: -1;
+}
+.tokens.compact.count1 .standee {
+  --slide: -8%;
+  --reach: 17%;
+}
+.tokens:not(.count1) .standee {
+  --slide: -16%;
+}
+.down .standee {
+  transform: var(--fallen);
+}
+.down .disc {
+  box-shadow: 0 1px 1px #172c4199;
+}
+.down .cast {
+  transform: translate(1%, 10%) rotate(-22deg) scale(0.9, 0.6);
+  opacity: 0.8;
+}
+.right-lane .down .cast {
+  transform: translate(-17%, 10%) rotate(22deg) scale(0.9, 0.6);
+}
+.tipping .cast {
+  transition:
+    transform var(--tip-time) ease,
+    opacity var(--tip-time) ease;
+}
+.tipping.down .standee {
+  animation: topple var(--tip-time) both;
+}
+.tipping:not(.down) .standee {
+  animation: stand-up var(--tip-time) both;
+}
+@keyframes topple {
+  0% {
+    transform: var(--upright);
+    animation-timing-function: cubic-bezier(0.45, 0.04, 0.88, 0.48);
+  }
+  58%,
+  86%,
+  100% {
+    transform: var(--fallen);
+    animation-timing-function: ease-out;
+  }
+  72% {
+    transform: var(--hinge) rotateX(90deg) translateY(41%);
+    animation-timing-function: ease-in;
+  }
+  93% {
+    transform: var(--hinge) rotateX(101deg) translateY(41%);
+    animation-timing-function: ease-in;
+  }
+}
+@keyframes stand-up {
+  from {
+    transform: var(--fallen);
+    animation-timing-function: cubic-bezier(0.15, 0.65, 0.3, 1);
+  }
+  80% {
+    transform: var(--upright) rotateX(-6deg);
+  }
+  to {
+    transform: var(--upright);
+  }
+}
+
+.tabletop .tokens .piece:focus-visible .disc {
+  outline: 2px solid white;
+}

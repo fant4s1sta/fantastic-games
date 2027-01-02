@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>水母布丁</title>
+  <path fill="#ffabc7" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(9 50 50)">
+      <path fill="#a48aff" d="M25 54Q27 68 20 75C15 87 38 91 37 57ZM39 56Q34 93 47 87L50 57Z" stroke-width="3.5"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <path fill="#a48aff" d="M25 54Q27 68 20 75C15 87 38 91 37 57ZM39 56Q34 93 47 87L50 57Z" stroke-width="3.5"/>
+      </g>
+      <path fill="#c6a8ff" d="M16 51C16 4 84 4 84 51Q86 68 68 61Q60 69 50 61Q40 69 32 61Q14 68 16 51Z"/>
+      <path fill="none" d="M32 43q4 -8 8 0M60 43q4 -8 8 0" stroke-width="3.7"/>
+      <path fill="#fa6963" d="M44 46h12q-1 10 -6 10t-6 -10Z" stroke-width="3"/>
+      <ellipse cx="32" cy="49" rx="4.3" ry="2.6" fill="#ff91ac" stroke-width="0"/>
+      <ellipse cx="68" cy="49" rx="4.3" ry="2.6" fill="#ff91ac" stroke-width="0"/>
+      <path transform="translate(38 28) scale(0.65)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    </g>
+  </g>
+</svg>

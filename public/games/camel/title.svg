@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 178">
+  <title>骆驼大赛</title>
+  <defs>
+    <path id="horse" d="M-56-50H-15L-19-1H-11L-15 41Q-16 57-42 55L-47 40H-35Q-30 40-30 36L-28 15H-55L-51-30H-36L-38-1H-35L-32-34H-56ZM-58 23L-31 19V34L-56 39Z"/>
+    <g id="luo" transform="translate(80 90) rotate(-7)">
+      <use href="#horse"/>
+      <path fill-rule="evenodd" d="M-13-31Q0-42 4-58L23-55L21-49H51V-34L35-15Q44-10 60-7L52 10L48 9V56H-8V10L-12 11L-19-5Q-3-8 6-15L0-21L-5-16ZM12-33L21-25L29-33ZM-1 6H41L20-5ZM10 22V39H30V22Z"/>
+    </g>
+    <g id="tuo" transform="translate(203 78) rotate(-2)">
+      <use href="#horse"/>
+      <path d="M-11-43H10L6-54L27-58L32-43H56V-15H39V-26H6V-15H-11ZM-4-20H15V0L45-14L55 3L15 19V32Q15 37 21 37H32Q37 37 37 22L56 28Q55 55 39 55H14Q-4 55-4 39Z"/>
+    </g>
+    <path id="da" transform="translate(326 78) rotate(3)" d="M-54-31H-12V-57H13V-31H54V-9H16Q24 20 58 37L43 58Q13 42 1 14Q-11 42-43 58L-58 37Q-24 22-15-9H-54Z"/>
+    <path id="sai" transform="translate(449 89) rotate(7)" fill-rule="evenodd" d="M-54-49H-11L-15-56L9-59L14-49H54V-27H45V-22H32V-18H49V-9H32V-5H55V7H38L59 16L51 30L40 25V41H24L56 46L48 59L0 47Q-13 56-50 59L-57 45L-28 41H-40V26L-52 31L-60 17L-39 7H-55V-5H-32V-9H-49V-18H-32V-22H-45V-27H-54ZM-36-36V-32H-31V-35H-13V-32H13V-35H31V-32H36V-36ZM-13-22V-18H13V-22ZM-13-9V-5H13V-9ZM-17 7L-22 12H22L17 7ZM-21 24V40L-11 37L-10 27H10L9 36L21 39V24Z"/>
+    <g id="word"><use href="#luo"/><use href="#tuo"/><use href="#da"/><use href="#sai"/></g>
+  </defs>
+  <g stroke-linejoin="round" stroke="#201926" fill="#201926">
+    <use href="#word" transform="translate(0 12)" stroke-width="19"/>
+    <use href="#word" transform="translate(0 8)" fill="#ff6649" stroke="#ff6649" stroke-width="11"/>
+    <use href="#word" stroke-width="13"/>
+    <g stroke="none" fill="#ffdf38"><use href="#luo"/><use href="#tuo"/><use href="#da" fill="#fffbe5"/><use href="#sai" fill="#fffbe5"/></g>
+  </g>
+</svg>

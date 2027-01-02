@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380">
+  <view id="wide" viewBox="-540 0 1680 380"/>
+  <defs>
+    <g id="head" fill="#231c2b">
+      <path d="M-7-4Q-10-4-11-9Q-13-2-7 0Q-7 10 0 10Q7 10 7 0Q13-2 11-9Q10-4 7-4Q0-10-7-4"/>
+      <rect x="-5" y="2" width="10" height="5" rx="2.5" fill="#ffa18a"/>
+      <path stroke="#231c2b" stroke-width="1.6" d="M-2 4v1.6M2 4v1.6"/>
+    </g>
+    <g id="bell" stroke="#231c2b" stroke-width="3" stroke-linejoin="round">
+      <circle cy="-15" r="6" fill="#ff9249"/>
+      <circle cy="15" r="7" fill="#f78428"/>
+      <path d="M-18 14L-12-9Q-10-14 0-14T12-9L18 14Z" fill="#ffdb3b"/>
+      <path d="M-18 8H18V15H-18Z" fill="#ffb82e"/>
+      <path d="M-6-7L-8 1" stroke="white" stroke-linecap="round"/>
+    </g>
+    <path id="spark" d="M0-26Q5-4 22 0Q5 4 0 26Q-5 4-22 0Q-5-4 0-26Z" fill="#fff7bf" stroke="#231c2b" stroke-width="3"/>
+    <g id="card" stroke="#231c2b" stroke-width="6" stroke-linejoin="round">
+      <rect x="-81" y="-110" width="162" height="226" rx="21" fill="#231c2b"/>
+      <rect x="-81" y="-111" width="162" height="222" rx="21" fill="#fff8dc"/>
+      <rect x="-68" y="-98" width="136" height="196" rx="13" stroke-width="3"/>
+      <use href="#head" transform="translate(0 49) scale(3)" stroke="none"/>
+    </g>
+    <g id="horn" stroke="#231c2b" stroke-width="7" stroke-linejoin="round">
+      <path fill="#fff5c7" d="M-73-39Q-148-20-156-115Q-109-68-75-94Z"/>
+      <path fill="#f58b58" d="M-87-28Q-172-54-131-1Q-105 19-87-4Z"/>
+    </g>
+  </defs>
+  <ellipse cx="300" cy="330" rx="224" ry="21" fill="#164040" opacity=".22"/>
+  <g font-family="Arial,sans-serif" font-size="84" font-weight="1000" text-anchor="middle" fill="#231c2b">
+    <g transform="translate(149 193) rotate(-21)">
+      <use href="#card" fill="#95dfff"/><text y="6">25</text>
+    </g>
+    <g transform="translate(451 190) rotate(20)">
+      <use href="#card" fill="#ffdb3b"/><text y="6">70</text>
+    </g>
+  </g>
+  <g transform="translate(300 204) rotate(-6)" stroke="#231c2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#horn"/><use href="#horn" transform="scale(-1 1)"/>
+    <rect x="-76" y="54" width="152" height="55" rx="22" fill="#ff505c"/>
+    <path fill="#bd563e" d="M-94 17Q-125-114 0-112Q125-114 94 17Q92 90 0 90Q-92 90-94 17Z"/>
+    <path fill="#fa7951" stroke="none" d="M-92-15Q-100-110 0-108Q100-110 92-15Q74 50 0 50Q-74 50-92-15Z"/>
+    <path fill="#ffcf31" d="M-49-103L-64-152L-24-135L0-173L23-135L64-152L49-103Q0-115-49-103Z"/>
+    <path d="M0-147L10-133L0-122L-10-133Z" fill="#ff586b" stroke-width="4"/>
+    <path fill="#fff5d4" d="M-24-78Q-4-93 27-78L0-40Z" stroke="none"/>
+    <path d="M-68-59L-36-43M68-59L36-43"/>
+    <path d="M-51-26V-14M51-26V-14" stroke-width="14"/>
+    <path d="M-78-4H-65M78-4H65" stroke="#ffa58f" stroke-width="10"/>
+    <rect x="-81" y="5" width="162" height="79" rx="39" fill="#ffab92"/>
+    <path d="M-30 32L-24 39M30 32L24 39" stroke-width="12"/>
+    <path d="M-16 59Q0 71 16 59" fill="none" stroke-width="5"/>
+    <use href="#bell" transform="translate(0 113) scale(1.8)"/>
+  </g>
+  <use href="#spark" transform="translate(76 76)"/>
+  <use href="#spark" transform="translate(486 48) scale(.83)"/>
+  <use href="#spark" transform="translate(550 280) scale(1.17)"/>
+  <use href="#spark" transform="translate(164 317) scale(.75)"/>
+</svg>

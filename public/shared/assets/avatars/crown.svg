@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>小国王</title>
+  <path fill="#88adff" d="M0 0h100v100H0z"/>
+  <g stroke="#201d29" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(17 29) scale(0.82)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <path transform="translate(83 68) scale(0.68)" fill="#fff9e9" stroke="none" d="M0 -9Q1 -1 8 0Q1 1 0 9Q-1 1 -8 0Q-1 -1 0 -9Z"/>
+    <ellipse cx="79" cy="20" rx="2.7" ry="2.7" fill="#fff9e9" stroke-width="0"/>
+    <g transform="rotate(-7 50 50)">
+      <path fill="#ffcf32" d="M22 74L12 29L35 45L50 17L65 45L88 29L78 74Z"/>
+      <rect x="21" y="70" width="58" height="13" rx="6" fill="#ffac2c" stroke-width="4"/>
+      <ellipse cx="50" cy="18" rx="6" ry="6" fill="#ff534b" stroke-width="3.5"/>
+      <ellipse cx="13" cy="30" rx="5.5" ry="5.5" fill="#fff9e9" stroke-width="3.5"/>
+      <g transform="translate(100 0) scale(-1 1)">
+        <ellipse cx="13" cy="30" rx="5.5" ry="5.5" fill="#fff9e9" stroke-width="3.5"/>
+      </g>
+      <ellipse cx="35" cy="54" rx="3.8" ry="5.8" fill="#201d29" stroke-width="0"/>
+      <ellipse cx="34.3" cy="52" rx="1.2" ry="1.2" fill="#fff9e9" stroke-width="0"/>
+      <path fill="none" d="M61 55q4 -7 9 -1" stroke-width="3.7"/>
+      <path fill="none" stroke="#201d29" d="M45 59q5 7 10 0" stroke-width="3.3"/>
+      <ellipse cx="31" cy="61" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <ellipse cx="69" cy="61" rx="4.3" ry="2.6" fill="#ff8876" stroke-width="0"/>
+      <path fill="#ff534b" d="M50 68L58 76L50 85L42 76Z" stroke-width="3"/>
+    </g>
+  </g>
+</svg>
