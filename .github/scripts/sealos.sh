@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Keep secrets out of child environments. Pass tokens and passwords via stdin.
+export -n GITHUB_TOKEN IMAGE DEPLOYMENT PUBLIC_URL REGISTRY_USER REGISTRY_PASSWORD KUBECONFIG_B64
+check_main() {
+  local head
+  head=$(printf 'Authorization: Bearer %s\n' "${GITHUB_TOKEN:?}" |
+    curl -fsS --max-time 15 --retry 2 -H @- "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/git/ref/heads/main" |
+    jq -er '.object.sha')
+  if [[ "$head" != "$GITHUB_SHA" ]]; then
+    echo "::notice::Skipping deployment because main now points to $head"
+    exit 0
+  fi
+}
+
+if [[ "$GITHUB_EVENT_NAME" == push ]]; then check_main; fi
+
 umask 077
 credentials=$(mktemp -d)
 trap 'rm -rf "$credentials"' EXIT
@@ -23,7 +38,9 @@ patch=$(get_deployment | jq -ce --arg name "$DEPLOYMENT" --arg repo "$IMAGE:" --
   select($i != null and .spec.replicas == 1 and ($containers[$i].image | startswith($repo))) |
   [
     {op:"test", path:"/metadata/uid", value:.metadata.uid},
-    {op:"test", path:"/metadata/resourceVersion", value:.metadata.resourceVersion},
+    {op:"test", path:"/spec/replicas", value:1},
+    {op:"test", path:"/spec/template/spec/containers/\($i)/name", value:$name},
+    {op:"test", path:"/spec/template/spec/containers/\($i)/image", value:$containers[$i].image},
     {op:"replace", path:"/spec/template/spec/containers/\($i)/image", value:$target},
     {op:"add", path:"/metadata/annotations/originImageName", value:$target}
   ]')
@@ -33,6 +50,7 @@ update=(kubectl patch deployment "$DEPLOYMENT" --type=json --patch "$patch" --re
 if [[ "$GITHUB_EVENT_NAME" == push ]]; then
   docker tag fantastic-games:ci "$target"
   docker push "$target"
+  check_main
   "${update[@]}" -o name
 
   # Poll by name so the publisher needs no list/watch access to other workloads.

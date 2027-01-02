@@ -3,15 +3,7 @@ name: Sealos
 on:
   push:
     branches: [main]
-    paths:
-      - 'public/**'
-      - 'cmd/**'
-      - 'server/**'
-      - 'go.mod'
-      - 'go.sum'
-      - 'Dockerfile'
-      - '.dockerignore'
-  # Manual runs validate the entire pipeline without publishing or restarting.
+  # Manual runs validate access without publishing or restarting.
   workflow_dispatch:
 
 permissions:
@@ -44,10 +36,11 @@ jobs:
           docker build -t fantastic-games:ci .
           docker run -d --name smoke -p 127.0.0.1:3000:3000 fantastic-games:ci
           trap 'docker stop smoke' EXIT
-          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:3000/ -o /dev/null
+          curl -fsS --max-time 10 --retry 5 --retry-connrefused http://127.0.0.1:3000/ -o /dev/null
 
       - name: Validate access and deploy on push
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           IMAGE: ${{ secrets.SEALOS_IMAGE }}
           DEPLOYMENT: ${{ secrets.SEALOS_DEPLOYMENT }}
           PUBLIC_URL: ${{ secrets.SEALOS_URL }}
